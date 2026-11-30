@@ -36,6 +36,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # Misma versión que se usa en desarrollo: así el análisis da el mismo resultado
+          # que en local y un Flutter más nuevo no rompe el CI por avisos de obsolescencia.
+          flutter-version: 3.44.4
           channel: stable
           cache: true
       - run: flutter pub get
