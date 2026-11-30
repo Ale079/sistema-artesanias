@@ -1,0 +1,25 @@
+# Logs de crash de la JVM (basura)
+hs_err_pid*.log
+replay_pid*.log
+
+# Configuración local de Claude Code
+.claude/
+
+# Documentos de la residencia con firmas: se quedan solo en tu equipo
+residencia/*.pdf
+proyecto-artesanias/Residencia/*.pdf
+
+# Archivos auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lot
+*.lof
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1081 @@
+\documentclass[11pt,oneside]{report}
+
+\usepackage[spanish,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{chngcntr}
+\usepackage{xurl}
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black,
+  pdftitle={Reporte Final de Residencia Profesional},
+  plainpages=false
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8\baselineskip}
+\setlist[itemize]{noitemsep,topsep=0.4\baselineskip}
+\setlist[enumerate]{noitemsep,topsep=0.4\baselineskip}
+\graphicspath{{./figuras/}{./render/}}
+
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\addto{\captionsspanish}{\renewcommand{\tablename}{Tabla}}
+\addto{\captionsspanish}{\renewcommand{\listtablename}{Índice de tablas}}
+
+\begin{document}
+
+\selectlanguage{spanish}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay, remember picture]
+\node[anchor=north west, xshift=0cm, yshift=0cm]
+  at (current page.north west)
+  {\includegraphics[scale=1]{Portada.png}};
+
+\node[anchor=north west, inner sep=0.75pt, align=left] at (1.5,-3) {%
+\begin{minipage}[lt]{400pt}
+\setlength\topsep{0pt}
+\begin{center}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont ``SISTEMA INTEGRAL PARA ARTESANÍAS PENINSULARES''}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont REPORTE FINAL DE RESIDENCIA PROFESIONAL}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont PRESENTA:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont ENRIQUE ALEJANDRO ANGUAS POOL}\par
+\vspace{4em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont CARRERA:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{15.6pt}{17pt}\selectfont INGENIERÍA EN SISTEMAS COMPUTACIONALES}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{12.8pt}{15pt}\selectfont ASESORES:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont Interno: Pedro Alfonso Guadalupe Ortiz Sánchez}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont Externo: Georgina Azeneth López Cámara}\par
+\vspace{3em}
+{\fontfamily{phv}\selectfont\fontsize{10.2pt}{12pt}\selectfont PERIODO DE REALIZACIÓN:}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{11.4pt}{12pt}\selectfont Enero 2026 -- Diciembre 2026}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{10.2pt}{12pt}\selectfont MÉRIDA, YUCATÁN, MÉXICO}
+\end{center}
+\end{minipage}};
+\end{tikzpicture}
+\end{titlepage}
+\clearpage
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\chapter*{Agradecimientos}
+\addcontentsline{toc}{chapter}{Agradecimientos}
+
+Agradezco profundamente al Instituto Tecnológico de Mérida por brindarme las herramientas y el conocimiento necesarios para mi formación como Ingeniero en Sistemas Computacionales. De manera especial, agradezco a mis asesores por su guía y paciencia durante el desarrollo de este proyecto de residencia profesional.
+
+A la empresa Plenumsoft, por abrirme las puertas y permitirme aplicar mis conocimientos en un entorno real a través del modelo de Educación Dual. A mis jefes y colaboradores dentro de la organización, cuyo apoyo fue fundamental para el desarrollo y éxito del sistema \emph{Artesanías Peninsulares}.
+
+A mi familia y amigos, quienes me han acompañado y apoyado incondicionalmente desde el inicio de mi formación profesional. Gracias por ser mi motivación y sustento en cada etapa de este camino.
+
+Finalmente, a todas las personas que, de manera directa o indirecta, colaboraron y prestaron su apoyo para la realización de este reporte y el cumplimiento de mis metas académicas.
+
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+El presente reporte detalla el desarrollo e implementación de un sistema de planificación de recursos empresariales (ERP) diseñado específicamente para la Pyme \emph{Artesanías Peninsulares}, en el marco del programa de Educación Dual del Instituto Tecnológico de Mérida en colaboración con la empresa Plenumsoft. El proyecto surge de la necesidad de digitalizar procesos críticos como el control de inventarios, el registro de ventas y la gestión de egresos, los cuales se realizaban de manera manual, derivando en inconsistencias de datos y falta de visibilidad financiera.
+
+La solución tecnológica se construyó utilizando un stack moderno basado en React y TypeScript, empleando Tailwind CSS para la interfaz de usuario y Lucide React para la iconografía. El sistema integra una arquitectura de datos robusta mediante interfaces técnicas que aseguran la integridad de la información y utiliza Supabase (PostgreSQL en la nube) como mecanismo de persistencia, garantizando la disponibilidad y consistencia de los datos en un entorno de producción multiusuario.
+
+Entre las funcionalidades principales se incluyen una interfaz de comercio electrónico pública con catálogo interactivo y carrito de compras en tiempo real, un flujo de autenticación diferida que gestiona el registro y conversión de Clientes al momento de finalizar la compra (checkout), y un panel de administración restringido mediante control de acceso basado en roles (RBAC) que automatiza el control de inventarios y los reportes financieros para el perfil de Administrador.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\selectlanguage{english}
+
+This report details the development and implementation of an Enterprise Resource Planning (ERP) system specifically designed for the SME \emph{Artesanías Peninsulares}, within the framework of the Dual Education program at the Instituto Tecnológico de Mérida in collaboration with Plenumsoft. The project addresses the need to digitalize critical processes such as inventory control, sales recording, and expense management, which were previously handled manually, leading to data inconsistencies and a lack of financial visibility.
+
+The technological solution was built using a modern stack based on React and TypeScript, utilizing Tailwind CSS for the user interface and Lucide React for iconography. The system integrates a robust data architecture through technical interfaces that ensure information integrity and uses Supabase (cloud-hosted PostgreSQL) as its persistence layer, ensuring data availability and consistency in a multi-user production environment.
+
+Key functionalities include a public e-commerce interface featuring an interactive catalog and real-time shopping cart, a deferred authentication workflow handling Cliente registration and conversion during checkout, and a secure administrative panel utilizing Role-Based Access Control (RBAC) to isolate inventory and financial reporting modules exclusively for the Administrador profile.
+
+\selectlanguage{spanish}
+
+\tableofcontents
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Generalidades del proyecto}
+
+% -----------------------------------------------------------------------
+% 1.1 INTRODUCCIÓN
+% Reemplaza el texto placeholder de la plantilla con la introducción real.
+% -----------------------------------------------------------------------
+\section{Introducción}
+
+La transformación digital de las pequeñas y medianas empresas representa uno de los desafíos más relevantes del panorama económico en México, particularmente en sectores con un alto componente cultural como el comercio artesanal~\cite{solano2024}. La adopción de herramientas tecnológicas especializadas en este nicho es todavía incipiente, lo que genera una brecha operativa significativa entre la capacidad real de gestión de estos negocios y las exigencias del mercado contemporáneo. El presente reporte de residencia profesional documenta el análisis, diseño e implementación de un Sistema Integral de Planificación de Recursos Empresariales (ERP) denominado \emph{Artesanías Peninsulares}, desarrollado en el marco del programa de Educación Dual del Instituto Tecnológico de Mérida en colaboración con la empresa Plenumsoft.
+
+El proyecto responde a una problemática concreta identificada durante el diagnóstico inicial de la residencia: la gestión de inventarios, ventas y egresos en la Pyme cliente se realizaba de manera manual o mediante hojas de cálculo desconectadas entre sí, lo que generaba inconsistencias de datos, pérdidas financieras no cuantificadas y la ausencia de un canal digital que vinculara el negocio con sus clientes de manera directa~\cite{diaz2014}. Ante esta situación, se planteó el desarrollo de una solución tecnológica a medida, construida con un stack moderno compuesto por React, TypeScript y Tailwind CSS, que integra en una sola plataforma los procesos de catálogo público, carrito de compras, control de inventario, registro de egresos, reportes financieros y gestión de personal, todo bajo un esquema de control de acceso basado en roles (RBAC).
+
+El presente documento se organiza en seis capítulos. El Capítulo~1 expone las generalidades del proyecto, incluyendo la descripción del entorno empresarial en el que se llevó a cabo la residencia, los problemas identificados en orden de prioridad, los objetivos planteados y la justificación técnica y social del trabajo. El Capítulo~2 presenta el marco teórico que fundamenta las decisiones de diseño y desarrollo, abarcando los principios de los sistemas ERP orientados a la Pyme, el ecosistema de tecnologías web empleadas, los fundamentos contables para la toma de decisiones empresariales y los aspectos legales y normativos aplicables en el contexto nacional.
+
+El Capítulo~3 detalla el procedimiento y las actividades de desarrollo realizadas a lo largo del periodo de residencia, organizadas conforme al cronograma de doce Sprints quincenales que estructuró el ciclo de vida del software. El Capítulo~4 presenta los resultados obtenidos, evidenciando el cumplimiento de los objetivos específicos mediante capturas de pantalla de los módulos desarrollados, el diagrama de arquitectura del sistema y métricas de funcionamiento del prototipo. El Capítulo~5 contiene las conclusiones derivadas del trabajo realizado, las recomendaciones para la evolución futura del sistema y la experiencia profesional adquirida durante la residencia. Finalmente, el Capítulo~6 enumera las competencias del perfil de egreso de la carrera de Ingeniería en Sistemas Computacionales que fueron desarrolladas y aplicadas a lo largo de este proyecto.
+
+Entre los resultados más relevantes destaca la entrega de un sistema funcional completo que automatiza el flujo completo de una transacción comercial: desde la consulta del catálogo por parte del cliente hasta el descuento automático del stock y el cálculo de la utilidad neta en el módulo de reportes. El sistema implementa un esquema RBAC que segrega con precisión las funciones administrativas de la experiencia pública de compra, garantizando la integridad y confidencialidad de la información sensible del negocio. En conclusión, el sistema \emph{Artesanías Peninsulares} no solo atiende una necesidad operativa inmediata, sino que opera sobre una arquitectura en la nube (Supabase) escalable y lista para crecer, contribuyendo así a la competitividad y sostenibilidad del sector artesanal de Yucatán mediante la aplicación de ingeniería de software de calidad profesional.
+
+% -----------------------------------------------------------------------
+% 1.2 DESCRIPCIÓN DE LA EMPRESA — datos reales de Plenumsoft
+% -----------------------------------------------------------------------
+\section{Descripción de la empresa u organización y del puesto o área de trabajo del estudiante}
+
+\textbf{Nombre y razón social}
+
+La empresa donde se llevó a cabo la presente residencia profesional es \textbf{Plenumsoft}, cuya razón social es Centro para la Innovación y el Conocimiento Tecnológico, S.A. de C.V. Es una empresa de base tecnológica especializada en el desarrollo de soluciones de software, ciencia de datos e inteligencia artificial para clientes del sector empresarial en México.
+
+\textbf{Domicilio y ubicación}
+
+Las instalaciones donde se desarrollaron las actividades de residencia se encuentran ubicadas en Calle~11, entre calles~20A y~22, número exterior~199, Colonia Montevideo, Mérida, Yucatán, C.P.~97133.
+
+\textbf{Filosofía empresarial}
+
+\textit{Misión:} Incrementar las capacidades de nuestros clientes mediante innovadoras soluciones de software que utilizan la ciencia y tecnología con profesionales bien organizados que siempre buscan generar beneficios y contribuir al desarrollo de la sociedad.
+
+\textit{Visión:} Ser una empresa reconocida por su liderazgo en el mercado de Tecnologías de la Información, por sus soluciones innovadoras, mejores prácticas, calidad de servicio y compromiso con nuestros clientes.
+
+\textit{Valores:} Compromiso, Calidad, Lealtad, Honestidad, Profesionalismo e Innovación.
+
+\textbf{Descripción general de la empresa}
+
+Plenumsoft fue fundada el 23 de junio de 1995 en Mérida, Yucatán, por un grupo de jóvenes expertos en tecnología de la información motivados por el objetivo de construir software que proporcionara mayores capacidades a las organizaciones que servían. Sus primeros contratos incluyeron proyectos con PEMEX-Petróleos Mexicanos para mantenimiento de compañías navieras y con el Sistema Coopera, el grupo de cajas de ahorro más importante del sureste de México. Posteriormente, la empresa experimentó una fase de crecimiento significativo al ganar licitaciones con PEMEX Exploración y Producción en las regiones Marina y Sur, periodo durante el cual el número total de colaboradores superó los 600.
+
+A lo largo de su trayectoria, Plenumsoft se ha consolidado como un referente en el sector de las Tecnologías de la Información en México, desarrollando relaciones estratégicas con instituciones de educación superior y centros de investigación, y diseñando programas académicos en carreras relacionadas con TI. Desde el año 2025, la empresa forma parte de Andersen Consulting, lo que amplía su alcance con respaldo global y capacidades internacionales en transformación digital. Su giro principal comprende Ingeniería de Software, Ciencia de Datos e Inteligencia Artificial, atendiendo sectores como educación, logística, automotriz, finanzas y energía en el mercado nacional e internacional. Entre sus líneas de servicio se incluyen Innovación, UX/UI, Inteligencia Artificial, Modelado del Negocio y Arquitectura Empresarial, Transformación Digital y Ciencia de Datos.
+
+La empresa mantiene una estrecha vinculación con el Instituto Tecnológico de Mérida a través del modelo de Educación Dual, el cual permite que estudiantes de ingeniería se integren a proyectos reales como parte de su formación académica, aportando valor técnico al equipo de desarrollo mientras consolidan las competencias propias de su perfil de egreso.
+
+\textbf{Estructura organizacional}
+
+La residencia profesional se llevó a cabo dentro del área de Proyectos de la Gerencia de Operaciones de Plenumsoft, bajo la supervisión directa de la asesora externa, la Ing. Georgina Azeneth López Cámara, con el cargo de Líder Administrativo.
+
+El presente reporte de residencia profesional se desarrolla bajo el marco de un proyecto de ingeniería titulado \emph{Artesanías Peninsulares}, el cual consiste en el diseño y creación de un sistema de planificación de recursos empresariales (ERP) orientado a Pequeñas y Medianas Empresas (Pyme) del sector comercial~\cite{diaz2014}. Este proyecto surge como una respuesta tecnológica a las necesidades de digitalización en la región de Yucatán, enfocándose específicamente en el nicho de la comercialización de productos culturales y artesanales. La estructura organizacional del proyecto se define por una colaboración estratégica con la empresa Plenumsoft, la cual funge como el entorno profesional y de consultoría técnica donde se ejecutan las fases de análisis y desarrollo.
+
+La filosofía que sustenta este proyecto se basa en la misión de proporcionar herramientas de nivel corporativo a negocios que, por su naturaleza tradicional, presentan un rezago en su infraestructura digital. El objetivo primordial es permitir que una Pyme pueda gestionar su catálogo de productos, ventas y finanzas con la misma precisión que una gran empresa, promoviendo así la competitividad del sector artesanal en mercados nacionales e internacionales. Bajo esta visión, el proyecto no solo busca la eficiencia operativa, sino también la preservación del valor cultural mediante una administración moderna y transparente de los recursos.
+
+Desde la perspectiva del desarrollo, el proyecto \emph{Artesanías Peninsulares} se gestiona técnica y administrativamente desde las instalaciones de Plenumsoft, aprovechando su ecosistema de innovación para garantizar que el producto final cumpla con los estándares de la industria del software. Al ser un proyecto de residencia profesional, la estructura jerárquica sitúa al estudiante de Ingeniería en Sistemas como el responsable directo del ciclo de vida del desarrollo, contando con la supervisión de la asesora externa, lo que asegura una formación dual de alta calidad.
+
+Mis funciones dentro de esta organización se centran en el área de Proyectos de la Gerencia de Operaciones. En este puesto, desempeño el rol de desarrollador Fullstack, con un enfoque principal en el Frontend utilizando tecnologías de vanguardia como React~\cite{react2025} y TypeScript~\cite{typescript2025}. Las actividades diarias incluyen el modelado de interfaces de datos para la gestión de inventarios complejos, la programación de la lógica de negocio para el cálculo de utilidades financieras y la implementación de sistemas de seguridad basados en roles (RBAC) para proteger la integridad de la información del sistema.
+
+Para comprender la magnitud de la problemática, es necesario analizar el impacto económico derivado de la falta de control automatizado. Un escenario crítico ocurre habitualmente durante las temporadas de alta demanda turística, donde la ausencia de una sincronización en tiempo real entre el punto de venta y el almacén genera ventas de productos inexistentes. En términos financieros, esto no solo representa una pérdida directa del ingreso por la transacción fallida, sino que incurre en costos de oportunidad y daños a la reputación comercial que son difíciles de cuantificar. Por otro lado, la fuga de capital por gastos no registrados constituye un riesgo silencioso pero constante; por ejemplo, si los costos de logística o la adquisición de insumos menores se gestionan de forma empírica, la utilidad neta calculada al final del periodo contable será ficticia~\cite{gitman2016}. Este desfase impide que la Pyme reinvierta de manera efectiva, ya que el flujo de caja disponible no corresponde a la realidad operativa, poniendo en peligro la solvencia del proyecto a mediano plazo.
+
+La decisión de desarrollar un sistema a medida surge de un análisis exhaustivo de la brecha tecnológica presente en las herramientas genéricas del mercado. Si bien soluciones como las hojas de cálculo (Excel) son accesibles, carecen de la robustez necesaria para manejar la integridad referencial y el tipado estático que un entorno empresarial demanda, lo cual es precisamente lo que se busca solventar mediante el uso de TypeScript. Las herramientas de oficina tradicionales son propensas a la corrupción de datos por ingresos manuales erróneos y no ofrecen una interfaz de usuario (UI) optimizada para el flujo de trabajo de un vendedor en tiempo real. Por otro lado, los puntos de venta básicos comerciales suelen ser sistemas cerrados que no permiten la personalización de módulos financieros específicos, como el cálculo dinámico de utilidades basado en la diferencia de
+\[
+\sum(\text{Ventas}) - \sum(\text{Gastos}).
+\]
+
+La creación de un sistema propio bajo el stack de React y Tailwind CSS se justifica, por tanto, en la necesidad de ofrecer una plataforma escalable, segura y adaptada a la identidad visual y operativa de \emph{Artesanías Peninsulares}. Al desarrollar una solución personalizada, se garantiza que el control de acceso basado en roles (RBAC) esté alineado perfectamente con la estructura organizacional del proyecto, eliminando las limitaciones de seguridad que presentan los sistemas genéricos~\cite{microsoft2025} y permitiendo una futura migración hacia infraestructuras en la nube como Supabase sin perder la propiedad intelectual de la lógica de negocio.
+
+\section{Problemas a resolver (priorizándolos)}
+
+El origen del presente proyecto se sustenta en la detección de diversas deficiencias operativas dentro del modelo de negocio de las Pymes dedicadas al comercio de artesanías, las cuales, al carecer de herramientas tecnológicas especializadas, dependen de procesos manuales propensos al error humano. Mediante un diagnóstico inicial realizado durante las primeras semanas de la residencia, se determinó que el problema central es la fragmentación de la información, lo que impide una toma de decisiones basada en datos reales~\cite{solano2024}. Esta situación no solo limita el crecimiento del negocio, sino que pone en riesgo su estabilidad financiera al no existir un control estricto sobre los activos y el flujo de efectivo.
+
+En orden de prioridad, el primer y más crítico problema identificado es el descontrol absoluto en la gestión de inventarios. Actualmente, el registro de existencias se lleva a cabo de forma física o en herramientas de oficina básicas que no están sincronizadas con las ventas en tiempo real. Esto genera una discrepancia constante entre el stock disponible y el stock registrado, lo que deriva en ventas perdidas por falta de mercancía o, en el peor de los casos, en compromisos de venta que no pueden ser cumplidos. La ausencia de un sistema que automatice la resta de productos tras cada transacción impide que la administración tenga una visión clara de su ``Producto Estrella'' o de aquellos artículos que requieren una recompra inmediata para evitar el desabasto.
+
+Como segundo punto de importancia, se identificó la inexactitud en el cálculo de la utilidad neta y la falta de un historial de egresos formalizado. La gestión financiera de una Pyme artesanal es compleja debido a la naturaleza variada de sus gastos, que van desde la adquisición de materia prima hasta costos operativos logísticos~\cite{gitman2016}. Al no contar con un módulo centralizado que reste automáticamente estos gastos del total de ventas, la determinación de la rentabilidad se vuelve una tarea subjetiva y tardía. El problema radica en que la utilidad se calcula de forma empírica, ignorando variables críticas que afectan el ticket promedio y la salud financiera global del proyecto, lo que dificulta la planeación de inversiones futuras.
+
+Finalmente, se detectó la ausencia de un canal digital interactivo orientado al consumidor final (B2C) que estuviera vinculado de manera nativa con la administración interna de la empresa. En el esquema previo, los clientes carecían de un medio autónomo para consultar el catálogo disponible o armar pedidos en línea, obligando a centralizar todas las operaciones de forma presencial. Asimismo, el software carecía de una infraestructura de Control de Acceso Basado en Roles (RBAC) capaz de segregar las consultas de navegación pública de las transacciones críticas del negocio. Esto representaba una vulnerabilidad operativa, subrayando la urgencia de estructurar un sistema híbrido que ofrezca una experiencia abierta de selección de artículos para el comprador y, simultáneamente, restrinja los módulos de inventario y métricas financieras únicamente al personal con credenciales de Administrador.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar e implementar un sistema integral de planificación de recursos empresariales (ERP) basado en tecnologías web modernas (React y TypeScript) para la Pyme de comercio artesanal \emph{Artesanías Peninsulares}, con el fin de automatizar la gestión de inventarios, centralizar el registro de operaciones financieras y garantizar la integridad de la información operativa mediante un control de acceso robusto, permitiendo así una toma de decisiones estratégica basada en datos precisos.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+    \item Analizar los procesos actuales de venta y suministro de la Pyme para identificar los flujos de información críticos y las reglas de negocio necesarias en el sistema ERP.
+    \item Diseñar una arquitectura de datos escalable mediante el uso de interfaces en TypeScript que garantice la integridad y consistencia de los registros de inventario, ventas y gastos.
+    \item Desarrollar e implementar un módulo de catálogo digital y carrito de compras de acceso público, garantizando la sincronización y el descuento automático de existencias en el inventario global una vez que el pedido sea consolidado por el usuario.
+    \item Desarrollar un tablero de reportes financieros que calcule de manera dinámica la utilidad neta, integrando los ingresos por ventas y el registro de egresos operativos.
+    \item Configurar un esquema de control de acceso basado en roles (RBAC) acoplado a un flujo de inicio de sesión diferido en el proceso de pago (checkout), aislando las funciones de reportes, personal y configuración de stock exclusivamente para el perfil de \texttt{Administrador}.
+    \item Validar el funcionamiento del sistema mediante pruebas integrales, implementar la persistencia de datos en Supabase (PostgreSQL en la nube) y desplegar el sistema en un entorno de producción accesible.
+\end{enumerate}
+
+\section{Justificación}
+
+La realización del presente proyecto de residencia profesional encuentra su razón de ser en la necesidad crítica de dotar a las pequeñas y medianas empresas del sector artesanal de herramientas tecnológicas que nivelen sus capacidades operativas con las demandas del mercado moderno. En un entorno donde la transformación digital ha dejado de ser una opción para convertirse en una necesidad de supervivencia, el desarrollo del sistema ERP \emph{Artesanías Peninsulares} se justifica como un puente entre la tradición cultural y la eficiencia de la ingeniería de software~\cite{diaz2014}. Este trabajo no solo busca la creación de una aplicación funcional, sino que persigue el interés académico y profesional de aplicar arquitecturas de desarrollo robustas en problemas del mundo real.
+
+El proyecto beneficia de manera directa a dos actores principales. En primer lugar, a la administración y al personal operativo encargado de la gestión de artesanías, quienes actualmente ven limitada su productividad por procesos manuales obsoletos y propensos a errores. Al proporcionar una interfaz intuitiva y automatizada, se dignifica y agiliza su labor diaria. En segundo lugar, el beneficio se extiende de forma indirecta a los clientes finales y a los maestros artesanos proveedores; los primeros reciben una atención más ágil y profesional mediante un punto de venta eficiente, mientras que los segundos se integran a una cadena de suministro más transparente donde el control de inventarios garantiza pagos y pedidos más exactos.
+
+Desde la perspectiva técnica, este proyecto ayuda a resolver el problema de la fragmentación y vulnerabilidad de la información operativa. Al implementar una ``fuente única de verdad'' (\emph{Single Source of Truth}) centralizada en una arquitectura de React y TypeScript, se elimina la inconsistencia de datos que surge al usar hojas de cálculo aisladas~\cite{react2025}. El sistema propone estrategias de mitigación de riesgos financieros mediante el cálculo automatizado de utilidades, lo que permite que el negocio deje de operar bajo suposiciones y comience a basarse en métricas reales de ingresos y egresos. La implementación de un control de acceso basado en roles (RBAC) resuelve además el problema de la seguridad, garantizando que la información sensible sea gestionada únicamente por personal autorizado~\cite{microsoft2025}.
+
+Finalmente, el beneficio de este trabajo es plenamente medible a través de indicadores clave de rendimiento (KPIs). Es posible cuantificar la mejora en la eficiencia operativa mediante la reducción del tiempo empleado en la realización de inventarios físicos y la disminución del margen de error en el registro de ventas. Asimismo, el impacto financiero se refleja en la capacidad del sistema para generar reportes automáticos que muestran el ticket promedio y el producto estrella, permitiendo medir con precisión el retorno de inversión y la rentabilidad neta del proyecto~\cite{gitman2016}. En resumen, la realización de esta residencia se justifica plenamente al entregar una solución escalable que transforma datos dispersos en activos estratégicos para el crecimiento empresarial.
+
+\chapter{Marco teórico}
+
+% -----------------------------------------------------------------------
+% 2.1 ERP EN LA PYME
+% Se añaden dos párrafos nuevos al final de la sección original.
+% -----------------------------------------------------------------------
+\section{Sistemas de Planificación de Recursos Empresariales (ERP) en la Pyme}
+
+El concepto de \emph{Enterprise Resource Planning} (ERP) se refiere a una categoría de software empresarial que permite a las organizaciones gestionar y automatizar una amplia variedad de funciones de negocio, desde la cadena de suministro hasta los recursos humanos y la contabilidad financiera~\cite{diaz2014}. En el contexto de las Pequeñas y Medianas Empresas (Pyme), la implementación de un ERP representa una transición crítica desde la gestión informal hacia la gobernanza de datos~\cite{solano2024}. La arquitectura de estos sistemas se basa en una base de datos centralizada que garantiza la integridad referencial, eliminando la redundancia de datos y facilitando la trazabilidad de cada transacción comercial.
+
+La implementación de un ERP en una Pyme difiere considerablemente de la de una corporación de gran escala, no solo en términos de costo y complejidad técnica, sino también en la naturaleza de los procesos que se busca automatizar. Mientras que las grandes empresas requieren módulos de cadena de suministro global, gestión de recursos humanos a escala corporativa y contabilidad multidivisa, la Pyme necesita fundamentalmente tres capacidades esenciales: visibilidad del inventario en tiempo real, trazabilidad financiera de cada transacción, y un canal de venta eficiente que conecte el negocio con el consumidor final. El sistema \emph{Artesanías Peninsulares} responde con precisión a esta escala de necesidades, priorizando la usabilidad y la funcionalidad operativa sobre la complejidad arquitectónica, de modo que pueda ser operado sin requerir capacitación técnica especializada por parte del personal de la empresa~\cite{solano2024}.
+
+Un aspecto crítico en el diseño de ERP orientados a la Pyme es la elección del modelo de persistencia de datos. Las soluciones empresariales convencionales dependen de bases de datos relacionales alojadas en servidores dedicados, lo que implica costos de infraestructura y mantenimiento que con frecuencia resultan inaccesibles para negocios de pequeña escala. El presente proyecto adopta una estrategia de prototipado progresivo: en su etapa inicial, el sistema utiliza la Web Storage API del navegador como mecanismo de persistencia local, lo que permite validar la lógica de negocio y las interfaces de usuario sin incurrir en costos de infraestructura adicionales. Esta arquitectura está diseñada para ser migrada en una fase posterior hacia una base de datos en la nube, siguiendo el principio de desarrollo incremental característico de las metodologías ágiles y garantizando la escalabilidad del sistema a mediano plazo~\cite{atlassian2025}.
+
+\section{El Ecosistema de Desarrollo: React y la Arquitectura Basada en Componentes}
+
+React es una biblioteca de JavaScript de código abierto, desarrollada por Meta, que ha revolucionado la creación de interfaces de usuario (UI) mediante la implementación de un DOM virtual~\cite{react2025}. Esta tecnología permite que la aplicación actualice solo los componentes necesarios cuando el estado cambia, en lugar de recargar la página completa, lo que resulta esencial para un Punto de Venta (POS) donde la velocidad de respuesta es crítica.
+
+La arquitectura basada en componentes permite dividir la interfaz de \emph{Artesanías Peninsulares} en piezas independientes y reutilizables, como el carrito de compras, el catálogo de productos y los formularios de registro. Esto facilita el mantenimiento del código y permite que el sistema crezca de manera modular sin comprometer la estabilidad de las funciones existentes.
+
+\section{Robustez y Tipado Estático con TypeScript}
+
+En el desarrollo de sistemas financieros, la precisión de los datos es imperativa. TypeScript, como un superset de JavaScript desarrollado por Microsoft, introduce un sistema de tipado estático que actúa como una capa de seguridad durante el proceso de desarrollo~\cite{typescript2025}. El uso de interfaces y tipos personalizados permite definir ``contratos'' estrictos para las entidades del sistema, tales como:
+
+\begin{itemize}
+    \item \textbf{Producto:} define propiedades obligatorias como \texttt{id}, \texttt{nombre}, \texttt{stock} y \texttt{precio}.
+    \item \textbf{Venta:} estructura la relación entre el total facturado, el método de pago y el desglose de productos vendidos.
+    \item \textbf{Gasto:} categoriza las salidas de flujo de efectivo para su posterior análisis en reportes.
+\end{itemize}
+
+El tipado estático reduce drásticamente los errores en tiempo de ejecución, ya que el compilador identifica inconsistencias antes de que el software sea desplegado, asegurando que los cálculos de utilidad neta se realicen siempre sobre valores numéricos válidos.
+
+\section{Diseño de Interfaces con Tailwind CSS y Diseño Atómico}
+
+Para la construcción visual del ERP, se utiliza Tailwind CSS, un framework de CSS ``utility-first'' que permite aplicar estilos directamente en el marcado HTML~\cite{tailwind2025}. A diferencia de los frameworks tradicionales, Tailwind ofrece un control granular sobre el diseño sin generar archivos CSS voluminosos, lo que mejora el rendimiento de carga de la aplicación. Esta herramienta, combinada con la iconografía de Lucide React, permite crear una experiencia de usuario profesional y responsiva, adaptable tanto a estaciones de trabajo de escritorio como a dispositivos móviles en el futuro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{prism-uploads/Captura de pantalla 2026-05-16 215041.png}
+    \caption{Vista móvil de la interfaz de análisis financiero del sistema \emph{Artesanías Peninsulares}, diseñada con Tailwind CSS y adaptado a dispositivos de pantalla reducida.}
+    \label{fig:interfaz-movil-tailwind}
+\end{figure}
+
+\section{Gestión del Estado Global y Hooks de React}
+
+La lógica de negocio de \emph{Artesanías Peninsulares} reside en la gestión del estado global, centralizado en el componente principal \texttt{App.tsx} para mantener la sincronía entre los módulos de inventario y ventas~\cite{reacthooks2025}.
+
+\begin{itemize}
+    \item \textbf{useState:} este Hook se utiliza para manejar estados locales y globales que cambian dinámicamente, como la lista de productos disponibles o el usuario autenticado.
+    \item \textbf{useEffect:} se emplea para gestionar efectos secundarios, principalmente la sincronización de los datos del estado con el almacenamiento local del navegador.
+    \item \textbf{Lazy Initializer:} patrón utilizado para optimizar la carga inicial del sistema, permitiendo que el estado se recupere del \texttt{localStorage} solo una vez durante el montaje del componente.
+\end{itemize}
+
+\section{Persistencia de Datos mediante Web Storage API}
+
+La Web Storage API proporciona mecanismos mediante los cuales los navegadores pueden almacenar pares clave-valor de una manera mucho más intuitiva que las cookies~\cite{mdn2025}. El proyecto utiliza \texttt{localStorage} para garantizar que la información de inventarios y ventas persista incluso si el usuario cierra el navegador o reinicia el equipo. Aunque es una solución de persistencia local, sirve como la base lógica para la futura migración hacia sistemas de bases de datos en la nube como Supabase o Firebase, permitiendo validar la lógica de CRUD (Create, Read, Update, Delete) en una etapa de prototipado funcional.
+
+\section{Seguridad y Control de Acceso Basado en Roles (RBAC)}
+
+La seguridad en los sistemas ERP es fundamental para prevenir fraudes y errores operativos. El modelo RBAC (\emph{Role-Based Access Control}) asigna permisos a los usuarios basándose en sus roles dentro de la organización~\cite{microsoft2025}.
+
+\begin{itemize}
+    \item \textbf{Rol Administrador:} posee control y acceso total a la configuración del núcleo del sistema, gestión y alta de usuarios del personal, modificación directa de stocks, precios en el almacén y visualización del tablero analítico de utilidad neta.
+    \item \textbf{Rol Vendedor:} interactúa de forma libre, anónima y transparente con las interfaces del catálogo de artesanías y la persistencia temporal del carrito de compras. Sin embargo, sus privilegios de escritura están limitados: el sistema implementa una barrera de autenticación obligatoria únicamente al momento de procesar el pago o confirmar el pedido, careciendo por completo de facultades para acceder a las vistas administrativas de la organización.
+\end{itemize}
+
+Esta segregación de funciones se implementa mediante el renderizado condicional en React, donde la interfaz oculta o bloquea elementos según los privilegios del \texttt{currentUser}.
+
+% -----------------------------------------------------------------------
+% 2.8 FUNDAMENTOS CONTABLES
+% Sección expandida: reemplaza la versión anterior (solo bullets) con
+% prosa completa que desarrolla cada indicador financiero.
+% -----------------------------------------------------------------------
+\section{Fundamentos Contables para la Toma de Decisiones}
+
+El éxito de una Pyme artesanal depende en gran medida de su capacidad para interpretar con precisión sus datos financieros y tomar decisiones estratégicas basadas en información objetiva~\cite{gitman2016}. La contabilidad de gestión proporciona el conjunto de herramientas conceptuales necesarias para transformar los registros de ventas y gastos en indicadores accionables. En este contexto, el sistema \emph{Artesanías Peninsulares} incorpora los siguientes fundamentos contables en su módulo de reportes.
+
+La \textbf{utilidad bruta} se obtiene restando el costo directo de los bienes vendidos a los ingresos totales generados por las transacciones comerciales del periodo. Sin embargo, este indicador por sí solo no refleja la rentabilidad real del negocio, ya que omite los gastos operativos inherentes a la actividad comercial. Es por ello que el sistema calcula la \textbf{utilidad neta}, que representa el beneficio real obtenido una vez descontados todos los egresos registrados, incluyendo costos de logística, adquisición de insumos, gastos de operación y cualquier otro egreso categorizado por el administrador. Esta diferencia se expresa matemáticamente como:
+\[
+\text{Utilidad Neta} = \sum(\text{Ventas}) - \sum(\text{Gastos})
+\]
+
+El \textbf{ticket promedio} es un indicador clave de rendimiento (KPI) que mide el valor monetario medio de cada transacción comercial. Su cálculo se obtiene dividiendo el ingreso total entre el número de ventas realizadas en un periodo determinado. Este indicador permite identificar tendencias en el comportamiento de compra del cliente, evaluar el impacto de estrategias de precio y detectar variaciones estacionales en el volumen de ventas. Un incremento sostenido del ticket promedio señala que los clientes están adquiriendo productos de mayor valor o en mayor cantidad por visita, lo cual es un indicador positivo de la salud comercial del negocio.
+
+El \textbf{producto estrella} es el artículo del catálogo que registra el mayor volumen de ventas o la mayor contribución a los ingresos totales en un periodo dado. Su identificación automática dentro del sistema resulta estratégica para las decisiones de reabastecimiento, ya que permite al administrador priorizar la disponibilidad de los artículos con mayor demanda y evitar situaciones de desabasto que deriven en ventas perdidas.
+
+Finalmente, el \textbf{flujo de efectivo} (\emph{cash flow}) representa el movimiento neto de entradas y salidas de dinero en un periodo determinado. Es uno de los indicadores más críticos para la sostenibilidad de una Pyme, ya que un negocio puede mostrar utilidad contable positiva y aun así enfrentar problemas de liquidez si los tiempos de cobro y pago no están sincronizados. El módulo de Compras del sistema permite registrar todos los egresos operativos en tiempo real, proporcionando la información necesaria para monitorear el flujo de efectivo y anticipar necesidades de capital antes de que se conviertan en una crisis financiera~\cite{gitman2016}.
+
+% -----------------------------------------------------------------------
+% 2.9 SDLC
+% Se añaden dos párrafos sobre Scrum después de la tabla del cronograma.
+% -----------------------------------------------------------------------
+\section{Metodología de Desarrollo: Ciclo de Vida de Software (SDLC)}
+
+El desarrollo de este proyecto sigue un ciclo de vida incremental y evolutivo~\cite{atlassian2025}. Dada la naturaleza de la Educación Dual en Plenumsoft, se aplican principios de metodologías ágiles que permiten entregas funcionales rápidas y constantes. Este enfoque asegura que el sistema sea probado y validado por los interesados en etapas tempranas, reduciendo el riesgo de desviaciones entre los requerimientos iniciales y el producto final entregado al término de la residencia profesional.
+
+Como complemento a esta metodología, el cronograma de Sprints del Ciclo de Vida del Software permite visualizar la planeación temporal del desarrollo. Este recurso presenta el desglose estructurado de 12 Sprints quincenales organizados de enero a junio, detallando el título técnico de cada incremento funcional y sus objetivos principales de desarrollo.
+
+\begin{table}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{prism-uploads/cronograma_sprints.png}
+    \caption{Cronograma de Sprints del Ciclo de Vida del Software, organizado en 12 iteraciones quincenales de enero a noviembre con sus incrementos funcionales y objetivos de desarrollo.}
+    \label{tab:cronograma-sprints-sdlc}
+\end{table}
+
+El marco de trabajo Scrum, como implementación práctica de los principios ágiles, organiza el trabajo en unidades de tiempo fijas denominadas Sprints, durante los cuales el equipo de desarrollo se compromete a entregar un incremento funcional y verificable del producto. En el contexto del presente proyecto, cada Sprint tuvo una duración de dos semanas, lo que estableció un ciclo de retroalimentación constante con la asesora externa de Plenumsoft. Los eventos de Scrum adaptados al entorno de la residencia profesional incluyeron la planificación del Sprint al inicio de cada quincena, donde se definían los objetivos funcionales del incremento a desarrollar y los criterios de aceptación correspondientes, así como la revisión del Sprint al cierre, donde se validaba el funcionamiento del módulo entregado frente a los requerimientos establecidos. Este proceso de validación continua permitió detectar y corregir desviaciones en etapas tempranas del desarrollo, reduciendo significativamente el riesgo de entregar un producto final desalineado con las necesidades operativas reales de la Pyme~\cite{atlassian2025}.
+
+La elección de una metodología incremental resultó especialmente adecuada para el contexto de este proyecto de residencia profesional, dado que los requerimientos del sistema fueron evolucionando y refinándose conforme el estudiante adquiría un mayor entendimiento del negocio del cliente. A diferencia de los modelos de desarrollo en cascada, donde los requerimientos se congelan al inicio del proyecto, el enfoque ágil permitió incorporar ajustes a las reglas de negocio en cualquier Sprint sin comprometer la estabilidad de los módulos ya desarrollados, garantizando así que el producto final reflejara con fidelidad los procesos reales de \emph{Artesanías Peninsulares}.
+
+% -----------------------------------------------------------------------
+% 2.10 ASPECTOS LEGALES
+% Se añade un párrafo sobre Código de Comercio, LISR y CFDI/SAT.
+% -----------------------------------------------------------------------
+\section{Aspectos Legales y Normativos (México)}
+
+En el contexto nacional, el manejo de datos de usuarios y transacciones financieras debe alinearse con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares~\cite{lfpdppp2010}. Aunque el sistema opera actualmente de manera local, su arquitectura está diseñada para integrar en el futuro avisos de privacidad y protocolos de cifrado de datos, asegurando que la Pyme cumpla con las normativas legales vigentes en México respecto a la privacidad de sus colaboradores y clientes.
+
+Adicionalmente, es relevante considerar las obligaciones derivadas del Código de Comercio y de la Ley del Impuesto sobre la Renta (LISR) en lo que respecta al registro y conservación de comprobantes de transacciones comerciales. El sistema \emph{Artesanías Peninsulares} genera y almacena un historial detallado de cada venta realizada, incluyendo el monto total, el método de pago y el desglose de productos vendidos, lo cual sienta las bases para la futura integración con sistemas de facturación electrónica (CFDI) conforme a los lineamientos del Servicio de Administración Tributaria (SAT). Esta capacidad de trazabilidad financiera no solo cumple con las buenas prácticas de gobernanza de datos, sino que posiciona al sistema como una herramienta compatible con los requerimientos legales de operación formal de una Pyme en México, facilitando su eventual regularización fiscal y su incorporación a esquemas de venta en línea regulados.
+
+% =========================================================
+% CAPÍTULO 3 — DESARROLLO
+% =========================================================
+\chapter{Desarrollo}
+
+\section{Procedimiento y descripción de las actividades realizadas}
+
+El desarrollo del sistema \emph{Artesanías Peninsulares} se estructuró conforme a la metodología Scrum, adoptando un ciclo de vida incremental organizado en doce Sprints distribuidos de enero a noviembre de 2026. Esta elección respondió a la naturaleza evolutiva del proyecto: al tratarse de un sistema personalizado cuyas necesidades se precisarían y refinarían a lo largo del desarrollo, el marco Scrum con sus ciclos cortos de retroalimentación permitió incorporar cambios de manera ordenada sin comprometer la estabilidad de los módulos ya completados. Cada Sprint tuvo una duración base de dos semanas, extendida a tres en los módulos de mayor complejidad, y siguió el ciclo estándar de planificación al inicio, desarrollo durante la quincena y revisión con el Product Owner al cierre.
+
+El proyecto inició con una sesión de kick-off donde se delimitó el alcance del sistema, se identificaron los módulos requeridos y se estableció el cronograma de trabajo. Se acordó utilizar Trello como herramienta de gestión del Product Backlog y se definieron los roles del equipo: el representante de Plenumsoft como Product Owner, el asesor del ITM como Scrum Master, y el estudiante residente como Developer único. La tabla~\ref{tab:cronograma-cap3} presenta el cronograma general de actividades del proyecto.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.52\textwidth}|c|p{0.15\textwidth}|}
+\hline
+\textbf{Sprint} & \textbf{Actividad / Módulo} & \textbf{Duración} & \textbf{Período} \\ \hline
+1  & Arquitectura Base y Definición                   & 2 semanas & Enero       \\ \hline
+2  & CRUD de Inventario y Persistencia Local           & 2 semanas & Ene -- Feb  \\ \hline
+3  & Lógica de Punto de Venta y Gestión de Stock       & 3 semanas & Febrero     \\ \hline
+4  & Generación de Comprobantes e Impresión            & 1 semana  & Feb -- Mar  \\ \hline
+5  & Módulo de Egresos y Utilidad Neta                 & 3 semanas & Marzo       \\ \hline
+6  & Dashboards y Métricas de Rendimiento              & 2 semanas & Mar -- Abr  \\ \hline
+7  & Autenticación de Usuarios                        & 2 semanas & Abril       \\ \hline
+8  & Gestión de Roles y Permisos (RBAC)               & 2 semanas & Abr -- May  \\ \hline
+9  & Implementación de Interfaz para Clientes          & 2 semanas & Mayo        \\ \hline
+10 & Integración de Base de Datos en la Nube           & 2 semanas & Ago -- Sep  \\ \hline
+11 & Integración de APIs Externas y Despliegue         & 2 semanas & Oct -- Nov  \\ \hline
+12 & Aseguramiento de Calidad y Cierre Administrativo  & 2 semanas & Noviembre   \\ \hline
+\end{tabular}
+\caption{Cronograma de actividades por Sprint del proyecto \emph{Artesanías Peninsulares}.}
+\label{tab:cronograma-cap3}
+\end{table}
+
+Las secciones siguientes describen en detalle los objetivos y las actividades de desarrollo ejecutadas en cada Sprint, siguiendo el orden cronológico del ciclo de vida del proyecto.
+
+% ---------------------------------------------------------
+\section{Sprint 1 --- Arquitectura Base y Definición}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Inicializar el proyecto con el stack tecnológico seleccionado: Vite, React, TypeScript y Tailwind CSS & El proyecto compila sin errores y se ejecuta en modo desarrollo con la página de inicio visible en el navegador \\ \hline
+2 & Definir las interfaces de dominio en TypeScript que modelen todas las entidades del sistema & Las interfaces \texttt{Producto}, \texttt{Venta}, \texttt{Gasto}, \texttt{Usuario} e \texttt{ItemCarrito} están declaradas y el compilador no reporta errores de tipo \\ \hline
+3 & Implementar el enrutamiento interno mediante estado y la barra de navegación responsiva & La aplicación muestra el componente correcto al cambiar la variable \texttt{page}; la barra se adapta a dispositivos móviles \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~1 --- Arquitectura Base y Definición.}
+\label{tab:obj-sprint1}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~1 estableció los cimientos técnicos del sistema. Se inicializó el repositorio del proyecto con Vite como bundler de desarrollo, configurando React 18 con TypeScript en modo estricto y Tailwind CSS para el sistema de estilos utilitario. Esta combinación garantizó desde el inicio que cualquier componente futuro heredara las restricciones de tipo y el sistema de diseño definido en el primer Sprint.
+
+La actividad más crítica de esta iteración fue la declaración de todas las interfaces de dominio en el archivo \texttt{src/types/domain.ts}. Estas interfaces actúan como contratos formales entre las distintas capas del sistema: \texttt{Producto} define el catálogo de artesanías con sus imágenes y stock; \texttt{Venta} registra cada transacción con su folio, fecha, productos vendidos y método de pago; \texttt{Gasto} estructura los egresos operativos; \texttt{Usuario} modela las cuentas con su rol (\texttt{Admin} o \texttt{Cliente}); e \texttt{ItemCarrito} representa un artículo dentro del proceso de compra activo. Declarar estas interfaces antes de cualquier componente de interfaz garantizó que todos los módulos posteriores compartieran el mismo modelo de datos, eliminando la posibilidad de inconsistencias entre capas.
+
+Se implementó también el sistema de enrutamiento interno basado en una variable de estado \texttt{page} de tipo \texttt{Page}, un tipo unión de cadenas que enumera todas las vistas disponibles del sistema. Este enfoque, en lugar de un router externo, simplificó la gestión del flujo de navegación y permitió incorporar lógica de protección de rutas directamente en el componente raíz \texttt{App.tsx}. La barra de navegación \texttt{Navbar.tsx} se desarrolló con soporte responsivo mediante clases de Tailwind, mostrando un menú colapsable en dispositivos de pantalla reducida.
+
+% ---------------------------------------------------------
+\section{Sprint 2 --- CRUD de Inventario y Persistencia Local}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Desarrollar el módulo de Inventario con operaciones CRUD completas sobre la entidad \texttt{Producto} & El administrador puede crear, leer, editar y eliminar productos; los cambios persisten al recargar el navegador \\ \hline
+2 & Implementar carga y previsualización de imágenes múltiples en formato base64 con validación de tamaño & El sistema acepta hasta 5 imágenes por producto (máx.\ 2 MB cada una) y designa automáticamente la imagen principal \\ \hline
+3 & Añadir indicador visual de stock bajo configurable & Una alerta visual aparece en la tarjeta del producto cuando el stock cae por debajo de 10 unidades \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~2 --- CRUD de Inventario y Persistencia Local.}
+\label{tab:obj-sprint2}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~2 desarrolló el módulo de Inventario, que constituye el núcleo de la gestión de activos del negocio. Se construyó el componente \texttt{Inventario.tsx}, que presenta la lista de productos en una cuadrícula de tarjetas con imagen, nombre, categoría, precio y nivel de stock actual. Cada tarjeta expone acciones de edición y eliminación directamente accesibles para el administrador, minimizando los pasos necesarios para realizar ajustes operativos cotidianos.
+
+La gestión de imágenes fue uno de los desafíos técnicos más relevantes de esta iteración. Se utilizó la \texttt{FileReader API} del navegador para convertir los archivos seleccionados por el usuario a cadenas base64, permitiendo almacenarlas directamente como parte del objeto \texttt{Producto} sin requerir un servidor de almacenamiento externo en esta fase. Se implementó validación de tamaño máximo (2 MB por imagen) y de cantidad (hasta 5 imágenes por producto), con mensajes de error descriptivos para guiar al usuario. La primera imagen cargada se designa automáticamente como imagen principal, aunque el administrador puede modificar esta selección mediante un botón de acción en la galería de edición.
+
+Se incorporó además un indicador visual de stock bajo: cuando las existencias de un producto caen por debajo de diez unidades, la tarjeta muestra un badge de advertencia en color ámbar con la leyenda ``Stock bajo''. Esta funcionalidad responde directamente al primer problema identificado en el diagnóstico inicial, proporcionando visibilidad inmediata sobre los artículos que requieren reabastecimiento prioritario antes de incurrir en ventas fallidas durante temporadas de alta demanda.
+
+% ---------------------------------------------------------
+\section{Sprint 3 --- Lógica de Punto de Venta y Gestión de Stock}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Desarrollar el componente \texttt{Ventas.tsx} con gestión completa del carrito de compras & El carrito permite agregar, modificar cantidades y eliminar artículos, mostrando el subtotal actualizado en tiempo real \\ \hline
+2 & Implementar la función \texttt{procesarVenta()} que ejecuta el flujo completo de una transacción & Al procesar la venta se crea el registro con folio único, se descuenta el stock y se muestra el modal de confirmación \\ \hline
+3 & Validar que no sea posible vender más unidades de las disponibles en inventario & El sistema bloquea la adición al carrito cuando el stock disponible es insuficiente y muestra un mensaje de error \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~3 --- Lógica de Punto de Venta y Gestión de Stock.}
+\label{tab:obj-sprint3}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~3 implementó el núcleo funcional del Punto de Venta (POS), el módulo de mayor complejidad lógica del sistema. Se desarrolló el componente \texttt{Ventas.tsx}, que divide la pantalla en dos paneles: el catálogo de productos disponibles a la izquierda y el resumen del carrito activo a la derecha. El vendedor puede buscar productos por nombre, filtrarlos por categoría y agregarlos al carrito con un clic, mientras que el panel derecho actualiza el subtotal en tiempo real.
+
+La función \texttt{procesarVenta()} fue diseñada como una operación atómica que encadena tres acciones en secuencia: primero, genera un folio único con el formato \texttt{FAC-\{timestamp\}} que garantiza la unicidad de cada registro sin requerir un contador externo; segundo, descuenta la cantidad vendida de cada producto en el inventario, actualizando el estado global de forma que el cambio sea inmediatamente visible en el módulo de Inventario; tercero, presenta un modal de confirmación con el resumen de la venta, el total facturado y el método de pago seleccionado. Esta atomicidad garantiza que no pueda existir una venta registrada sin su correspondiente ajuste de stock, eliminando la discrepancia entre el inventario físico y el registrado que era el problema central del diagnóstico inicial.
+
+La validación de stock se implementó en dos niveles: en el momento de agregar al carrito (impidiendo agregar más unidades de las disponibles) y en el momento de procesar la venta (verificando que el stock no haya cambiado entre que el artículo se agregó y se confirmó el pago). Este Sprint se extendió a tres semanas debido a la complejidad de los escenarios de borde en la validación concurrente de stock.
+
+% ---------------------------------------------------------
+\section{Sprint 4 --- Generación de Comprobantes e Impresión}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Implementar un ticket imprimible de 80\,mm compatible con impresoras térmicas de punto de venta & El ticket se imprime correctamente desde el navegador, mostrando folio, fecha, productos, totales y método de pago \\ \hline
+2 & Configurar estilos CSS dedicados para impresión que oculten la interfaz administrativa & Al imprimir, solo se muestra el contenido del ticket; la barra de navegación y los paneles laterales no aparecen \\ \hline
+3 & Requerir autenticación antes de confirmar el pago y redirigir automáticamente al carrito tras el inicio de sesión & Un usuario no autenticado que intenta pagar es redirigido al formulario de login; al iniciar sesión regresa al carrito con los artículos intactos \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~4 --- Generación de Comprobantes e Impresión.}
+\label{tab:obj-sprint4}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~4 incorporó la funcionalidad de comprobante imprimible, un requerimiento operativo indispensable para el contexto de punto de venta presencial en el que opera \emph{Artesanías Peninsulares}. Se desarrolló el componente \texttt{TicketImpresion.tsx}, que genera una vista en formato de 80\,mm de ancho, el estándar de las impresoras térmicas de recibo más comunes en el comercio minorista.
+
+El mecanismo de impresión se basó en la API nativa \texttt{window.print()} del navegador, complementada con una hoja de estilos CSS dedicada que utiliza la directiva \texttt{@media print} para controlar la visibilidad de los elementos. Las clases \texttt{print:block} y \texttt{print:hidden} de Tailwind CSS permiten que solo el componente del ticket sea visible al imprimir, mientras que toda la interfaz administrativa (barra de navegación, paneles, botones de acción) queda oculta. El ticket incluye el logotipo del negocio, número de folio, fecha y hora de la transacción, desglose de artículos con cantidad y precio unitario, subtotal, impuesto y total final, así como el método de pago utilizado.
+
+En este Sprint también se introdujo la barrera de autenticación antes del pago. Si el usuario intenta confirmar una compra sin haber iniciado sesión, el sistema almacena la página de retorno (\texttt{returnToPage = 'ventas'}) y lo redirige al formulario de login. Una vez que el usuario se autentica exitosamente, el sistema lo devuelve automáticamente al carrito con todos los artículos seleccionados intactos, garantizando que la interrupción por login no afecte la experiencia de compra.
+
+% ---------------------------------------------------------
+\section{Sprint 5 --- Módulo de Egresos y Utilidad Neta}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Desarrollar el módulo de Compras para el registro de egresos operativos & El administrador puede registrar un gasto con concepto, categoría, cantidad y precio unitario; el monto total se calcula automáticamente \\ \hline
+2 & Integrar los egresos registrados al motor de cálculo de reportes financieros & La utilidad neta mostrada en el módulo de Reportes refleja en tiempo real la diferencia entre ventas y gastos registrados \\ \hline
+3 & Implementar categorización de egresos para facilitar el análisis financiero & Los gastos se clasifican en categorías predefinidas (logística, insumos, operativos, otros) y son filtrables en la vista de Compras \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~5 --- Módulo de Egresos y Utilidad Neta.}
+\label{tab:obj-sprint5}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~5 desarrolló el módulo de Compras, que cierra el ciclo financiero del sistema al incorporar el registro formal de los egresos operativos. Hasta este punto, el sistema podía calcular los ingresos totales con precisión, pero carecía de visibilidad sobre los gastos, lo que hacía imposible determinar la rentabilidad real del negocio. Con este módulo, el administrador puede registrar cualquier egreso operativo: adquisición de materia prima o insumos, costos de logística y envío, gastos de embalaje, servicios de terceros o cualquier otro concepto relevante para el negocio.
+
+Cada egreso se registra mediante la entidad \texttt{Gasto}, que almacena el concepto descriptivo, la categoría, la cantidad de unidades y el precio unitario. El monto total del gasto se calcula automáticamente como \texttt{cantidad $\times$ precio unitario}, eliminando la posibilidad de errores aritméticos en el registro. La categorización permite al administrador agrupar y analizar los egresos por tipo, facilitando la identificación de las áreas de mayor costo operativo y la toma de decisiones de optimización.
+
+La integración con el motor de reportes fue directa: el contexto global \texttt{AdminProvider} expone tanto el arreglo de ventas como el de gastos a cualquier componente que los consuma, de forma que el módulo de Reportes siempre trabaja sobre el estado más reciente de ambas colecciones. Este Sprint, que se extendió a tres semanas, sentó las bases para el tablero de indicadores financieros que se desarrollaría en el Sprint siguiente.
+
+% ---------------------------------------------------------
+\section{Sprint 6 --- Dashboards y Métricas de Rendimiento}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Construir el tablero de Reportes Financieros con cálculo en tiempo real de KPIs & Las tarjetas de ingresos, egresos, utilidad neta, ticket promedio y producto estrella se actualizan sin recargar la página \\ \hline
+2 & Implementar retroalimentación visual cromática según el estado financiero & El fondo de la tarjeta de utilidad neta es verde cuando hay ganancia y rojo cuando hay pérdida \\ \hline
+3 & Presentar el historial de ventas y de gastos en tablas paginadas ordenadas cronológicamente & El administrador puede consultar el detalle de cada transacción con fecha, folio y monto desde el módulo de Reportes \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~6 --- Dashboards y Métricas de Rendimiento.}
+\label{tab:obj-sprint6}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~6 construyó el tablero de Reportes Financieros, que transforma los datos acumulados de ventas y gastos en indicadores de gestión accionables. El componente \texttt{Reportes.tsx} presenta cuatro tarjetas de KPI en la parte superior de la pantalla: ingresos totales del periodo, egresos totales, utilidad neta y ticket promedio. Debajo de las tarjetas se muestra el producto estrella, determinado como el artículo con mayor cantidad de unidades vendidas en el periodo seleccionado.
+
+La retroalimentación visual cromática en la tarjeta de utilidad neta es una de las características más valoradas por los usuarios no técnicos del sistema: cuando la diferencia entre ingresos y egresos es positiva, el fondo de la tarjeta es verde, señalando un periodo rentable; cuando es negativa, el fondo es rojo, alertando inmediatamente sobre una situación de pérdidas que requiere atención. Este diseño elimina la necesidad de interpretar cifras numéricas para obtener una evaluación inmediata del estado financiero del negocio.
+
+El módulo también presenta dos tablas paginadas: el historial de ventas con folio, fecha, resumen de productos y total; y el historial de egresos con concepto, categoría, fecha y monto. Ambas tablas están ordenadas cronológicamente de más reciente a más antigua, permitiendo al administrador localizar rápidamente cualquier transacción específica. Los cálculos de todos los indicadores se realizan mediante funciones puras declaradas en el módulo de dominio \texttt{src/domain/financial.ts}, lo que garantiza que la lógica financiera sea independiente de la capa de presentación y pueda ser probada de forma aislada.
+
+% ---------------------------------------------------------
+\section{Sprint 7 --- Autenticación de Usuarios}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Implementar una pantalla unificada de inicio de sesión y registro de nuevas cuentas & El componente \texttt{Login.tsx} alterna entre ambos modos sin navegar a una página distinta; ambos flujos funcionan correctamente \\ \hline
+2 & Configurar validaciones en cascada para el formulario de registro & El sistema valida formato de correo (regex), longitud mínima de contraseña (8 caracteres), unicidad de nombre de usuario y unicidad de correo antes de crear la cuenta \\ \hline
+3 & Asignar rol automáticamente según el origen del registro & Las cuentas creadas por autoregistro público reciben el rol \texttt{Cliente}; las creadas desde el panel de administración reciben el rol \texttt{Admin} \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~7 --- Autenticación de Usuarios.}
+\label{tab:obj-sprint7}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~7 implementó el sistema de autenticación de usuarios. Se diseñó el componente \texttt{Login.tsx} como una pantalla única que alterna entre el modo de inicio de sesión y el modo de registro mediante un interruptor visual, evitando la navegación a páginas separadas y reduciendo la fricción en el flujo de acceso. El modo de inicio de sesión acepta tanto el nombre de usuario como el correo electrónico como identificador, dando flexibilidad al usuario para recordar cualquiera de los dos datos.
+
+El flujo de registro implementa validaciones en cascada que se ejecutan secuencialmente antes de crear la cuenta: primero verifica que el nombre de usuario no esté vacío y no contenga caracteres especiales; a continuación valida el formato del correo electrónico mediante una expresión regular estándar; después comprueba que la contraseña tenga al menos ocho caracteres; finalmente verifica contra el estado global que tanto el nombre de usuario como el correo electrónico no estén ya registrados en el sistema. Cada validación fallida interrumpe el proceso y muestra un mensaje descriptivo junto al campo correspondiente, guiando al usuario hacia la corrección sin mostrar errores genéricos.
+
+La asignación automática de roles implementa la regla de negocio central del sistema de acceso: cualquier usuario que se registre de manera autónoma a través del formulario público recibe el rol \texttt{Cliente}, que restringe su acceso a las vistas del catálogo, favoritos y carrito de compras. Las cuentas con rol \texttt{Admin} solo pueden ser creadas por un administrador activo desde el módulo de Usuarios, garantizando que el acceso a los módulos sensibles del negocio no pueda obtenerse mediante autoregistro.
+
+% ---------------------------------------------------------
+\section{Sprint 8 --- Gestión de Roles y Permisos (RBAC)}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Implementar el RBAC completo mediante renderizado condicional en toda la aplicación & Los módulos de Inventario, Compras, Reportes y Usuarios solo son visibles y accesibles para el rol \texttt{Admin} \\ \hline
+2 & Desarrollar el módulo de Usuarios para la gestión del personal & El administrador puede crear, consultar y eliminar cuentas de usuario; la eliminación del administrador principal está bloqueada \\ \hline
+3 & Proteger las rutas administrativas contra acceso directo por URL o manipulación de estado & Un usuario con rol \texttt{Cliente} que intente acceder a una ruta administrativa es redirigido a la pantalla de acceso denegado \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~8 --- Gestión de Roles y Permisos (RBAC).}
+\label{tab:obj-sprint8}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~8 implementó el Control de Acceso Basado en Roles (RBAC) en toda la aplicación, aplicando el principio de mínimo privilegio: cada perfil de usuario accede únicamente a los módulos estrictamente necesarios para sus funciones. La implementación se realizó mediante renderizado condicional en el componente raíz \texttt{App.tsx}: la constante \texttt{esAdmin} evalúa el rol del usuario autenticado y determina qué vistas se renderizan. Los módulos de Inventario, Compras, Reportes y Usuarios quedan envueltos en una condición que los hace inaccesibles para cualquier rol distinto de \texttt{Admin}.
+
+Como salvaguarda adicional contra la manipulación directa del estado, se definió un arreglo \texttt{PAGINAS\_ADMIN} con las rutas protegidas. Si un usuario con rol \texttt{Cliente} intenta navegar programáticamente a alguna de estas rutas, el sistema muestra el componente \texttt{SinPermisos} en lugar del módulo solicitado, informando al usuario que no cuenta con los privilegios necesarios. Esta doble capa de protección (renderizado condicional + verificación de ruta) garantiza que la segmentación de acceso sea robusta incluso ante escenarios de uso anómalo.
+
+El módulo de Usuarios se desarrolló como una tabla que lista todos los usuarios registrados con su nombre, correo y rol. El administrador puede promover o degradar roles desde esta interfaz, así como eliminar cuentas inactivas. Se implementó una salvaguarda que impide la eliminación del usuario con rol \texttt{Admin} cuyo identificador coincide con el del administrador principal del sistema, evitando que el sistema quede sin cuenta de administración por una operación accidental.
+
+% ---------------------------------------------------------
+\section{Sprint 9 --- Implementación de Interfaz para Clientes}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Desarrollar el módulo de Favoritos con listas independientes por usuario & Cada usuario autenticado tiene su propia lista de favoritos; los favoritos de un usuario no son visibles para otro \\ \hline
+2 & Implementar el componente \texttt{ProductoDetalle.tsx} con galería de imágenes navegable & El usuario puede ver todas las imágenes del producto y navegar entre ellas; la galería se adapta al dispositivo (bottom-sheet en móvil, modal en escritorio) \\ \hline
+3 & Presentar el catálogo público con filtros por categoría accesibles sin autenticación & Un visitante no registrado puede explorar el catálogo completo y filtrar por categoría sin necesidad de iniciar sesión \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~9 --- Implementación de Interfaz para Clientes.}
+\label{tab:obj-sprint9}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~9 completó la experiencia digital orientada al perfil \texttt{Cliente}, cerrando el ciclo de desarrollo de los módulos funcionales de la primera fase del proyecto. El módulo de Favoritos se implementó mediante la entidad \texttt{Record<string, number[]>}, una estructura de diccionario que asocia el identificador de cada usuario con un arreglo de identificadores de productos guardados como favoritos. Esta estructura garantiza que las listas sean completamente independientes entre usuarios y que el tiempo de consulta sea constante sin importar el tamaño del catálogo.
+
+El componente \texttt{ProductoDetalle.tsx} enriqueció significativamente la experiencia de compra del cliente al presentar la galería completa de imágenes del artículo seleccionado de forma interactiva. En dispositivos de escritorio, la galería se muestra como un modal centrado con navegación mediante flechas laterales; en dispositivos móviles, adopta el patrón bottom-sheet, que emerge desde la parte inferior de la pantalla siguiendo las convenciones de interacción nativas de los sistemas operativos móviles. Esta adaptación responsiva elimina la necesidad de desarrollar una aplicación móvil separada para la etapa inicial del proyecto.
+
+La vista del catálogo público, desarrollada en \texttt{Home.tsx}, presenta los productos mediante tarjetas visuales con imagen principal, nombre, categoría y precio. Los filtros por categoría se implementaron como botones de selección única que actúan sobre el estado local del componente, filtrando la lista de productos en tiempo real sin requerir consultas adicionales al servidor. El catálogo es completamente accesible sin autenticación, permitiendo que cualquier visitante explore la oferta del negocio antes de decidir registrarse para realizar una compra.
+
+% ---------------------------------------------------------
+\section{Sprint 10 --- Integración de Base de Datos en la Nube}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Diseñar el esquema relacional en Supabase (PostgreSQL) para las entidades del sistema & Las tablas \texttt{productos}, \texttt{ventas}, \texttt{compras}, \texttt{usuarios}, \texttt{favoritos} y \texttt{tarjetas} están creadas con sus relaciones y restricciones definidas \\ \hline
+2 & Implementar repositorios desacoplados bajo \texttt{src/infrastructure/repositories/} & Cada repositorio expone funciones CRUD asíncronas que abstraen el acceso a Supabase; los proveedores de contexto los consumen sin conocer el mecanismo de persistencia \\ \hline
+3 & Migrar los módulos de administración para operar sobre Supabase en lugar del estado local & Las operaciones de creación, edición y eliminación en Inventario, Ventas, Compras y Usuarios persisten en la base de datos en la nube \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~10 --- Integración de Base de Datos en la Nube.}
+\label{tab:obj-sprint10}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~10 marcó la transición del sistema desde un prototipo de persistencia local hacia una plataforma en la nube con base de datos relacional. Se seleccionó Supabase como proveedor de Backend-as-a-Service por su compatibilidad con PostgreSQL, su API REST autogenerada y su SDK oficial para JavaScript/TypeScript (\texttt{@supabase/supabase-js}), que permitió integrar las operaciones de base de datos con tipado estático sin requerir un servidor intermedio.
+
+El diseño del esquema relacional se realizó en el panel de administración de Supabase, definiendo seis tablas principales: \texttt{productos} (catálogo de artesanías), \texttt{ventas} (registro de transacciones comerciales), \texttt{compras} (egresos operativos), \texttt{usuarios} (cuentas de personal), \texttt{favoritos} (productos guardados por cliente) y \texttt{tarjetas} (métodos de pago registrados). Se establecieron las claves primarias, foráneas y restricciones de integridad referencial correspondientes a cada relación del modelo de dominio definido en el Sprint~1.
+
+La implementación de los repositorios de infraestructura fue el componente arquitectónico más relevante de esta iteración. Se crearon seis módulos bajo \texttt{src/infrastructure/repositories/}, uno por entidad, cada uno exponiendo funciones asíncronas con \texttt{async/await} para las operaciones CRUD. Esta capa de abstracción garantizó que \texttt{AdminProvider}, \texttt{AuthProvider} y \texttt{CatalogProvider} pudieran delegar el acceso a datos sin acoplarse a la implementación específica de Supabase, respetando el principio de inversión de dependencias y facilitando cualquier migración futura de proveedor de nube.
+
+% ---------------------------------------------------------
+\section{Sprint 11 --- Integración de APIs Externas y Despliegue}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Configurar Supabase Auth como proveedor de autenticación centralizado & Los flujos de registro, inicio de sesión y cierre de sesión operan a través de Supabase Auth; la sesión persiste entre recargas de página \\ \hline
+2 & Integrar el módulo de favoritos y tarjetas de pago con sus repositorios de Supabase & Los favoritos y métodos de pago del usuario se recuperan de la base de datos al iniciar sesión y se sincronizan en tiempo real \\ \hline
+3 & Desplegar la aplicación en un entorno de producción accesible vía web & La aplicación está disponible en una URL pública y funciona correctamente con las credenciales de Supabase en producción \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~11 --- Integración de APIs Externas y Despliegue.}
+\label{tab:obj-sprint11}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~11 completó la integración con Supabase al centralizar la autenticación en Supabase Auth, reemplazando el sistema de sesión local implementado en los Sprints~7 y~8. Se implementó el módulo \texttt{src/infrastructure/auth.ts}, que encapsula todas las operaciones de autenticación: \texttt{iniciarSesion()}, \texttt{registrarse()}, \texttt{cerrarSesion()}, \texttt{getUsuarioActual()} y el listener \texttt{onAuthChange()}, que suscribe al proveedor \texttt{AuthProvider} a los cambios de sesión emitidos por Supabase en tiempo real. Esta arquitectura garantiza que el estado de autenticación de la aplicación siempre refleje fielmente el estado de la sesión en el servidor, incluyendo la expiración automática de tokens y la revocación de sesiones.
+
+Las variables de entorno \texttt{VITE\_SUPABASE\_URL} y \texttt{VITE\_SUPABASE\_ANON\_KEY} se configuraron en el archivo \texttt{.env} del proyecto y se inyectan en tiempo de compilación mediante Vite, garantizando que las credenciales no queden expuestas en el repositorio de código fuente. El cliente de Supabase se inicializa en \texttt{src/supabaseClient.ts} y se importa como singleton por todos los repositorios de infraestructura, asegurando que todas las operaciones de base de datos compartan la misma conexión autenticada.
+
+El despliegue del sistema se realizó siguiendo el proceso estándar para aplicaciones React construidas con Vite: se ejecutó \texttt{npm run build} para generar los artefactos estáticos optimizados en el directorio \texttt{dist/}, y posteriormente se configuró el hosting en un servicio de despliegue en la nube. Se verificó que todas las variables de entorno de producción estuvieran correctamente configuradas en el entorno de despliegue y que las reglas de enrutamiento del servidor redirigieran todas las rutas al \texttt{index.html} para soportar la navegación del lado del cliente propia de una SPA.
+
+% ---------------------------------------------------------
+\section{Sprint 12 --- Aseguramiento de Calidad y Cierre Administrativo}
+% ---------------------------------------------------------
+
+\subsection{Objetivos del Sprint}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.44\textwidth}|p{0.40\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Objetivo} & \textbf{Criterio de aceptación} \\ \hline
+1 & Ejecutar pruebas funcionales sobre los flujos críticos del sistema en el entorno de producción & Los flujos de registro de usuario, inicio de sesión, procesamiento de venta, descuento de stock y cálculo de utilidad neta se ejecutan sin errores en producción \\ \hline
+2 & Validar el comportamiento del RBAC para ambos perfiles de usuario & Un usuario \texttt{Cliente} no puede acceder a ningún módulo administrativo; un usuario \texttt{Admin} accede a todos los módulos sin restricciones \\ \hline
+3 & Elaborar la documentación técnica del sistema y preparar la entrega final de la residencia & El reporte de residencia, el reporte de gestión ágil y los anexos están completos y listos para su presentación \\ \hline
+\end{tabular}
+\caption{Objetivos del Sprint~12 --- Aseguramiento de Calidad y Cierre Administrativo.}
+\label{tab:obj-sprint12}
+\end{table}
+
+\subsection{Desarrollo y Ejecución}
+
+El Sprint~12 se dedicó al aseguramiento de la calidad del sistema y a las actividades de cierre administrativo de la residencia profesional. Se ejecutaron pruebas funcionales manuales sobre los flujos críticos del sistema en el entorno de producción, siguiendo una lista de verificación estructurada por módulo: registro e inicio de sesión con credenciales válidas e inválidas; navegación del catálogo y filtrado por categoría; adición de productos al carrito con validación de stock; procesamiento de venta completo con verificación del descuento en inventario; registro de un egreso y verificación de su impacto en la utilidad neta del módulo de Reportes; y gestión de usuarios desde el panel administrativo.
+
+Las pruebas de RBAC se realizaron con dos cuentas de usuario simultáneas en sesiones de navegador diferentes: una cuenta \texttt{Admin} y una cuenta \texttt{Cliente}. Se verificó que la cuenta \texttt{Cliente} no pudiera acceder a las rutas administrativas bajo ningún escenario de manipulación de estado, y que la cuenta \texttt{Admin} tuviera acceso irrestricto a todos los módulos del sistema. Los resultados de estas pruebas confirmaron el correcto funcionamiento de las salvaguardas implementadas en el Sprint~8.
+
+Paralelamente a las actividades de prueba, se elaboró la documentación técnica del proyecto: el presente Reporte Final de Residencia Profesional, el Reporte de Gestión Ágil con el detalle de cada Sprint, y los Anexos requeridos por el Instituto Tecnológico de Mérida. Este cierre administrativo consolidó el trabajo realizado durante los doce Sprints en un conjunto de evidencias formales que acreditan el cumplimiento integral de los objetivos planteados al inicio de la residencia profesional.
+
+% =========================================================
+% CAPÍTULO 4 — RESULTADOS
+% =========================================================
+\chapter{Resultados}
+
+\section{Resultados obtenidos}
+
+Al término del periodo de residencia profesional, el sistema \emph{Artesanías Peninsulares} fue desarrollado e implementado en su totalidad, cubriendo íntegramente los tres problemas identificados en el diagnóstico inicial y cumple con los seis objetivos específicos planteados al inicio del proyecto. La tabla~\ref{tab:resultados-objetivos} presenta la correspondencia directa entre cada objetivo específico y el módulo o funcionalidad que lo concreta.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Objetivo específico} & \textbf{Resultado alcanzado} \\ \hline
+Analizar procesos actuales e identificar flujos de información críticos & Product Backlog definido con historias de usuario priorizadas; cronograma de 12 Sprints establecido en la sesión de kick-off \\ \hline
+Diseñar arquitectura de datos escalable con TypeScript & 5 interfaces centrales definidas; arquitectura en capas domain / infrastructure / application implementada con repositorios desacoplados \\ \hline
+Desarrollar módulo de catálogo y carrito de compras con descuento automático de stock & Módulos \texttt{Home.tsx}, \texttt{Ventas.tsx} y \texttt{ProductoDetalle.tsx} operativos; stock se descuenta automáticamente al procesar cada venta \\ \hline
+Desarrollar tablero de reportes financieros con cálculo de utilidad neta & Módulo \texttt{Reportes.tsx} con cálculo en tiempo real de utilidad neta, ticket promedio y producto estrella \\ \hline
+Configurar esquema RBAC con autenticación diferida en checkout & Sistema de roles \texttt{Admin} / \texttt{Cliente} implementado en toda la aplicación; flujo de checkout con autenticación diferida operativo \\ \hline
+Validar funcionamiento e implementar persistencia en la nube & Pruebas funcionales completadas; migración a Supabase finalizada en Sprint~10--12 con repositorios de infraestructura implementados y sistema desplegado en producción \\ \hline
+\end{tabular}
+\caption{Correspondencia entre objetivos específicos y resultados alcanzados.}
+\label{tab:resultados-objetivos}
+\end{table}
+
+\textbf{Módulos entregados}
+
+El sistema cuenta con ocho vistas principales organizadas en dos perfiles de usuario. Para el perfil \textbf{Administrador}: el módulo de Inventario ofrece gestión completa de productos con soporte para imágenes múltiples y alertas visuales de stock bajo; el módulo de Compras registra los egresos operativos con cálculo automático de totales; el módulo de Reportes presenta los KPIs financieros del negocio en tiempo real; el módulo de Usuarios permite la administración del personal con segregación de roles. Para el perfil \textbf{Cliente}: la vista de inicio presenta el catálogo público con filtros por categoría; la vista de favoritos guarda los productos de interés del usuario con persistencia individual; el carrito de compras gestiona la selección y el flujo completo de pago; la vista de detalle de producto muestra la galería de imágenes y la información completa del artículo.
+
+\textbf{Arquitectura del sistema}
+
+El sistema implementa una arquitectura de tres capas. La capa de dominio (\texttt{src/domain/}) contiene las interfaces TypeScript y las reglas de negocio puras. La capa de infraestructura (\texttt{src/infrastructure/}) encapsula el acceso a datos mediante repositorios desacoplados que abstraen el mecanismo de persistencia (inicialmente \texttt{localStorage}, migrado progresivamente a Supabase). La capa de aplicación (\texttt{src/application/}) gestiona el estado global mediante el patrón Context + Provider de React. Esta separación garantiza que los módulos de presentación sean independientes del mecanismo de persistencia, respetando el principio de responsabilidad única y facilitando la escalabilidad futura del sistema. El diagrama de arquitectura de componentes se presenta en la figura~\ref{fig:anexo-arquitectura-componentes} en los Anexos.
+
+La interfaz pública del sistema --- catálogo, favoritos y carrito de compras --- se muestra en las figuras~\ref{fig:anexo-catalogo-web}, \ref{fig:anexo-favoritos-web} y~\ref{fig:anexo-carrito-web}, las cuales evidencian el nivel de terminación de la experiencia de usuario en el perfil \texttt{Cliente}.
+
+\textbf{Métricas del sistema}
+
+La tabla~\ref{tab:metricas-sistema} presenta las métricas de desarrollo del sistema al cierre del periodo de residencia, como evidencia cuantitativa del alcance del trabajo realizado.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Indicador} & \textbf{Valor} \\ \hline
+Vistas / páginas principales                               & 8              \\ \hline
+Componentes reutilizables                                  & 6              \\ \hline
+Líneas de código fuente (TypeScript + TSX, aprox.)         & 2{,}600        \\ \hline
+Sprints completados                                        & 12 de 12       \\ \hline
+Entidades persistidas                                      & 7              \\ \hline
+Repositorios de infraestructura (Supabase)                 & 6              \\ \hline
+Historias de usuario implementadas (módulo POS)            & 7              \\ \hline
+\end{tabular}
+\caption{Métricas de desarrollo del sistema \emph{Artesanías Peninsulares} al cierre del periodo de residencia.}
+\label{tab:metricas-sistema}
+\end{table}
+
+% ---------------------------------------------------------
+\section{Evidencia visual del sistema}
+% ---------------------------------------------------------
+
+Las siguientes secciones presentan capturas de pantalla de las vistas principales del sistema \emph{Artesanías Peninsulares} en su estado final de producción, organizadas por módulo funcional. Las imágenes constituyen evidencia del nivel de terminación y calidad de la interfaz de usuario entregada al cliente.
+
+% ---------------------------------------------------------
+\subsection{Módulo de Inventario}
+% ---------------------------------------------------------
+
+El módulo de Inventario es la vista de gestión principal del perfil Administrador. La figura~\ref{fig:cap-inventario} muestra la cuadrícula de tarjetas de productos, donde cada tarjeta presenta la imagen principal, el nombre del artículo, la categoría, el precio unitario y el nivel de stock. Las tarjetas con stock bajo muestran de forma prominente el badge de alerta en color ámbar, permitiendo al administrador identificar de un vistazo los productos que requieren reabastecimiento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_inventario.png}
+\caption{Vista del módulo de Inventario con cuadrícula de productos y alerta de stock bajo.}
+\label{fig:cap-inventario}
+\end{figure}
+
+La figura~\ref{fig:cap-inventario-form} muestra el formulario de alta y edición de producto, que incluye los campos de nombre, categoría, descripción, precio y stock, así como la sección de carga de imágenes múltiples con previsualización en tiempo real y controles de selección de imagen principal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_inventario_form.png}
+\caption{Formulario de alta y edición de producto con carga de imágenes múltiples.}
+\label{fig:cap-inventario-form}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Módulo de Punto de Venta}
+% ---------------------------------------------------------
+
+El Punto de Venta es el módulo de mayor frecuencia de uso en el sistema, ya que concentra el flujo transaccional diario del negocio. La figura~\ref{fig:cap-ventas} ilustra la interfaz dividida en dos paneles: el catálogo de productos disponibles a la izquierda, con barra de búsqueda y filtros por categoría, y el resumen del carrito activo a la derecha con el subtotal calculado en tiempo real.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_ventas.png}
+\caption{Vista del módulo de Punto de Venta con catálogo y carrito de compras activo.}
+\label{fig:cap-ventas}
+\end{figure}
+
+La figura~\ref{fig:cap-ticket} presenta el comprobante de venta imprimible en formato de 80\,mm, que incluye el folio único de la transacción, la fecha y hora, el desglose de artículos con sus cantidades y precios unitarios, el total final y el método de pago utilizado.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{prism-uploads/cap_ticket.png}
+\caption{Comprobante de venta imprimible en formato 80\,mm compatible con impresoras térmicas.}
+\label{fig:cap-ticket}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Módulo de Reportes Financieros}
+% ---------------------------------------------------------
+
+El tablero de Reportes Financieros consolida en una sola vista los indicadores clave de rendimiento del negocio. La figura~\ref{fig:cap-reportes} muestra las cuatro tarjetas de KPI en la parte superior (ingresos totales, egresos totales, utilidad neta y ticket promedio), seguidas del bloque del producto estrella y las tablas detalladas del historial de ventas y egresos ordenadas cronológicamente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_reportes.png}
+\caption{Tablero de Reportes Financieros con KPIs en tiempo real e historial de transacciones.}
+\label{fig:cap-reportes}
+\end{figure}
+
+La retroalimentación visual cromática de la tarjeta de utilidad neta es claramente visible en la figura: el fondo verde indica que el negocio opera con ganancias en el periodo consultado. Esta señal visual permite al administrador evaluar la salud financiera del negocio en segundos, sin necesidad de interpretar cifras numéricas.
+
+% ---------------------------------------------------------
+\subsection{Módulo de Compras (Egresos)}
+% ---------------------------------------------------------
+
+El módulo de Compras permite registrar y consultar los egresos operativos del negocio. La figura~\ref{fig:cap-compras} muestra la lista de gastos registrados con su concepto, categoría, fecha y monto, junto al formulario de registro de nuevo egreso donde el monto total se calcula automáticamente a partir de la cantidad y el precio unitario ingresados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_compras.png}
+\caption{Vista del módulo de Compras con historial de egresos y formulario de registro.}
+\label{fig:cap-compras}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Módulo de Gestión de Usuarios}
+% ---------------------------------------------------------
+
+La figura~\ref{fig:cap-usuarios} muestra el módulo de Gestión de Usuarios, exclusivo del perfil Administrador. La vista presenta la tabla de cuentas registradas con nombre, correo electrónico y rol asignado (\texttt{Admin} o \texttt{Cliente}), junto a los controles para crear nuevas cuentas de personal o eliminar cuentas inactivas. El badge de rol \texttt{Admin} aparece resaltado en color para distinguirlo visualmente del rol \texttt{Cliente}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_usuarios.png}
+\caption{Vista del módulo de Gestión de Usuarios con tabla de cuentas y control de roles.}
+\label{fig:cap-usuarios}
+\end{figure}
+
+% ---------------------------------------------------------
+\subsection{Catálogo Público y Experiencia del Cliente}
+% ---------------------------------------------------------
+
+La experiencia del perfil \texttt{Cliente} se inicia en la vista del catálogo público, accesible sin autenticación. La figura~\ref{fig:cap-catalogo} muestra la cuadrícula de productos disponibles con filtros por categoría en la parte superior y tarjetas de producto con imagen, nombre y precio. Esta vista representa el canal de ventas digital del negocio, diseñado para ser explorado tanto desde dispositivos de escritorio como desde teléfonos móviles.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_catalogo.png}
+\caption{Catálogo público de productos con filtros por categoría, accesible sin autenticación.}
+\label{fig:cap-catalogo}
+\end{figure}
+
+La figura~\ref{fig:cap-detalle} ilustra la vista de detalle del producto, que presenta la galería de imágenes navegable, la descripción completa del artículo, el precio, el nivel de stock disponible y los controles para agregar el producto al carrito de compras o marcarlo como favorito.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_detalle.png}
+\caption{Vista de detalle de producto con galería navegable y controles de compra y favoritos.}
+\label{fig:cap-detalle}
+\end{figure}
+
+La figura~\ref{fig:cap-carrito} muestra el carrito de compras del cliente con el resumen de artículos seleccionados, controles de cantidad y el botón de procesamiento del pago. El flujo de checkout requiere autenticación, y el sistema preserva el contenido del carrito durante el proceso de inicio de sesión para no interrumpir la experiencia de compra.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{prism-uploads/cap_carrito.png}
+\caption{Vista del carrito de compras del perfil Cliente con resumen y flujo de checkout.}
+\label{fig:cap-carrito}
+\end{figure}
+
+% ---------------------------------------------------------
+\section{Pruebas funcionales}
+% ---------------------------------------------------------
+
+Se ejecutaron pruebas funcionales manuales sobre los flujos críticos del sistema en el entorno de producción al cierre del Sprint~12. La tabla~\ref{tab:pruebas-funcionales} presenta el resumen de los casos de prueba ejecutados con sus resultados.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.38\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+\hline
+\textbf{No.} & \textbf{Caso de prueba} & \textbf{Resultado} & \textbf{Módulo} \\ \hline
+1  & Registro de nuevo usuario con validaciones en cascada            & \textcolor{green!60!black}{\textbf{Aprobado}} & Login           \\ \hline
+2  & Inicio de sesión con correo y con nombre de usuario              & \textcolor{green!60!black}{\textbf{Aprobado}} & Login           \\ \hline
+3  & Acceso a módulo administrativo con cuenta \texttt{Cliente}       & \textcolor{green!60!black}{\textbf{Aprobado}} & RBAC            \\ \hline
+4  & Alta de producto con 3 imágenes y verificación en inventario      & \textcolor{green!60!black}{\textbf{Aprobado}} & Inventario      \\ \hline
+5  & Alerta de stock bajo al reducir existencias a 5 unidades          & \textcolor{green!60!black}{\textbf{Aprobado}} & Inventario      \\ \hline
+6  & Procesamiento de venta con descuento automático de stock          & \textcolor{green!60!black}{\textbf{Aprobado}} & Punto de Venta  \\ \hline
+7  & Bloqueo de venta cuando el stock es insuficiente                  & \textcolor{green!60!black}{\textbf{Aprobado}} & Punto de Venta  \\ \hline
+8  & Generación e impresión de ticket de venta                         & \textcolor{green!60!black}{\textbf{Aprobado}} & Comprobantes    \\ \hline
+9  & Registro de egreso y actualización de utilidad neta en reportes   & \textcolor{green!60!black}{\textbf{Aprobado}} & Reportes        \\ \hline
+10 & Cambio de color de tarjeta de utilidad según signo del resultado  & \textcolor{green!60!black}{\textbf{Aprobado}} & Reportes        \\ \hline
+11 & Guardado y recuperación de favoritos por usuario                  & \textcolor{green!60!black}{\textbf{Aprobado}} & Favoritos       \\ \hline
+12 & Flujo completo de checkout con autenticación diferida             & \textcolor{green!60!black}{\textbf{Aprobado}} & Carrito         \\ \hline
+13 & Persistencia de datos en Supabase tras cierre y reapertura        & \textcolor{green!60!black}{\textbf{Aprobado}} & Infraestructura \\ \hline
+14 & Galería de imágenes navegable en vista de detalle (móvil)         & \textcolor{green!60!black}{\textbf{Aprobado}} & Catálogo        \\ \hline
+\end{tabular}
+\caption{Resultados de las pruebas funcionales ejecutadas en el entorno de producción.}
+\label{tab:pruebas-funcionales}
+\end{table}
+
+Los catorce casos de prueba ejecutados arrojaron resultado \textbf{Aprobado}, confirmando que el sistema cumple íntegramente con los requerimientos funcionales definidos en el Product Backlog al inicio del proyecto y que la migración hacia Supabase no introdujo regresiones en los módulos previamente validados. La cobertura de las pruebas abarcó todos los módulos funcionales del sistema, los dos perfiles de usuario (\texttt{Admin} y \texttt{Cliente}), y el flujo de persistencia en la base de datos en la nube.
+
+% =========================================================
+% CAPÍTULO 5 — CONCLUSIONES
+% =========================================================
+\chapter{Conclusiones}
+
+El desarrollo del sistema \emph{Artesanías Peninsulares} durante el periodo de residencia profesional permitió aplicar de manera integral los conocimientos adquiridos a lo largo de la carrera de Ingeniería en Sistemas Computacionales en la resolución de un problema empresarial real. El proyecto demostró que es posible diseñar e implementar un ERP funcional para Pyme utilizando exclusivamente tecnologías web modernas de código abierto, sin incurrir en los costos de licenciamiento propios de las soluciones comerciales. Los tres problemas priorizados en el diagnóstico inicial --- descontrol de inventario, inexactitud financiera y ausencia de canal digital segmentado por roles --- quedaron resueltos mediante módulos funcionales que el negocio puede operar sin capacitación técnica especializada.
+
+La elección de React y TypeScript como stack principal resultó acertada para el contexto del proyecto. TypeScript aportó seguridad de tipos que previno errores en tiempo de compilación, especialmente críticos en el módulo de reportes financieros donde un error de tipo podría derivar en cálculos de utilidad incorrectos. La gestión del estado mediante el patrón Context + Provider demostró que, para una aplicación de esta escala, es posible prescindir de bibliotecas de gestión de estado adicionales sin sacrificar la claridad del flujo de datos entre módulos.
+
+Uno de los aprendizajes técnicos más importantes del proyecto fue la importancia de la separación de responsabilidades en el diseño arquitectónico. La decisión de implementar repositorios de infraestructura desacoplados desde el Sprint~10 demostró su valor al facilitar la migración desde \texttt{localStorage} hacia Supabase: los módulos de presentación no requirieron modificaciones significativas, ya que únicamente la capa de acceso a datos debía actualizarse. Este principio de diseño orientado a la extensibilidad debe considerarse desde el inicio de cualquier proyecto de software, independientemente de su escala.
+
+\section{Recomendaciones}
+
+Para la evolución futura del sistema se formulan las siguientes recomendaciones. En primer lugar, ampliar el esquema de base de datos en Supabase para incorporar políticas de seguridad a nivel de fila (\emph{Row Level Security}) que refuercen el aislamiento de datos entre usuarios del sistema, aprovechando la infraestructura en la nube ya operativa.
+
+En segundo lugar, integrar una pasarela de pagos en línea (MercadoPago o Stripe) para habilitar transacciones financieras reales en el canal digital de comercio electrónico. Esta funcionalidad ampliaría el alcance del negocio más allá de las ventas presenciales y convertiría la plataforma en un sistema de comercio electrónico completo orientado al mercado de artesanías yucatecas. En tercer lugar, implementar un módulo de reportes exportables en formato PDF que permita al administrador generar estados financieros para el cierre contable mensual, facilitando el cumplimiento de obligaciones fiscales ante el SAT y la futura integración con sistemas de facturación electrónica (CFDI). Finalmente, realizar pruebas de usabilidad con usuarios reales del negocio para identificar áreas de mejora en los flujos del Administrador, ya que la retroalimentación directa del usuario final siempre revela oportunidades de optimización no evidentes durante el desarrollo.
+
+\section{Experiencia profesional adquirida}
+
+La realización de esta residencia profesional en Plenumsoft representó una experiencia de alto valor formativo que complementó y consolidó la preparación académica de manera integral. La inmersión en un entorno de desarrollo profesional real permitió comprender que la ingeniería de software exitosa va más allá de la capacidad técnica individual: requiere habilidades de comunicación, gestión del tiempo, negociación de requerimientos y tolerancia a la incertidumbre que difícilmente se desarrollan en el aula.
+
+La aplicación de Scrum en un proyecto real evidenció las diferencias fundamentales entre la teoría ágil y su práctica cotidiana. Gestionar el Product Backlog en Trello, priorizar historias de usuario bajo restricciones de tiempo, presentar incrementos funcionales al Product Owner y procesar su retroalimentación para ajustar el rumbo del proyecto son habilidades que solo se desarrollan mediante la experiencia directa. Esta residencia proporcionó ese espacio de aprendizaje situado que es el sello distintivo del modelo de Educación Dual: el estudiante no simula el trabajo profesional, sino que lo realiza con responsabilidad real sobre el producto entregado.
+
+Desde la perspectiva técnica, el proyecto permitió profundizar en áreas que la formación académica no siempre cubre con suficiente profundidad: el diseño de arquitecturas en capas desacopladas, la implementación de sistemas de autenticación y autorización (RBAC), la integración con servicios en la nube mediante Supabase y las técnicas de optimización de rendimiento en aplicaciones React. Cada Sprint presentó desafíos técnicos únicos que requirieron investigación autónoma, análisis crítico de alternativas y toma de decisiones de diseño con consecuencias a largo plazo sobre la mantenibilidad del sistema. Esta capacidad de aprendizaje autónomo frente a problemas desconocidos es, en última instancia, la competencia más valiosa que un Ingeniero en Sistemas desarrolla durante su formación profesional.
+
+% =========================================================
+% CAPÍTULO 6 — COMPETENCIAS DESARROLLADAS
+% =========================================================
+\chapter{Competencias desarrolladas}
+
+Las actividades realizadas durante la residencia profesional permitieron desarrollar y fortalecer las competencias del perfil de egreso de la carrera de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Mérida, conforme al plan de estudios ISIC-2010-224. A continuación se describen las principales competencias aplicadas a lo largo del proyecto.
+
+\textbf{Desarrollo e implementación de sistemas de software.} A lo largo de los doce Sprints se ejerció la competencia central del perfil de egreso: transformar requerimientos empresariales en software funcional, mantenible y escalable. El ciclo completo de desarrollo fue ejecutado de manera autónoma: análisis de requerimientos, diseño arquitectónico, codificación, pruebas y entrega. El uso de TypeScript reforzó las buenas prácticas de ingeniería mediante tipado estático y contratos de interfaz explícitos, garantizando la consistencia de los datos en todos los módulos del sistema.
+
+\textbf{Modelado y gestión de proyectos de tecnologías de la información.} La aplicación del marco Scrum con todas sus ceremonias (planificación, revisión y retrospectiva de Sprint) y artefactos (Product Backlog, Sprint Backlog, incremento) desarrolló la competencia de gestionar proyectos de TI mediante metodologías ágiles. La elaboración del presente reporte y del Reporte de Gestión Ágil fortaleció adicionalmente las habilidades de documentación técnica y redacción de evidencias de ingeniería.
+
+\textbf{Diseño e implementación de bases de datos.} El diseño del esquema relacional para Supabase y la implementación de la capa de repositorios desacoplados (productos, ventas, compras, usuarios, favoritos y tarjetas) desarrollaron la competencia de modelar, implementar y gestionar bases de datos relacionales en la nube, incluyendo operaciones CRUD, consultas con filtros y manejo de errores en entornos asíncronos con la API de \texttt{@supabase/supabase-js}.
+
+\textbf{Seguridad de la información y control de acceso.} La implementación del esquema RBAC con segregación de roles \texttt{Admin} / \texttt{Cliente}, el flujo de autenticación con validaciones de seguridad en cascada y la protección de módulos sensibles mediante renderizado condicional desarrollaron la competencia de diseñar e implementar controles de seguridad en sistemas de información, alineados con el principio de mínimo privilegio y la separación de funciones.
+
+\textbf{Diseño de interfaces de usuario.} La construcción de ocho vistas funcionales con Tailwind CSS y Lucide React, la implementación de componentes responsivos adaptables a diferentes tamaños de pantalla y el diseño de flujos de usuario intuitivos (checkout, galería de imágenes, modal de compra exitosa) desarrollaron la competencia de diseñar interfaces de usuario centradas en la experiencia y la usabilidad.
+
+\textbf{Integración de tecnologías y servicios en la nube.} La migración del mecanismo de persistencia hacia Supabase y la configuración del cliente de base de datos con variables de entorno (\texttt{VITE\_SUPABASE\_URL}, \texttt{VITE\_SUPABASE\_ANON\_KEY}) desarrollaron la competencia de integrar servicios en la nube en aplicaciones web modernas, comprendiendo los principios de autenticación por API key, operaciones asíncronas mediante \texttt{async/await} y manejo de respuestas de servicios externos.
+
+\renewcommand{\bibname}{Referencias}
+\addcontentsline{toc}{chapter}{Referencias}
+\begin{thebibliography}{99}
+
+\bibitem{lloyd2016}
+M. Lloyd,
+``El sector de la investigación en México: entre privilegios, tensiones y jerarquías,''
+\textit{Revista de la Educación Superior}, vol.~47, 2016.
+
+\bibitem{diaz2014}
+L. F. Díaz Domínguez y M. A. Navarro Huerga,
+\textit{Sistemas de Gestión Integrada para las Empresas (ERP)}.
+Madrid, España: Marcial Pons, 2014.
+
+\bibitem{solano2024}
+J. M. Solano Martínez,
+\textit{ERP para PYMES: Guía de Éxito. Estrategias y Mejores Prácticas para Selección, Implementación y Optimización}.
+Amazon KDP, 2024.
+
+\bibitem{react2025}
+Meta Platforms, Inc.,
+``React: La biblioteca para interfaces de usuario web y nativas,''
+\textit{react.dev}. [En línea].
+Disponible en: \url{https://react.dev} [Accedido: 2026].
+
+\bibitem{typescript2025}
+Microsoft Corporation,
+``Documentación de TypeScript,''
+\textit{typescriptlang.org}. [En línea].
+Disponible en: \url{https://www.typescriptlang.org/docs} [Accedido: 2026].
+
+\bibitem{tailwind2025}
+Tailwind Labs,
+``Tailwind CSS -- A Utility-First CSS Framework for Rapid UI Development,''
+\textit{tailwindcss.com}. [En línea].
+Disponible en: \url{https://tailwindcss.com} [Accedido: 2026].
+
+\bibitem{reacthooks2025}
+Meta Platforms, Inc.,
+``Referencia de la API de los Hooks integrados de React,''
+\textit{react.dev}. [En línea].
+Disponible en: \url{https://react.dev/reference/react} [Accedido: 2026].
+
+\bibitem{mdn2025}
+Mozilla Developer Network,
+``API de almacenamiento web,''
+\textit{MDN Web Docs}. [En línea].
+Disponible en: \url{https://developer.mozilla.org/es/docs/Web/API/Web_Storage_API}
+[Accedido: 2026].
+
+\bibitem{microsoft2025}
+Microsoft,
+``¿Qué es el control de acceso basado en rol (RBAC)?''
+\textit{Microsoft Learn}. [En línea].
+Disponible en: \url{https://learn.microsoft.com/es-es/azure/role-based-access-control/overview}
+[Accedido: 2026].
+
+\bibitem{gitman2016}
+L. J. Gitman y C. J. Zutter,
+\textit{Principios de Administración Financiera}.
+14.ª~ed. México: Pearson Educación, 2016.
+
+\bibitem{atlassian2025}
+Atlassian,
+``¿Qué es el ciclo de vida de desarrollo de software (SDLC)?''
+\textit{atlassian.com}. [En línea].
+Disponible en: \url{https://www.atlassian.com/es/agile/software-development/sdlc}
+[Accedido: 2025].
+
+\bibitem{lfpdppp2010}
+Cámara de Diputados del H. Congreso de la Unión,
+``Ley Federal de Protección de Datos Personales en Posesión de los Particulares,''
+\textit{Diario Oficial de la Federación}, México, 5~jul.~2010. [En línea].
+Disponible en: \url{http://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf}
+
+\end{thebibliography}
+
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{render/arquitectura_componentes_v2.png}
+    \caption{Diagrama de arquitectura de componentes del sistema \emph{Artesanías Peninsulares}, donde se muestra la organización modular de la aplicación y la relación entre sus principales capas funcionales.}
+    \label{fig:anexo-arquitectura-componentes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165014.png}
+    \caption{Vista de la sección de catálogo de la página web, donde se presentan los productos disponibles de \emph{Artesanías Peninsulares} mediante tarjetas visuales con información básica para facilitar la exploración del usuario.}
+    \label{fig:anexo-catalogo-web}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165211.png}
+    \caption{Vista de la sección de favoritos de la página web, diseñada para permitir que el usuario guarde productos de interés y pueda consultarlos posteriormente durante su proceso de compra.}
+    \label{fig:anexo-favoritos-web}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165224.png}
+    \caption{Vista del carrito de compra de la página web, donde se concentran los productos seleccionados, sus cantidades y el resumen necesario para continuar con el flujo de adquisición.}
+    \label{fig:anexo-carrito-web}
+\end{figure}
+
+\end{document}

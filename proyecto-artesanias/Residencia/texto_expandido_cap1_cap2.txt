@@ -1,0 +1,249 @@
+================================================================
+TEXTO EXPANDIDO — CAPÍTULOS 1 Y 2
+Reporte Final de Residencia Profesional
+Sistema Integral para Artesanías Peninsulares
+================================================================
+
+INSTRUCCIONES DE USO:
+Cada sección indica claramente si REEMPLAZA el texto existente
+o si se AGREGA a continuación del texto que ya tienes.
+Los marcadores [COMPLETAR] indican datos que solo tú puedes llenar.
+
+================================================================
+SECCIÓN 1.1 — INTRODUCCIÓN
+ACCIÓN: REEMPLAZA TODO el texto actual de esta sección
+        (el texto que dice "La introducción se escribe al
+        finalizar la residencia profesional..." es la plantilla,
+        no tu contenido. Bórralo y pon esto en su lugar.)
+================================================================
+
+La transformación digital de las pequeñas y medianas empresas representa uno de los desafíos más
+relevantes del panorama económico en México, particularmente en sectores con un alto componente
+cultural como el comercio artesanal. La adopción de herramientas tecnológicas especializadas en
+este nicho es todavía incipiente, lo que genera una brecha operativa significativa entre la capacidad
+real de gestión de estos negocios y las exigencias del mercado contemporáneo. El presente reporte
+de residencia profesional documenta el análisis, diseño e implementación de un Sistema Integral de
+Planificación de Recursos Empresariales (ERP) denominado Artesanías Peninsulares, desarrollado
+en el marco del programa de Educación Dual del Instituto Tecnológico de Mérida en colaboración
+con la empresa Plenumsoft.
+
+El proyecto responde a una problemática concreta identificada durante el diagnóstico inicial de la
+residencia: la gestión de inventarios, ventas y egresos en la Pyme cliente se realizaba de manera
+manual o mediante hojas de cálculo desconectadas entre sí, lo que generaba inconsistencias de
+datos, pérdidas financieras no cuantificadas y la ausencia de un canal digital que vinculara el
+negocio con sus clientes de manera directa. Ante esta situación, se planteó el desarrollo de una
+solución tecnológica a medida, construida con un stack moderno compuesto por React, TypeScript
+y Tailwind CSS, que integra en una sola plataforma los procesos de catálogo público, carrito de
+compras, control de inventario, registro de egresos, reportes financieros y gestión de personal,
+todo bajo un esquema de control de acceso basado en roles (RBAC).
+
+El presente documento se organiza en seis capítulos. El Capítulo 1 expone las generalidades del
+proyecto, incluyendo la descripción del entorno empresarial en el que se llevó a cabo la residencia,
+los problemas identificados en orden de prioridad, los objetivos planteados y la justificación
+técnica y social del trabajo. El Capítulo 2 presenta el marco teórico que fundamenta las decisiones
+de diseño y desarrollo, abarcando los principios de los sistemas ERP orientados a la Pyme, el
+ecosistema de tecnologías web empleadas, los fundamentos contables para la toma de decisiones
+empresariales y los aspectos legales y normativos aplicables en el contexto nacional.
+
+El Capítulo 3 detalla el procedimiento y las actividades de desarrollo realizadas a lo largo del
+periodo de residencia, organizadas conforme al cronograma de doce Sprints quincenales que
+estructuró el ciclo de vida del software. El Capítulo 4 presenta los resultados obtenidos,
+evidenciando el cumplimiento de los objetivos específicos mediante capturas de pantalla de los
+módulos desarrollados, el diagrama de arquitectura del sistema y métricas de funcionamiento del
+prototipo. El Capítulo 5 contiene las conclusiones derivadas del trabajo realizado, las
+recomendaciones para la evolución futura del sistema y la experiencia profesional adquirida
+durante la residencia. Finalmente, el Capítulo 6 enumera las competencias del perfil de egreso
+de la carrera de Ingeniería en Sistemas Computacionales que fueron desarrolladas y aplicadas
+a lo largo de este proyecto.
+
+Entre los resultados más relevantes destaca la entrega de un prototipo funcional que automatiza
+el flujo completo de una transacción comercial: desde la consulta del catálogo por parte del
+cliente hasta el descuento automático del stock y el cálculo de la utilidad neta en el módulo de
+reportes. El sistema implementa un esquema RBAC que segrega con precisión las funciones
+administrativas de la experiencia pública de compra, garantizando la integridad y confidencialidad
+de la información sensible del negocio. En conclusión, el sistema Artesanías Peninsulares no solo
+atiende una necesidad operativa inmediata, sino que sienta las bases arquitectónicas para su
+futura evolución hacia una plataforma en la nube, contribuyendo así a la competitividad y
+sostenibilidad del sector artesanal de Yucatán mediante la aplicación de ingeniería de software
+de calidad profesional.
+
+
+================================================================
+SECCIÓN 1.2 — DESCRIPCIÓN DE LA EMPRESA
+ACCIÓN: AGREGA este contenido AL INICIO de la sección,
+        antes de los párrafos que ya tienes.
+        (Tus párrafos actuales sobre la filosofía del proyecto
+        y tus funciones se quedan, solo añades esto arriba.)
+================================================================
+
+Nombre y razón social
+
+La empresa donde se llevó a cabo la presente residencia profesional es Plenumsoft
+[COMPLETAR razón social legal completa, por ejemplo: "Plenumsoft S.A. de C.V."].
+Es una empresa de base tecnológica dedicada al desarrollo de software a medida y a la
+consultoría en transformación digital para clientes del sector empresarial.
+
+Domicilio y ubicación
+
+Las instalaciones donde se desarrollaron las actividades de residencia se encuentran ubicadas en
+[COMPLETAR dirección completa: calle, número, colonia, C.P.], Mérida, Yucatán, México.
+
+Filosofía empresarial
+
+Misión: [COMPLETAR con la misión oficial de Plenumsoft].
+
+Visión: [COMPLETAR con la visión oficial de Plenumsoft].
+
+Valores: [COMPLETAR con los valores institucionales de Plenumsoft, por ejemplo:
+innovación, compromiso con el cliente, calidad técnica, trabajo colaborativo, etc.].
+
+Descripción general de la empresa
+
+Plenumsoft es una empresa de tecnología con presencia en la ciudad de Mérida, Yucatán,
+orientada al desarrollo de soluciones digitales para Pymes y empresas de mediano tamaño del
+sureste de México. Su actividad principal comprende el diseño, desarrollo e implementación de
+aplicaciones web, sistemas de gestión empresarial y plataformas de comercio electrónico,
+utilizando tecnologías modernas como React, Node.js y servicios en la nube. [COMPLETAR con
+años de operación, número aproximado de empleados o colaboradores, y principales sectores
+o clientes que atiende la empresa.]
+
+La empresa opera en el mercado [COMPLETAR: local / regional / nacional] y mantiene una
+estrecha vinculación con el Instituto Tecnológico de Mérida a través del modelo de Educación
+Dual, el cual permite que estudiantes de ingeniería se integren a proyectos reales como parte de
+su formación académica, aportando valor técnico al equipo de desarrollo mientras consolidan las
+competencias propias de su perfil de egreso.
+
+Estructura organizacional
+
+La estructura interna de Plenumsoft comprende las áreas de Dirección General, Desarrollo de
+Software, Diseño de Interfaces de Usuario, Aseguramiento de Calidad (QA) y Administración.
+La residencia profesional se llevó a cabo dentro del Departamento de Desarrollo de Software y
+Transformación Digital, bajo la supervisión directa del asesor externo asignado al proyecto.
+[COMPLETAR: insertar aquí el organigrama del área o de la empresa].
+
+
+================================================================
+SECCIÓN 2.1 — ERP EN LA PYME (Marco Teórico)
+ACCIÓN: AGREGA estos dos párrafos DESPUÉS del párrafo
+        que ya tienes en esta sección.
+================================================================
+
+La implementación de un ERP en una Pyme difiere considerablemente de la de una corporación
+de gran escala, no solo en términos de costo y complejidad técnica, sino también en la
+naturaleza de los procesos que se busca automatizar. Mientras que las grandes empresas
+requieren módulos de cadena de suministro global, gestión de recursos humanos a escala
+corporativa y contabilidad multidivisa, la Pyme necesita fundamentalmente tres capacidades
+esenciales: visibilidad del inventario en tiempo real, trazabilidad financiera de cada transacción,
+y un canal de venta eficiente que conecte el negocio con el consumidor final. El sistema
+Artesanías Peninsulares responde con precisión a esta escala de necesidades, priorizando la
+usabilidad y la funcionalidad operativa sobre la complejidad arquitectónica, de modo que el
+sistema pueda ser operado sin requerir capacitación técnica especializada por parte del personal
+de la empresa.
+
+Un aspecto crítico en el diseño de ERP orientados a la Pyme es la elección del modelo de
+persistencia de datos. Las soluciones empresariales convencionales dependen de bases de datos
+relacionales alojadas en servidores dedicados, lo que implica costos de infraestructura y
+mantenimiento que con frecuencia resultan inaccesibles para negocios de pequeña escala. El
+presente proyecto adopta una estrategia de prototipado progresivo: en su etapa inicial, el sistema
+utiliza la Web Storage API del navegador como mecanismo de persistencia local, lo que permite
+validar la lógica de negocio y las interfaces de usuario sin incurrir en costos de infraestructura
+adicionales. Esta arquitectura está diseñada para ser migrada en una fase posterior hacia una
+base de datos en la nube, siguiendo el principio de desarrollo incremental característico de las
+metodologías ágiles y garantizando la escalabilidad del sistema a mediano plazo.
+
+
+================================================================
+SECCIÓN 2.8 — FUNDAMENTOS CONTABLES (Marco Teórico)
+ACCIÓN: REEMPLAZA el contenido actual de esta sección.
+        (Tu versión actual solo tiene la lista de bullets y la
+        fórmula. Pon este texto completo en su lugar, que incluye
+        los bullets y la fórmula pero con más desarrollo.)
+================================================================
+
+El éxito de una Pyme artesanal depende en gran medida de su capacidad para interpretar con
+precisión sus datos financieros y tomar decisiones estratégicas basadas en información objetiva [10].
+La contabilidad de gestión proporciona el conjunto de herramientas conceptuales necesarias para
+transformar los registros de ventas y gastos en indicadores accionables. En este contexto, el sistema
+Artesanías Peninsulares incorpora los siguientes fundamentos contables en su módulo de reportes.
+
+La utilidad bruta se obtiene restando el costo directo de los bienes vendidos a los ingresos totales
+generados por las transacciones comerciales del periodo. Sin embargo, este indicador por sí solo no
+refleja la rentabilidad real del negocio, ya que omite los gastos operativos que son inherentes a
+cualquier actividad comercial. Es por ello que el sistema calcula la utilidad neta, que representa
+el beneficio real obtenido una vez descontados todos los egresos registrados, incluyendo costos de
+logística, adquisición de insumos, gastos de operación y cualquier otro egreso categorizado por el
+administrador. Esta diferencia se expresa matemáticamente como:
+
+    Utilidad Neta = Σ(Ventas) − Σ(Gastos)
+
+El ticket promedio es un indicador clave de rendimiento (KPI) que mide el valor monetario medio
+de cada transacción comercial. Su cálculo se obtiene dividiendo el ingreso total entre el número de
+ventas realizadas en un periodo determinado. Este indicador permite identificar tendencias en el
+comportamiento de compra del cliente, evaluar el impacto de estrategias de precio y detectar
+variaciones estacionales en el volumen de ventas. Un incremento sostenido del ticket promedio
+señala que los clientes están adquiriendo productos de mayor valor o en mayor cantidad por visita,
+lo cual es un indicador positivo de la salud comercial del negocio.
+
+El producto estrella es el artículo del catálogo que registra el mayor volumen de ventas o la
+mayor contribución a los ingresos totales en un periodo dado. Su identificación automática dentro
+del sistema resulta estratégica para la toma de decisiones de reabastecimiento, ya que permite
+al administrador priorizar la disponibilidad de los artículos con mayor demanda y evitar situaciones
+de desabasto que deriven en ventas perdidas.
+
+Finalmente, el flujo de efectivo (cash flow) representa el movimiento neto de entradas y salidas de
+dinero en un periodo determinado. Es uno de los indicadores más críticos para la sostenibilidad de
+una Pyme, ya que un negocio puede mostrar utilidad contable positiva y aun así enfrentar problemas
+de liquidez si los tiempos de cobro y pago no están sincronizados. El módulo de Compras del sistema
+permite al administrador registrar todos los egresos operativos en tiempo real, proporcionando la
+información necesaria para monitorear el flujo de efectivo y anticipar necesidades de capital antes
+de que se conviertan en una crisis financiera.
+
+
+================================================================
+SECCIÓN 2.9 — METODOLOGÍA DE DESARROLLO: SDLC (Marco Teórico)
+ACCIÓN: AGREGA estos dos párrafos DESPUÉS de los párrafos
+        que ya tienes (después de la referencia a la Tabla 1).
+================================================================
+
+El marco de trabajo Scrum, como implementación práctica de los principios ágiles, organiza el
+trabajo en unidades de tiempo fijas denominadas Sprints, durante los cuales el equipo de desarrollo
+se compromete a entregar un incremento funcional y verificable del producto. En el contexto del
+presente proyecto, cada Sprint tuvo una duración de dos semanas, lo que estableció un ciclo de
+retroalimentación constante con el asesor externo de Plenumsoft. Los eventos de Scrum adaptados
+al entorno de la residencia profesional incluyeron la planificación del Sprint al inicio de cada
+quincena, donde se definían los objetivos funcionales del incremento a desarrollar y los criterios
+de aceptación que debía cumplir, así como la revisión del Sprint al cierre, donde se validaba el
+funcionamiento del módulo entregado frente a los requerimientos establecidos. Este proceso de
+validación continua permitió detectar y corregir desviaciones en etapas tempranas del desarrollo,
+reduciendo significativamente el riesgo de entregar un producto final desalineado con las
+necesidades operativas reales de la Pyme.
+
+La elección de una metodología incremental resultó especialmente adecuada para el contexto de
+este proyecto de residencia profesional, dado que los requerimientos del sistema fueron
+evolucionando y refinándose conforme el estudiante adquiría un mayor entendimiento del negocio
+del cliente. A diferencia de los modelos de desarrollo en cascada, donde los requerimientos se
+congelan al inicio del proyecto, el enfoque ágil permitió incorporar ajustes a las reglas de negocio
+en cualquier Sprint sin comprometer la estabilidad de los módulos ya desarrollados, garantizando
+así que el producto final reflejara con fidelidad los procesos reales de Artesanías Peninsulares.
+
+
+================================================================
+SECCIÓN 2.10 — ASPECTOS LEGALES Y NORMATIVOS (Marco Teórico)
+ACCIÓN: AGREGA este párrafo DESPUÉS del párrafo que ya tienes.
+================================================================
+
+Adicionalmente, es relevante considerar las obligaciones derivadas del Código de Comercio y de
+la Ley del Impuesto sobre la Renta (LISR) en lo que respecta al registro y conservación de
+comprobantes de transacciones comerciales. El sistema Artesanías Peninsulares genera y almacena
+un historial detallado de cada venta realizada, incluyendo el monto total, el método de pago y el
+desglose de productos vendidos, lo cual sienta las bases para la futura integración con sistemas
+de facturación electrónica (CFDI) conforme a los lineamientos del Servicio de Administración
+Tributaria (SAT). Esta capacidad de trazabilidad financiera no solo cumple con las buenas prácticas
+de gobernanza de datos, sino que posiciona al sistema como una herramienta compatible con los
+requerimientos legales de operación formal de una Pyme en México, facilitando su eventual
+regularización fiscal y su incorporación a esquemas de venta en línea regulados.
+
+
+================================================================
+FIN DEL DOCUMENTO
+================================================================

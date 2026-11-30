@@ -1,0 +1,578 @@
+\documentclass[hidelinks]{Documento}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx,scalerel}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[labelsep=period]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{chngcntr}
+\usepackage{enumitem}
+\usepackage{xurl}
+
+\addto{\captionsspanish}{\renewcommand{\bibname}{Referencias}}
+\addto{\captionsspanish}{\renewcommand{\refname}{Referencias}}
+\addto{\captionsspanish}{\renewcommand{\tablename}{Tabla}}
+\addto{\captionsspanish}{\renewcommand{\listtablename}{\'Indice de tablas}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\LTpre}{0.5\baselineskip}
+\setlength{\LTpost}{0.5\baselineskip}
+\renewcommand{\arraystretch}{1.15}
+\Urlmuskip=0mu plus 1mu
+\emergencystretch=3em
+\hbadness=10000
+\hfuzz=25pt
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{fancy}
+
+\titulo{``SISTEMA ERP WEB: ARTESAN\'IAS PENINSULARES''}
+\fecha{Enero 2026 -- Junio 2026}
+\autor{Enrique Alejandro Anguas Pool}
+\grado{INGENIERO EN SISTEMAS COMPUTACIONALES}
+\asesorA{Pedro Alfonso Guadalupe Ortiz S\'anchez}
+\asesorB{Georgina Azeneth L\'opez C\'amara}
+\evaluadorA{Nombres Apellidos}
+\evaluadorB{Nombres Apellidos}
+\modalidad{Residencia Profesional}
+\carrera{INGENIER\'IA EN SISTEMAS COMPUTACIONALES}
+\autorizacion{autorizacion.jpg}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\clearpage
+\mainmatter
+
+\chapter{Generalidades del Proyecto}
+
+\section{Introducci\'on}
+
+El presente reporte documenta el desarrollo del sistema ERP web denominado ``Artesan\'ias Peninsulares'', una aplicaci\'on dise\~nada para digitalizar y centralizar los procesos operativos de una peque\~na empresa del sector artesanal de la regi\'on peninsular. El sistema fue desarrollado como parte del programa de Residencia Profesional del Instituto Tecnol\'ogico de M\'erida, en colaboraci\'on con la empresa Plenumsoft bajo el modelo de Educaci\'on Dual.
+
+La aplicaci\'on fue construida con tecnolog\'ias modernas del ecosistema web: \texttt{React} con \texttt{TypeScript} como base del \texttt{frontend}, \texttt{Vite} como empaquetador de m\'odulos, y \texttt{Tailwind CSS} para el dise\~no responsivo de la interfaz. El almacenamiento de datos se implement\'o mediante la API \texttt{Web Storage} del navegador (\texttt{localStorage}), lo que elimina la necesidad de un servidor externo y permite el funcionamiento aut\'onomo del sistema. Todo el c\'odigo fuente est\'a organizado como una \texttt{Single-Page Application} (\texttt{SPA}) con enrutamiento interno basado en estado.
+
+El sistema integra seis m\'odulos principales: Inventario, Ventas (Punto de Venta), Reportes Financieros, Compras, Gesti\'on de Usuarios y Autenticaci\'on. Cada m\'odulo fue desarrollado de forma incremental bajo el marco de trabajo \'agil Scrum, lo que permiti\'o entregar funcionalidades de valor al cliente al finalizar cada iteraci\'on. El presente reporte describe el proceso de desarrollo del m\'odulo de Ventas como caso de estudio de la aplicaci\'on metodol\'ogica.
+
+\section{Problemas a Resolver}
+
+A continuaci\'on se presentan los principales problemas identificados en la operaci\'on de la Pyme, ordenados por nivel de prioridad de mayor a menor impacto en el negocio:
+
+\begin{itemize}
+    \item (Prioridad Alta) Ausencia de control de inventario digital. Los registros de productos y existencias se gestion\'aban de forma manual en papel o en hojas de c\'alculo desconectadas, generando errores frecuentes, riesgo de desabasto y dificultad para identificar el estado real del stock disponible.
+    \item (Prioridad Alta) Proceso de ventas sin registro sistem\'atico. Las transacciones no se documentaban formalmente en un sistema centralizado, lo que imped\'ia el seguimiento del historial de ventas, el c\'alculo de ingresos y la identificaci\'on de productos m\'as vendidos.
+    \item (Prioridad Media) Falta de visibilidad financiera. No exist\'ia un mecanismo automatizado para calcular en tiempo real los indicadores financieros clave: ingresos totales, egresos operativos, utilidad neta y ticket promedio de venta.
+    \item (Prioridad Media) Acceso sin control de roles. Cualquier persona con acceso al sistema podr\'ia realizar operaciones administrativas sensibles (como modificar precios o eliminar productos) sin restricci\'on, lo que representaba un riesgo operativo y de seguridad.
+    \item (Prioridad Baja) Registro manual de compras a proveedores. Los gastos operativos asociados a la adquisici\'on de materias primas o productos terminados no se capturaban ni relacionaban con el inventario, dificultando el c\'alculo real de la utilidad del negocio.
+\end{itemize}
+
+\section{Objetivo y Objetivos espec\'ificos}
+
+\subsection*{Objetivo General}
+
+\begin{itemize}
+    \item Desarrollar un sistema ERP web funcional que centralice y automatice los procesos de inventario, ventas, compras y reportes financieros de la Pyme ``Artesan\'ias Peninsulares'', mejorando la eficiencia operativa y la toma de decisiones mediante una interfaz intuitiva con control de acceso basado en roles.
+\end{itemize}
+
+\subsection*{Objetivos espec\'ificos}
+
+\begin{itemize}
+    \item Implementar un m\'odulo de inventario que permita el registro, edici\'on y eliminaci\'on de productos, con soporte para im\'agenes m\'ultiples y alertas visuales de stock bajo.
+    \item Desarrollar un m\'odulo de Punto de Venta (POS) que gestione el carrito de compras, procese transacciones con diferentes m\'etodos de pago, actualice el inventario de forma autom\'atica y genere tickets imprimibles.
+    \item Crear un dashboard de reportes que calcule y muestre en tiempo real los indicadores financieros: ingresos totales, egresos totales, utilidad neta, ticket promedio y producto m\'as vendido.
+    \item Implementar un sistema de autenticaci\'on con control de acceso basado en roles (\texttt{RBAC}) que diferencie entre usuarios Administrador (acceso total) y Cliente (acceso al cat\'alogo y carrito).
+    \item Desarrollar un m\'odulo de compras para registrar los gastos operativos por proveedor, categor\'ia y cantidad, integrando dicha informaci\'on en los reportes financieros.
+\end{itemize}
+
+\section{Justificaci\'on}
+
+La digitalizaci\'on de los procesos operativos en las Pymes del sector artesanal representa un factor clave para su competitividad y sostenibilidad en el mercado actual. Seg\'un datos del Instituto Nacional de Estad\'istica y Geograf\'ia (INEGI), las micro, peque\~nas y medianas empresas constituyen m\'as del 99\% del total de unidades econ\'omicas en M\'exico y generan aproximadamente el 52\% del PIB nacional. Sin embargo, una parte significativa de estas empresas opera sin herramientas tecnol\'ogicas que les permitan gestionar eficientemente sus recursos.
+
+La ausencia de un sistema de informaci\'on integrado genera ineficiencias que se traducen en p\'erdidas econ\'omicas, errores en el control de existencias, dificultad para la toma de decisiones basada en datos y vulnerabilidad ante contingencias como robos, errores humanos o p\'erdida de informaci\'on. El desarrollo de un sistema ERP a medida, adaptado a las necesidades espec\'ificas de Artesan\'ias Peninsulares, permite superar estas limitaciones al ofrecer una soluci\'on integral y accesible.
+
+El sistema propuesto opera directamente en el navegador web sin requerir instalaci\'on ni infraestructura de servidor adicional, lo que reduce considerablemente el costo de implementaci\'on y mantenimiento. La persistencia de datos mediante \texttt{localStorage} garantiza la disponibilidad de la informaci\'on entre sesiones, mientras que la arquitectura basada en componentes \texttt{React} facilita la extensi\'on futura del sistema. En conjunto, estas caracter\'isticas hacen de este ERP una soluci\'on tecnol\'ogica viable, econ\'omica y escalable para el contexto de una Pyme artesanal.
+
+
+\chapter{Marco Te\'orico}
+
+En este cap\'itulo se define y describe la metodolog\'ia \'agil Scrum, marco de trabajo adoptado para la planificaci\'on, ejecuci\'on y entrega del sistema ERP Artesan\'ias Peninsulares. Se abordan sus fundamentos te\'oricos, roles, artefactos y eventos, que constituyeron la base metodol\'ogica del proyecto.
+
+\section{Metodolog\'ia \'Agil Scrum}
+
+Scrum es un marco de trabajo ligero que ayuda a las personas, equipos y organizaciones a generar valor a trav\'es de soluciones adaptativas para problemas complejos. Fue descrito formalmente por Ken Schwaber y Jeff Sutherland, quienes publicaron la primera versi\'on oficial de la Gu\'ia Scrum en 2010, con actualizaciones en 2013, 2017 y 2020. El nombre no es un acr\'onimo; proviene de una jugada del rugby en la que todo el equipo trabaja en conjunto para avanzar.
+
+Scrum se fundamenta en el empirismo: el conocimiento proviene de la experiencia y las decisiones se basan en lo que se observa. Sus tres pilares son la transparencia (todos los aspectos significativos del proceso deben ser visibles), la inspecci\'on (los artefactos y el progreso deben inspeccionarse con frecuencia) y la adaptaci\'on (si se detectan desviaciones, el proceso debe ajustarse lo antes posible). Estos principios se sostienen sobre los cinco valores Scrum: compromiso, enfoque, apertura, respeto y coraje.
+
+\subsection*{Roles del Equipo Scrum}
+
+El equipo Scrum se compone de tres roles fundamentales:
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.37\textwidth}|p{0.37\textwidth}|}
+\hline
+\textbf{Rol} & \textbf{Responsabilidad principal} & \textbf{En este proyecto} \\ \hline
+Product Owner & Maximiza el valor del producto. Define, ordena y prioriza el \texttt{Product Backlog}. Es el \'unico responsable de aprobar o rechazar el incremento. & Representante de Plenumsoft \\ \hline
+Scrum Master & Facilita el proceso Scrum. Protege al equipo de interrupciones, elimina impedimentos y asegura que se sigan las pr\'acticas del marco. & Asesor de residencia del ITM \\ \hline
+Developers & Equipo autoorganizado y multifuncional que crea el incremento del producto en cada Sprint. Responsable de la calidad t\'ecnica. & Alejandro (estudiante residente) \\ \hline
+\caption{Roles principales del equipo Scrum y su asignaci\'on dentro del proyecto.}\label{tab:roles-scrum}\\
+\end{longtable}
+
+\subsection*{Artefactos de Scrum}
+
+Los artefactos de Scrum representan trabajo o valor. Est\'an dise\~nados para maximizar la transparencia de la informaci\'on clave:
+
+\begin{itemize}
+    \item \textbf{\texttt{Product Backlog}:} Lista ordenada y emergente de todo lo que se conoce que es necesario en el producto. Es el \'unico origen de trabajo del equipo. El Product Owner es su responsable.
+    \item \textbf{\texttt{Sprint Backlog}:} Conjunto de elementos del \texttt{Product Backlog} seleccionados para el Sprint m\'as el plan del equipo para entregar el incremento y lograr el objetivo del Sprint.
+    \item \textbf{Incremento:} Resultado concreto y \'util del Sprint. Cada incremento es aditivo respecto a los anteriores y debe cumplir la Definici\'on de Terminado (\texttt{Definition of Done}) acordada por el equipo.
+\end{itemize}
+
+\subsection*{Eventos de Scrum}
+
+Scrum prescribe cinco eventos formales que crean regularidad y minimizan la necesidad de reuniones no definidas:
+
+\begin{longtable}{|p{0.18\textwidth}|p{0.37\textwidth}|p{0.37\textwidth}|}
+\hline
+\textbf{Evento} & \textbf{Duraci\'on m\'ax.} & \textbf{Prop\'osito} \\ \hline
+Sprint & 1 a 4 semanas & Iteraci\'on de duraci\'on fija en la que se crea un incremento potencialmente entregable. Todo el trabajo de Scrum ocurre dentro de un Sprint. \\ \hline
+\texttt{Sprint Planning} & 8 horas (Sprint de 4 sem.) & El equipo planifica el trabajo a realizar durante el Sprint: qu\'e se puede entregar y c\'omo se lograr\'a. \\ \hline
+\texttt{Daily Scrum} & 15 minutos & Reuni\'on diaria de sincronizaci\'on para inspeccionar el progreso hacia el objetivo del Sprint e identificar impedimentos. \\ \hline
+\texttt{Sprint Review} & 4 horas (Sprint de 4 sem.) & El equipo presenta el incremento al Product Owner y partes interesadas. Se inspecciona el resultado y se adapta el backlog. \\ \hline
+\texttt{Sprint Retrospective} & 3 horas (Sprint de 4 sem.) & El equipo inspecciona su propio proceso e identifica mejoras concretas para el siguiente Sprint. \\ \hline
+\caption{Eventos formales de Scrum, duraci\'on recomendada y prop\'osito dentro del marco \'agil.}\label{tab:eventos-scrum}\\
+\end{longtable}
+
+\chapter{Implementaci\'on de la Metodolog\'ia}
+
+En este cap\'itulo se describe la aplicaci\'on pr\'actica del marco Scrum en el desarrollo del sistema ERP Artesan\'ias Peninsulares, incluyendo la fase inicial de planificaci\'on y la fase de entrega de cada Sprint.
+
+\section{Fase Inicial}
+
+\subsection{Definici\'on del Proyecto y Planeaci\'on}
+
+Previo al primer Sprint, se realiz\'o una reuni\'on de kick-off entre el desarrollador, el asesor del ITM y el representante de Plenumsoft para delimitar el alcance del sistema, identificar los m\'odulos requeridos y establecer los criterios de \'exito del proyecto. Se acord\'o una duraci\'on base de Sprint de dos semanas, extendida a tres semanas en los m\'odulos de mayor complejidad, considerando el contexto acad\'emico y la disponibilidad del equipo.
+
+El proyecto se organiz\'o en doce Sprints distribuidos de enero a junio de 2026, conforme al siguiente cronograma:
+
+\begin{longtable}{|p{0.10\textwidth}|p{0.43\textwidth}|p{0.18\textwidth}|p{0.18\textwidth}|}
+\hline
+\textbf{Sprint} & \textbf{Actividad / M\'odulo} & \textbf{Duraci\'on} & \textbf{Per\'iodo} \\ \hline
+1 & Arquitectura Base y Definici\'on & 2 semanas & Enero \\ \hline
+2 & CRUD de Inventario y Persistencia Local & 2 semanas & Enero -- Febrero \\ \hline
+3 & L\'ogica de Punto de Venta y Gesti\'on de Stock & 3 semanas & Febrero \\ \hline
+4 & Generaci\'on de Comprobantes e Impresi\'on & 1 semana & Febrero -- Marzo \\ \hline
+5 & M\'odulo de Egresos y Utilidad Neta & 3 semanas & Marzo \\ \hline
+6 & Dashboards y M\'etricas de Rendimiento & 2 semanas & Marzo -- Abril \\ \hline
+7 & Autenticaci\'on de Usuarios & 2 semanas & Abril \\ \hline
+8 & Gesti\'on de Roles y Permisos (RBAC) & 2 semanas & Abril -- Mayo \\ \hline
+9 & Implementaci\'on de Interfaz para Clientes & 2 semanas & Mayo \\ \hline
+10 & Integraci\'on de Base de Datos en la Nube & 2 semanas & Mayo -- Junio \\ \hline
+11 & Integraci\'on de APIs Externas y Despliegue & 2 semanas & Junio \\ \hline
+12 & Aseguramiento de Calidad y Cierre Administrativo & 2 semanas & Junio \\ \hline
+\caption{Cronograma general de actividades e incrementos del proyecto por Sprint.}\label{tab:cronograma-general}\\
+\end{longtable}
+
+\subsection{Definici\'on de Roles y Responsabilidades}
+
+El equipo Scrum del proyecto qued\'o integrado de la siguiente manera:
+
+\begin{itemize}
+    \item \textbf{Product Owner - Representante de Plenumsoft:} Defini\'o y prioriz\'o los requerimientos del sistema desde la perspectiva del cliente. Evalu\'o los incrementos al final de cada Sprint y proporcion\'o retroalimentaci\'on para ajustar el \texttt{Product Backlog}.
+    \item \textbf{Scrum Master - Asesor de Residencia del ITM:} Facilit\'o el proceso metodol\'ogico, supervis\'o el cumplimiento de los principios Scrum, y proporcion\'o orientaci\'on t\'ecnica y acad\'emica durante el desarrollo.
+    \item \textbf{Developer - Alejandro (Estudiante Residente):} \'Unico miembro del equipo de desarrollo. Encargado de la planificaci\'on t\'ecnica, codificaci\'on, pruebas y documentaci\'on de todos los m\'odulos del sistema.
+\end{itemize}
+
+\subsection{\texttt{Product Backlog}}
+
+El \texttt{Product Backlog} fue construido a partir de las entrevistas con el Product Owner y el an\'alisis de los procesos actuales de la empresa. Las historias de usuario fueron redactadas siguiendo el formato est\'andar: ``Como [rol], quiero [funcionalidad] para [beneficio]''.
+
+Para la estimaci\'on de puntos de historia se utiliz\'o la secuencia de Fibonacci simplificada (1, 2, 3, 5, 8, 13), donde 1 representa una tarea trivial y 13 una tarea de alta complejidad o incertidumbre. A continuaci\'on se presenta el \texttt{Product Backlog} del m\'odulo de Ventas (POS), m\'odulo seleccionado para el caso de estudio de este reporte:
+
+\begin{longtable}{|p{0.12\textwidth}|p{0.38\textwidth}|p{0.15\textwidth}|p{0.12\textwidth}|p{0.10\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Historia de Usuario} & \textbf{Prioridad} & \textbf{Puntos} & \textbf{Sprint} \\ \hline
+HU-01 & Como cliente, quiero agregar productos al carrito para poder comprar m\'ultiples art\'iculos en una sola transacci\'on. & Alta & 8 & Sprint 3 \\ \hline
+HU-02 & Como cliente, quiero ver el subtotal y total de mi carrito actualizado en tiempo real para controlar mi gasto. & Alta & 3 & Sprint 3 \\ \hline
+HU-03 & Como cliente, quiero seleccionar el m\'etodo de pago (Efectivo o Tarjeta) para registrar correctamente cada transacci\'on. & Alta & 3 & Sprint 3 \\ \hline
+HU-04 & Como sistema, quiero actualizar autom\'aticamente el stock de productos al procesar una venta para mantener el inventario exacto. & Alta & 8 & Sprint 3 \\ \hline
+HU-05 & Como cliente, quiero recibir un ticket de compra imprimible para tener constancia de mi transacci\'on. & Media & 5 & Sprint 4 \\ \hline
+HU-06 & Como usuario no autenticado, quiero ser redirigido al login al intentar pagar para proteger la integridad de mis datos. & Media & 3 & Sprint 4 \\ \hline
+HU-07 & Como cliente, quiero modificar cantidades o eliminar art\'iculos del carrito antes de pagar para corregir mi selecci\'on. & Media & 5 & Sprint 3 \\ \hline
+\caption{Historias de usuario priorizadas para el m\'odulo de Ventas y su asignaci\'on al Sprint.}\label{tab:historias-usuario-ventas}\\
+\end{longtable}
+
+\subsection{Herramienta de Gesti\'on del Proyecto: Trello}
+
+Para la gesti\'on del \texttt{Product Backlog} y \texttt{Sprint Backlog} se seleccion\'o Trello, una herramienta de gesti\'on de proyectos basada en tableros Kanban virtuales, desarrollada y mantenida por Atlassian. Trello organiza el trabajo en tableros que contienen listas (columnas) y tarjetas (tareas), lo que lo convierte en una herramienta intuitiva y de r\'apida adopci\'on.
+
+La configuraci\'on del tablero para el proyecto incluy\'o las siguientes columnas:
+
+\begin{itemize}
+    \item \textbf{\texttt{Product Backlog}:} historias de usuario pendientes de asignar a un Sprint.
+    \item \textbf{\texttt{Sprint Backlog}:} historias seleccionadas para el Sprint activo.
+    \item \textbf{En progreso:} tareas que se est\'an desarrollando en el Sprint actual.
+    \item \textbf{En revisi\'on:} tareas completadas pendientes de validaci\'on por el Product Owner.
+    \item \textbf{Completado:} tareas aprobadas y aceptadas como parte del incremento.
+\end{itemize}
+
+A continuaci\'on se analizan los pros y contras de utilizar Trello para la gesti\'on de un proyecto Scrum:
+
+\begin{longtable}{|p{0.45\textwidth}|p{0.45\textwidth}|}
+\hline
+\textbf{Ventajas de Trello} & \textbf{Desventajas de Trello} \\ \hline
+Interfaz visual e intuitiva: el tablero Kanban permite visualizar el estado de cada tarea de forma inmediata sin capacitaci\'on previa. & No cuenta con soporte nativo para puntos de historia ni estimaci\'on de esfuerzo; estos deben a\~nadirse manualmente como etiquetas o comentarios. \\ \hline
+Acceso gratuito: la versi\'on b\'asica cubre plenamente las necesidades de un equipo peque\~no de desarrollo. & Carece de reportes de velocidad del equipo (\texttt{velocity} chart) ni gr\'aficas de \texttt{burndown} en su versi\'on gratuita. \\ \hline
+Accesible desde cualquier dispositivo con navegador web o a trav\'es de su aplicaci\'on m\'ovil (Android e iOS). & No est\'a dise\~nado espec\'ificamente para Scrum; la estructura de columnas debe configurarse manualmente para representar el flujo del marco. \\ \hline
+Permite adjuntar archivos, a\~nadir comentarios, establecer fechas l\'imite y asignar responsables a cada tarjeta. & La gesti\'on de dependencias entre tareas es limitada; no existe un mecanismo nativo para definir precedencias entre tarjetas. \\ \hline
+Integraci\'on con otras herramientas (Slack, Google Drive, GitHub) disponible mediante \texttt{Power-Ups} en la versi\'on gratuita. & El tablero puede volverse dif\'icil de gestionar en proyectos con un backlog extenso o m\'ultiples Sprints activos simult\'aneos. \\ \hline
+\caption{Comparaci\'on de ventajas y desventajas de Trello para la gesti\'on Scrum del proyecto.}\label{tab:trello-pros-contras}\\
+\end{longtable}
+
+\section{Ejecuci\'on de Sprints}
+
+A continuaci\'on se describe la ejecuci\'on de los doce Sprints del proyecto, con su Sprint Backlog y la narrativa de las actividades de desarrollo realizadas.
+
+% ---- SPRINT 1 ----
+\subsection*{Sprint 1 -- Arquitectura Base y Definici\'on}
+
+\textbf{Objetivo:} Configurar el entorno de desarrollo, definir las interfaces de datos y establecer el sistema de enrutamiento y persistencia que sustentar\'an todos los m\'odulos del proyecto.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Inicializar proyecto con Vite + React + TypeScript + Tailwind CSS & Proyecto base & Alejandro & Completado & 3 \\ \hline
+T-02 & Definir interfaces TypeScript: \texttt{Producto}, \texttt{ItemCarrito}, \texttt{Venta}, \texttt{Gasto}, \texttt{Usuario} & \texttt{App.tsx} & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar enrutamiento interno con variable de estado \texttt{page} y renderizado condicional & \texttt{App.tsx} & Alejandro & Completado & 5 \\ \hline
+T-04 & Configurar persistencia global con \texttt{localStorage} + \texttt{useEffect} por entidad & \texttt{App.tsx} & Alejandro & Completado & 5 \\ \hline
+T-05 & Dise\~nar barra de navegaci\'on con men\'u responsive y estado de hamburguesa & Navbar & Alejandro & Completado & 3 \\ \hline
+T-06 & Implementar cat\'alogo p\'ublico con grid de productos y filtro por categor\'ia & Home & Alejandro & Completado & 5 \\ \hline
+\caption{Sprint Backlog del Sprint 1 -- Arquitectura Base y Definici\'on.}\label{tab:sb-sprint1}\\
+\end{longtable}
+
+Durante el Sprint 1 se tomaron las decisiones arquitect\'onicas fundamentales del sistema. Se definieron todas las interfaces TypeScript en \texttt{App.tsx}: \texttt{Producto} (con campos \texttt{id}, \texttt{nombre}, \texttt{categoria}, \texttt{precio}, \texttt{stock} e \texttt{imagenes} opcionales), \texttt{Venta} (con folio, fecha, total, m\'etodo de pago y desglose de productos), \texttt{Gasto} (con soporte para proveedor, cantidad y precio unitario) y \texttt{Usuario} (con roles \texttt{Admin} y \texttt{Cliente}).
+
+El enrutamiento interno se implement\'o mediante la variable de estado \texttt{page} en \texttt{App.tsx}, que controla mediante renderizado condicional qu\'e componente de p\'agina se muestra, prescindiendo de bibliotecas externas como React Router. La persistencia se estableci\'o con un \texttt{useEffect} dedicado por entidad, serializando el estado en \texttt{localStorage} en cada cambio. Al concluir el Sprint, el proyecto contaba con la estructura de carpetas organizada, la barra de navegaci\'on funcional y el cat\'alogo p\'ublico operativo con productos de muestra.
+
+% ---- SPRINT 2 ----
+\subsection*{Sprint 2 -- CRUD de Inventario y Persistencia Local}
+
+\textbf{Objetivo:} Desarrollar el m\'odulo de Inventario con operaciones completas de creaci\'on, lectura, actualizaci\'on y eliminaci\'on de productos, incluyendo soporte para im\'agenes m\'ultiples en base64.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Inventario.tsx} con tabla de productos y barra de b\'usqueda por nombre y categor\'ia & \texttt{Inventario.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar modal de formulario con campos nombre, descripci\'on, precio, stock y categor\'ia & Modal CRUD & Alejandro & Completado & 5 \\ \hline
+T-03 & Implementar \texttt{handleImagenesChange()} con \texttt{FileReader} API, validaci\'on de 2~MB y soporte multi-archivo & Im\'agenes & Alejandro & Completado & 8 \\ \hline
+T-04 & Implementar \texttt{quitarImagen()} y l\'ogica de imagen principal (primera del arreglo) & Galer\'ia & Alejandro & Completado & 3 \\ \hline
+T-05 & Implementar \texttt{abrirEdicion()} con datos precargados en el modal & Edici\'on & Alejandro & Completado & 3 \\ \hline
+T-06 & Implementar \texttt{darDeBaja()} con confirmaci\'on y filtrado del arreglo & Eliminaci\'on & Alejandro & Completado & 2 \\ \hline
+T-07 & A\~nadir indicador visual de stock bajo: texto rojo + \'icono cuando stock $<$ 10 & Alertas & Alejandro & Completado & 2 \\ \hline
+\caption{Sprint Backlog del Sprint 2 -- CRUD de Inventario y Persistencia Local.}\label{tab:sb-sprint2}\\
+\end{longtable}
+
+El Sprint 2 fue uno de los m\'as t\'ecnicamente ricos por el manejo de im\'agenes en base64. La funci\'on \texttt{handleImagenesChange()} itera sobre los archivos seleccionados, verifica que cada uno no supere 2~MB y lo convierte a cadena base64 mediante la \texttt{FileReader} API del navegador, acumul\'andolas en el estado del formulario. La primera imagen se designa autom\'aticamente como imagen principal con una etiqueta visual ``Principal'' sobre la miniatura.
+
+La funci\'on \texttt{guardarProducto()} resuelve tanto el modo de creaci\'on como el de edici\'on con un operador ternario sobre \texttt{editandoId}: si es distinto de \texttt{null}, actualiza el producto existente; de lo contrario, agrega uno nuevo con \texttt{id: Date.now()}. El indicador de stock bajo se implementa con la clase condicional \texttt{text-red-500} de Tailwind y el \'icono \texttt{AlertCircle} de Lucide React, proporcionando retroalimentaci\'on visual inmediata sin reportes adicionales.
+
+% ---- SPRINT 3 (contenido original) ----
+\subsection*{Sprint 3 -- L\'ogica de Punto de Venta y Gesti\'on de Stock}
+
+\textbf{Objetivo:} Implementar el n\'ucleo funcional del m\'odulo de Ventas (POS): selecci\'on de productos desde el cat\'alogo, gesti\'on del carrito y procesamiento completo de transacciones con actualizaci\'on autom\'atica del inventario.
+
+Para este Sprint se seleccionaron las historias de usuario HU-01 a HU-04 y HU-07 del \texttt{Product Backlog}, con un total de 27 puntos de historia. Las historias HU-05 y HU-06 se incorporaron en el Sprint 4 posterior.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Historia} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear componente \texttt{Ventas.tsx} con layout del carrito y lista de productos & HU-01, HU-02 & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar funci\'on \texttt{agregarAlCarrito()} en \texttt{App.tsx} con validaci\'on de stock & HU-01 & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar funci\'on \texttt{cambiarCantidad(id, delta)} con l\'imites de stock & HU-07 & Alejandro & Completado & 3 \\ \hline
+T-04 & A\~nadir selector de m\'etodo de pago (Efectivo / Tarjeta) & HU-03 & Alejandro & Completado & 2 \\ \hline
+T-05 & Implementar \texttt{procesarVenta()}: crear registro Venta, deducir stock, limpiar carrito & HU-04 & Alejandro & Completado & 8 \\ \hline
+T-06 & Crear modal de \'exito con resumen de la transacci\'on (folio, productos, total) & HU-02, HU-03 & Alejandro & Completado & 3 \\ \hline
+T-07 & Implementar \texttt{eliminarDelCarrito()} para remover art\'iculos individuales & HU-07 & Alejandro & Completado & 3 \\ \hline
+\caption{Sprint Backlog del Sprint 3 -- M\'odulo de Ventas (POS).}\label{tab:sprint-backlog-ventas}\\
+\end{longtable}
+
+\subsubsection*{Sprint 3 - Iteraci\'on 1 (Semanas 7\,--\,8): Funcionalidad M\'inima Viable del POS}
+
+Durante la primera iteraci\'on del Sprint 3 se implement\'o el n\'ucleo funcional del m\'odulo de Ventas. El objetivo fue contar con un flujo completo de venta: selecci\'on de producto desde el cat\'alogo, gesti\'on del carrito y procesamiento de la transacci\'on con actualizaci\'on del inventario.
+
+Las funcionalidades implementadas en esta iteraci\'on fueron:
+
+\begin{itemize}
+    \item Componente \texttt{Ventas.tsx} con visualizaci\'on del carrito, lista de productos seleccionados, subtotales y total de la compra.
+    \item Funci\'on \texttt{agregarAlCarrito()} en \texttt{App.tsx} que valida la disponibilidad de stock antes de incorporar un producto; si el art\'iculo ya existe en el carrito, incrementa la cantidad en lugar de duplicar el registro.
+    \item Funci\'on \texttt{procesarVenta()} que crea un objeto \texttt{Venta} con folio autogenerado (formato \texttt{FAC-\{timestamp\}}), registra el m\'etodo de pago, actualiza el historial de ventas y descuenta las cantidades correspondientes del stock en el m\'odulo de Inventario.
+    \item \textbf{Modal de \'exito que muestra el resumen de la transacci\'on:} folio, lista de productos comprados y total pagado.
+\end{itemize}
+
+Al concluir la iteraci\'on se realiz\'o una \texttt{Daily Scrum} informal con el asesor, en la que se identific\'o que la validaci\'on de usuario autenticado y la impresi\'on del ticket representaban un valor adicional significativo para el cliente. Estas funcionalidades se integraron al \texttt{Sprint Backlog} para la segunda iteraci\'on.
+
+\subsubsection*{Sprint 3 - Iteraci\'on 2 (Refinamiento): Autenticaci\'on y Ticket Imprimible}
+
+En la segunda iteraci\'on se incorporaron las historias HU-05, HU-06 y HU-07, completando la funcionalidad del m\'odulo seg\'un los criterios de aceptaci\'on definidos.
+
+\textbf{Funcionalidades desarrolladas}
+
+\begin{itemize}
+    \item \textbf{Flujo de autenticaci\'on en el POS:} si el usuario intenta procesar una venta sin haber iniciado sesi\'on, el sistema guarda la p\'agina de destino en el estado \texttt{returnToPage}, redirige al m\'odulo de Login y, tras el inicio de sesi\'on exitoso, regresa autom\'aticamente al carrito.
+    \item \textbf{Impresi\'on de ticket de compra:} se implement\'o un \texttt{div} oculto con formato de recibo t\'ermico de 80\,mm que incluye nombre del negocio, fecha, folio, productos comprados, cantidades, precios unitarios, subtotal, m\'etodo de pago y total. La impresi\'on se activa mediante \texttt{window.print()}.
+    \item \textbf{Gesti\'on de cantidades en el carrito:} la funci\'on \texttt{cambiarCantidad(id, delta)} permite incrementar o decrementar la cantidad de cada art\'iculo, con validaci\'on del l\'imite superior (stock disponible) y eliminaci\'on autom\'atica del \'item cuando la cantidad llega a cero.
+\end{itemize}
+
+% ---- SPRINT 4 ----
+\subsection*{Sprint 4 -- Generaci\'on de Comprobantes e Impresi\'on}
+
+\textbf{Objetivo:} Completar el ticket imprimible de 80\,mm, implementar el flujo de autenticaci\'on obligatoria antes del pago y el retorno autom\'atico al carrito tras el inicio de sesi\'on.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Historia} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{div} oculto con formato de recibo t\'ermico de 80\,mm e implementar \texttt{window.print()} & HU-05 & Alejandro & Completado & 5 \\ \hline
+T-02 & Aplicar estilos CSS \texttt{print:block} / \texttt{print:hidden} con Tailwind para separar vista de impresi\'on & HU-05 & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar variable de estado \texttt{returnToPage} y redirecci\'on al login cuando el carrito no tiene sesi\'on & HU-06 & Alejandro & Completado & 3 \\ \hline
+T-04 & Implementar retorno autom\'atico al carrito tras inicio de sesi\'on exitoso & HU-06 & Alejandro & Completado & 3 \\ \hline
+T-05 & A\~nadir folio \texttt{FAC-\{timestamp\}} visible en modal de \'exito y en ticket imprimible & HU-05 & Alejandro & Completado & 2 \\ \hline
+\caption{Sprint Backlog del Sprint 4 -- Generaci\'on de Comprobantes e Impresi\'on.}\label{tab:sb-sprint4}\\
+\end{longtable}
+
+El ticket imprimible se implement\'o con un \texttt{div} con clases Tailwind \texttt{hidden print:block} que permanece invisible en pantalla pero se activa al ejecutar \texttt{window.print()}, mostrando \'unicamente el contenido del recibo en formato de 80\,mm con fuente monoespaciada. El recibo incluye nombre del negocio, fecha, folio de referencia, desglose de productos con cantidades y subtotales, m\'etodo de pago y total.
+
+El flujo de autenticaci\'on en el POS funciona mediante la variable \texttt{returnToPage} en \texttt{App.tsx}: cuando un usuario sin sesi\'on activa intenta confirmar el pedido, el sistema guarda \texttt{'ventas'} como p\'agina de retorno y redirige al Login. Tras el inicio de sesi\'on exitoso, navega autom\'aticamente de vuelta al carrito, garantizando que el cliente no pierda los productos seleccionados durante el flujo.
+
+% ---- SPRINT 5 ----
+\subsection*{Sprint 5 -- M\'odulo de Egresos y Utilidad Neta}
+
+\textbf{Objetivo:} Desarrollar el m\'odulo de Compras para el registro de gastos operativos por proveedor, categor\'ia, cantidad y precio unitario, integr\'andolos al c\'alculo de utilidad neta en Reportes.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Compras.tsx} con layout de formulario lateral y tabla bit\'acora & \texttt{Compras.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar \texttt{registrarCompra()} con c\'alculo autom\'atico de total (cantidad $\times$ precio unitario) & Formulario & Alejandro & Completado & 3 \\ \hline
+T-03 & Definir interfaz \texttt{Gasto} con campos opcionales \texttt{proveedor}, \texttt{cantidad} y \texttt{precioUnitario} & \texttt{App.tsx} & Alejandro & Completado & 2 \\ \hline
+T-04 & Implementar \texttt{eliminarCompra(id)} con filtrado del arreglo de gastos & Bit\'acora & Alejandro & Completado & 2 \\ \hline
+T-05 & Dise\~nar tabla bit\'acora con columnas de categor\'ia, cantidad, precio unitario y monto en rojo & Bit\'acora & Alejandro & Completado & 3 \\ \hline
+T-06 & Integrar arreglo \texttt{gastos} en \texttt{Reportes.tsx}: calcular \texttt{egresosTotales} y \texttt{utilidadNeta} & \texttt{Reportes.tsx} & Alejandro & Completado & 5 \\ \hline
+T-07 & Persistir gastos en \texttt{localStorage} con clave \texttt{artesanias\_gastos} & Persistencia & Alejandro & Completado & 2 \\ \hline
+\caption{Sprint Backlog del Sprint 5 -- M\'odulo de Egresos y Utilidad Neta.}\label{tab:sb-sprint5}\\
+\end{longtable}
+
+El Sprint 5 cerr\'o el ciclo financiero del sistema. La interfaz \texttt{Gasto} se dise\~n\'o con campos opcionales para proveedor, cantidad y precio unitario, permitiendo registrar tanto compras a proveedores con desglose de unidades como gastos operativos generales sin forzar al administrador a ingresar datos irrelevantes. La funci\'on \texttt{registrarCompra()} calcula autom\'aticamente el monto como \texttt{cantidad $\times$ precioUnitario} y muestra una vista previa del total en tiempo real antes de confirmar.
+
+En \texttt{Reportes.tsx}, \texttt{egresosTotales} se obtiene con \texttt{gastos.reduce((acc, g) => acc + g.monto, 0)}, y \texttt{utilidadNeta} como diferencia entre ingresos y egresos. Esto proporciona al negocio un indicador financiero real actualizado en cada sesi\'on, sin requerir consultas adicionales ni sincronizaci\'on con un servidor.
+
+% ---- SPRINT 6 ----
+\subsection*{Sprint 6 -- Dashboards y M\'etricas de Rendimiento}
+
+\textbf{Objetivo:} Desarrollar el m\'odulo de Reportes Financieros con tarjetas KPI, c\'alculo de indicadores en tiempo real e historial de transacciones.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Reportes.tsx} con grid de tarjetas KPI: Ingresos, Egresos y Utilidad Neta & \texttt{Reportes.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar c\'alculos de \texttt{ingresosTotales}, \texttt{egresosTotales} y \texttt{utilidadNeta} en tiempo real & C\'alculos & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar \texttt{ticketPromedio} como cociente de ingresos totales entre n\'umero de ventas & KPI & Alejandro & Completado & 2 \\ \hline
+T-04 & Implementar identificaci\'on del \texttt{topProducto} por volumen acumulado de unidades vendidas & KPI estrella & Alejandro & Completado & 5 \\ \hline
+T-05 & Dise\~nar tarjeta din\'amica de utilidad neta: fondo verde si positiva, rojo si negativa & Retroalimentaci\'on & Alejandro & Completado & 3 \\ \hline
+T-06 & Crear tabla de historial de ingresos con folio, fecha, m\'etodo de pago y monto & Historial & Alejandro & Completado & 3 \\ \hline
+\caption{Sprint Backlog del Sprint 6 -- Dashboards y M\'etricas de Rendimiento.}\label{tab:sb-sprint6}\\
+\end{longtable}
+
+El m\'odulo de Reportes centraliza la inteligencia financiera del sistema sin peticiones a servidor. Todos los c\'alculos se ejecutan directamente en el cliente usando los datos del estado global de \texttt{App.tsx}, garantizando que los indicadores siempre reflejen el estado actual. La identificaci\'on del producto estrella construye un diccionario \texttt{productosContados} mediante doble iteraci\'on sobre el historial de ventas, acumulando unidades por nombre de producto y extrayendo la entrada m\'axima con \texttt{Object.entries().sort()}.
+
+La tarjeta de utilidad neta cambia su esquema de color din\'amicamente: fondo \texttt{stone-800} cuando la utilidad es positiva (el negocio es rentable) o \texttt{red-900} cuando opera con p\'erdidas, proporcionando una se\~nal visual inmediata al administrador. El historial de ingresos muestra las ventas en orden cronol\'ogico inverso (\texttt{[...ventas].reverse()}) para que las transacciones m\'as recientes aparezcan primero.
+
+% ---- SPRINT 7 ----
+\subsection*{Sprint 7 -- Autenticaci\'on de Usuarios}
+
+\textbf{Objetivo:} Implementar el sistema de autenticaci\'on con soporte para inicio de sesi\'on por nombre de usuario o correo electr\'onico y registro de nuevas cuentas con validaciones de seguridad.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Login.tsx} con tabs para modo \textit{login} y modo \textit{registro} & \texttt{Login.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar \texttt{manejarLogin()} con b\'usqueda por \texttt{username} o correo electr\'onico & Login & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar \texttt{manejarRegistro()} con validaciones: formato email (regex), contrase\~na $\geq$ 4 chars, unicidad de usuario y correo & Registro & Alejandro & Completado & 8 \\ \hline
+T-04 & Asignar rol \texttt{Cliente} autom\'aticamente a cuentas creadas desde el formulario p\'ublico & RBAC & Alejandro & Completado & 3 \\ \hline
+T-05 & Persistir sesi\'on activa (\texttt{currentUser}) en \texttt{localStorage} con clave \texttt{artesanias\_user} & Sesi\'on & Alejandro & Completado & 3 \\ \hline
+\caption{Sprint Backlog del Sprint 7 -- Autenticaci\'on de Usuarios.}\label{tab:sb-sprint7}\\
+\end{longtable}
+
+El componente \texttt{Login.tsx} implementa dos flujos en una sola pantalla controlados por la variable de estado \texttt{modo}. El modo \textit{login} autentica al usuario buscando en el arreglo de usuarios una coincidencia por \texttt{username} o \texttt{email} (normalizados a min\'usculas) con la contrase\~na proporcionada. El modo \textit{registro} crea una nueva cuenta con rol \texttt{Cliente} tras verificar cuatro condiciones en cascada: formato de correo v\'alido mediante expresi\'on regular (\texttt{/\^{}[\^{}\textbackslash s@]+@[\^{}\textbackslash s@]+\textbackslash.[\^{}\textbackslash s@]+\$/}), contrase\~na m\'inima de cuatro caracteres, ausencia de nombre de usuario duplicado y ausencia de correo ya registrado.
+
+Una decisi\'on de dise\~no clave fue permitir el inicio de sesi\'on tanto por \texttt{username} como por \texttt{email}, reduciendo la fricci\'on para los clientes que no recuerdan qu\'e identificador usaron al registrarse. Los usuarios creados desde el panel de administraci\'on (\texttt{Usuarios.tsx}) reciben rol \texttt{Admin}; los creados por autoregistro p\'ublico reciben rol \texttt{Cliente}, estableciendo la divisi\'on fundamental del sistema de control de acceso.
+
+% ---- SPRINT 8 ----
+\subsection*{Sprint 8 -- Gesti\'on de Roles y Permisos (RBAC)}
+
+\textbf{Objetivo:} Implementar el control de acceso basado en roles en toda la aplicaci\'on y el m\'odulo de gesti\'on de personal para cuentas con rol \texttt{Admin}.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Usuarios.tsx} para alta de cuentas con rol \texttt{Admin} y visualizaci\'on de usuarios activos & \texttt{Usuarios.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar \texttt{agregarUsuario()} con validaci\'on de contrase\~nas coincidentes y unicidad de \texttt{username} & Alta & Alejandro & Completado & 3 \\ \hline
+T-03 & Implementar \texttt{eliminarUsuario()} con protecci\'on expl\'icita del administrador principal (\texttt{username: 'admin'}) & Baja & Alejandro & Completado & 3 \\ \hline
+T-04 & Implementar RBAC en \texttt{App.tsx}: men\'u completo solo si \texttt{currentUser.rol === 'Admin'} & \texttt{App.tsx} & Alejandro & Completado & 5 \\ \hline
+T-05 & Bloquear acceso a m\'odulos sensibles (Inventario, Compras, Reportes, Usuarios) para rol \texttt{Cliente} & Protecci\'on & Alejandro & Completado & 8 \\ \hline
+T-06 & Implementar cierre de sesi\'on con limpieza de \texttt{currentUser} en estado y \texttt{localStorage} & Logout & Alejandro & Completado & 2 \\ \hline
+\caption{Sprint Backlog del Sprint 8 -- Gesti\'on de Roles y Permisos.}\label{tab:sb-sprint8}\\
+\end{longtable}
+
+El RBAC se resuelve mediante renderizado condicional en \texttt{App.tsx}: el men\'u lateral muestra las opciones de Inventario, Compras, Reportes y Usuarios \'unicamente cuando \texttt{currentUser?.rol === 'Admin'}, ocultando estas rutas a los clientes. Esta segregaci\'on no solo afecta la navegaci\'on visible, sino que impide el acceso directo a los m\'odulos sensibles incluso si el usuario intentara navegar manualmente.
+
+La funci\'on \texttt{eliminarUsuario()} incluye una salvaguarda expl\'icita que impide eliminar la cuenta cuyo \texttt{username} es \texttt{'admin'}, garantizando que siempre exista al menos un administrador en el sistema. La lista de cuentas se presenta en tarjetas con \'iconos y colores diferenciados: \texttt{Shield} en naranja para \texttt{Admin} y \texttt{User} en gris para \texttt{Cliente}, facilitando la gesti\'on visual del equipo.
+
+% ---- SPRINT 9 ----
+\subsection*{Sprint 9 -- Implementaci\'on de Interfaz para Clientes}
+
+\textbf{Objetivo:} Desarrollar la experiencia digital del cliente con el m\'odulo de Favoritos, la vista de detalle de producto con galer\'ia de im\'agenes y la persistencia de preferencias por usuario.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Crear \texttt{Favoritos.tsx} con cuadr\'icula de productos guardados & \texttt{Favoritos.tsx} & Alejandro & Completado & 5 \\ \hline
+T-02 & Implementar \texttt{toggleFavorito(id)} con estructura \texttt{Record<string, number[]>} segmentada por usuario & Favoritos & Alejandro & Completado & 5 \\ \hline
+T-03 & Persistir favoritos en \texttt{localStorage} con clave \texttt{artesanias\_favoritos} & Persistencia & Alejandro & Completado & 2 \\ \hline
+T-04 & Crear \texttt{ProductoDetalle.tsx} con galer\'ia de im\'agenes navegable y bottom-sheet en m\'ovil & \texttt{ProductoDetalle.tsx} & Alejandro & Completado & 8 \\ \hline
+T-05 & Implementar navegaci\'on de galer\'ia con flechas y miniaturas seleccionables con aritm\'etica modular & Galer\'ia & Alejandro & Completado & 5 \\ \hline
+T-06 & Implementar estado \texttt{agotado} que deshabilita el bot\'on de carrito cuando stock $\leq$ 0 o se alcanz\'o el m\'aximo disponible & Stock UX & Alejandro & Completado & 3 \\ \hline
+\caption{Sprint Backlog del Sprint 9 -- Implementaci\'on de Interfaz para Clientes.}\label{tab:sb-sprint9}\\
+\end{longtable}
+
+El sistema de favoritos utiliza \texttt{Record<string, number[]>} donde la clave es el \texttt{username} del usuario activo y el valor es un arreglo con los \texttt{id} de productos marcados. Esta segmentaci\'on garantiza que cada cliente tenga su propia lista independiente. La funci\'on \texttt{toggleFavorito(id)} agrega o elimina el ID seg\'un si ya est\'a presente en el arreglo del usuario, mantenie\'ndose sincronizada con \texttt{localStorage} en cada operaci\'on.
+
+El componente \texttt{ProductoDetalle.tsx} se presenta como bottom-sheet en m\'ovil (animaci\'on \texttt{slide-in-from-bottom}) y como modal centrado en escritorio (\texttt{zoom-in-95}), aprovechando las clases responsivas de Tailwind para adaptar la animaci\'on seg\'un el tama\~no de pantalla. La galer\'ia implementa un estado local \texttt{imagenActiva} con navegaci\'on mediante flechas \texttt{ChevronLeft}/\texttt{ChevronRight} y aritm\'etica modular para el ciclo continuo, m\'as una barra de miniaturas donde la imagen activa se destaca con borde naranja.
+
+% ---- SPRINTS 10-12 ----
+\subsection*{Sprint 10 -- Integraci\'on de Base de Datos en la Nube}
+
+\textbf{Objetivo:} Migrar el mecanismo de persistencia desde \texttt{localStorage} hacia una base de datos en la nube, habilitando acceso multiusuario, respaldo de datos y operaci\'on en m\'ultiples dispositivos.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Seleccionar y configurar proveedor de base de datos (Supabase / Firebase Firestore) & Nube & Alejandro & Pendiente & 5 \\ \hline
+T-02 & Dise\~nar esquema de colecciones para \texttt{productos}, \texttt{ventas}, \texttt{gastos} y \texttt{usuarios} & Esquema & Alejandro & Pendiente & 8 \\ \hline
+T-03 & Reemplazar inicializaciones de \texttt{localStorage} en \texttt{App.tsx} por consultas as\'incronas & Lectura & Alejandro & Pendiente & 8 \\ \hline
+T-04 & Reemplazar \texttt{useEffect} de escritura por mutaciones al proveedor de nube & Escritura & Alejandro & Pendiente & 8 \\ \hline
+T-05 & Implementar estados de carga (\textit{loading}) y error en los m\'odulos afectados & UX as\'incrono & Alejandro & Pendiente & 5 \\ \hline
+\caption{Sprint Backlog del Sprint 10 -- Integraci\'on de Base de Datos en la Nube (planificado).}\label{tab:sb-sprint10}\\
+\end{longtable}
+
+El Sprint 10 constituye la primera fase de la evoluci\'on del sistema hacia infraestructura en la nube. La arquitectura actual fue dise\~nada desde el Sprint 1 con este paso en mente: todas las operaciones de lectura y escritura est\'an centralizadas en \texttt{App.tsx} mediante \texttt{useState} con inicializadores perezosos y \texttt{useEffect} de sincronizaci\'on, lo que permite sustituir \texttt{localStorage} por llamadas a una API de nube sin modificar la l\'ogica de negocio de los m\'odulos individuales.
+
+\subsection*{Sprint 11 -- Integraci\'on de APIs Externas y Despliegue}
+
+\textbf{Objetivo:} Integrar servicios externos de valor (pasarela de pagos, notificaciones) y desplegar el sistema en un entorno de producci\'on accesible v\'ia web.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Integrar pasarela de pagos en l\'inea (Stripe / MercadoPago) & Pagos & Alejandro & Pendiente & 13 \\ \hline
+T-02 & Implementar notificaciones de correo al completar una venta & Notificaciones & Alejandro & Pendiente & 8 \\ \hline
+T-03 & Configurar despliegue continuo en Vercel o Netlify desde repositorio GitHub & Despliegue & Alejandro & Pendiente & 5 \\ \hline
+T-04 & Configurar dominio personalizado y HTTPS & Infraestructura & Alejandro & Pendiente & 3 \\ \hline
+T-05 & Ejecutar pruebas de aceptaci\'on en entorno de producci\'on & QA & Alejandro & Pendiente & 5 \\ \hline
+\caption{Sprint Backlog del Sprint 11 -- Integraci\'on de APIs Externas y Despliegue (planificado).}\label{tab:sb-sprint11}\\
+\end{longtable}
+
+El Sprint 11 representa la transici\'on del prototipo funcional a un producto en producci\'on. La integraci\'on de una pasarela de pagos habilitar\'a transacciones financieras reales en el canal digital, ampliando el alcance del negocio m\'as all\'a de las ventas presenciales. El despliegue en Vercel permitir\'a que el cat\'alogo p\'ublico sea accesible desde cualquier dispositivo con conexi\'on a internet, convirtiendo el sistema en una plataforma de comercio electr\'onico completa.
+
+\subsection*{Sprint 12 -- Aseguramiento de Calidad y Cierre Administrativo}
+
+\textbf{Objetivo:} Ejecutar pruebas integrales del sistema completo, corregir defectos identificados, completar la documentaci\'on y realizar la entrega formal del sistema al cliente.
+
+\begin{longtable}{|p{0.09\textwidth}|p{0.31\textwidth}|p{0.14\textwidth}|p{0.15\textwidth}|p{0.13\textwidth}|p{0.06\textwidth}|}
+\hline
+\textbf{ID} & \textbf{Tarea T\'ecnica} & \textbf{Componente} & \textbf{Responsable} & \textbf{Estado} & \textbf{Pts} \\ \hline
+T-01 & Ejecutar pruebas funcionales en todos los m\'odulos del sistema & QA & Alejandro & Pendiente & 8 \\ \hline
+T-02 & Corregir defectos identificados en pruebas funcionales & Correcciones & Alejandro & Pendiente & 5 \\ \hline
+T-03 & Realizar pruebas de usabilidad con el usuario final de la Pyme & Usabilidad & Alejandro & Pendiente & 5 \\ \hline
+T-04 & Completar manual de usuario, gu\'ia de instalaci\'on y comentarios en el c\'odigo & Documentaci\'on & Alejandro & Pendiente & 5 \\ \hline
+T-05 & Finalizar reporte de residencia y reporte de gesti\'on \'agil & Entregables & Alejandro & Pendiente & 3 \\ \hline
+T-06 & Realizar entrega formal del sistema al representante de Plenumsoft & Cierre & Alejandro & Pendiente & 2 \\ \hline
+\caption{Sprint Backlog del Sprint 12 -- Aseguramiento de Calidad y Cierre Administrativo (planificado).}\label{tab:sb-sprint12}\\
+\end{longtable}
+
+El Sprint 12 cierra el ciclo de desarrollo integrando el aseguramiento de calidad con el cierre administrativo de la residencia. Las pruebas funcionales abarcar\'an los flujos cr\'iticos: creaci\'on y edici\'on de productos, procesamiento de ventas con descuento de stock, registro de egresos y verificaci\'on del c\'alculo de utilidad neta, as\'i como los flujos de autenticaci\'on y RBAC para ambos roles. Los defectos ser\'an priorizados conforme a su impacto en la operaci\'on del negocio y resueltos antes de la entrega formal.
+
+\section{Fase de Entrega}
+
+\subsection{Demo del Sprint}
+
+Al concluir el Sprint 3, se realiz\'o la Demo ante el Product Owner (representante de Plenumsoft) y el asesor del ITM. La presentaci\'on sigui\'o el formato de \texttt{Sprint Review} definido por Scrum: el desarrollador demostr\'o el incremento funcional en un entorno real, sin presentaciones de diapositivas, ejecutando el flujo completo del m\'odulo de Ventas.
+
+La demo incluy\'o los siguientes escenarios:
+
+\begin{itemize}
+    \item \textbf{Escenario 1 - Venta exitosa como administrador:} el Product Owner naveg\'o por el cat\'alogo, seleccion\'o tres productos de distintas categor\'ias, modific\'o la cantidad de uno de ellos, eligi\'o el m\'etodo de pago en efectivo y proces\'o la venta. Se verific\'o la actualizaci\'on inmediata del stock en el m\'odulo de Inventario y la generaci\'on del ticket imprimible.
+    \item \textbf{Escenario 2 - Intento de venta sin autenticaci\'on:} se demostr\'o el flujo de redirecci\'on al login para un usuario no autenticado, y el retorno autom\'atico al carrito tras iniciar sesi\'on exitosamente.
+    \item \textbf{Escenario 3 - Carrito con producto sin stock:} se intent\'o agregar m\'as unidades de un producto de las disponibles en inventario, verificando que el sistema impide la operaci\'on y muestra el stock m\'aximo permitido.
+\end{itemize}
+
+El Product Owner aprob\'o el incremento y confirm\'o que el m\'odulo cumpl\'ia con todos los criterios de aceptaci\'on definidos en el \texttt{Sprint Backlog}. El incremento fue marcado como ``\texttt{Done}'' seg\'un la Definici\'on de Terminado acordada al inicio del proyecto.
+
+\subsection{Review y Refinamiento del Sprint}
+
+Durante la \texttt{Sprint Review} se recopilaron las siguientes observaciones del Product Owner y las partes interesadas, que fueron integradas al \texttt{Product Backlog} para iteraciones posteriores:
+
+\begin{itemize}
+    \item \textbf{Soporte para im\'agenes m\'ultiples en productos:} el cliente solicit\'o la posibilidad de agregar varias fotograf\'ias por producto, con vista previa y designaci\'on de imagen principal. Esta funcionalidad fue implementada en el Sprint 2 mediante la funci\'on \texttt{handleImagenesChange()} con conversi\'on \texttt{base64} y un l\'imite de 2~MB por imagen.
+    \item \textbf{M\'odulo de Favoritos:} el Product Owner solicit\'o que los clientes pudieran guardar productos de su inter\'es para acceder a ellos r\'apidamente. Esta historia se prioriz\'o para el Sprint 9 y fue implementada en \texttt{Favoritos.tsx} con persistencia por usuario en \texttt{localStorage}.
+    \item \textbf{Detalle de producto con galer\'ia de im\'agenes:} se identific\'o la necesidad de una vista de detalle que mostrara la descripci\'on completa, galer\'ia de im\'agenes y opciones de agregar al carrito o favoritear. Implementado en \texttt{ProductoDetalle.tsx} en el Sprint 9.
+\end{itemize}
+
+La \texttt{Sprint Retrospective} identific\'o como \'area de mejora la documentaci\'on continua del c\'odigo durante el desarrollo (en lugar de concentrarla al final), lo que fue incorporado como pr\'actica en los Sprints subsecuentes. En t\'erminos positivos, el equipo destac\'o la eficiencia del flujo de trabajo con componentes \texttt{React} y la claridad que proporcion\'o el \texttt{Product Backlog} priorizado para mantener el enfoque en el trabajo de mayor valor.
+
+\chapter{Conclusiones}
+
+El desarrollo del sistema ERP Artesan\'ias Peninsulares bajo el marco de trabajo Scrum demostr\'o que los principios del desarrollo \'agil son aplicables y beneficiosos incluso en proyectos ejecutados por equipos peque\~nos de un solo desarrollador. La estructura iterativa e incremental del marco permiti\'o entregar funcionalidades de valor al finalizar cada Sprint, reduciendo significativamente el riesgo de invertir esfuerzo en requerimientos incorrectos o de baja prioridad.
+
+La pr\'actica de construir y mantener un \texttt{Product Backlog} con historias de usuario bien definidas, criterios de aceptaci\'on claros y estimaciones de esfuerzo mediante puntos de historia result\'o fundamental para mantener el enfoque del proyecto. La priorizaci\'on expl\'icita del backlog permiti\'o que, ante restricciones de tiempo, siempre se completaran primero las funcionalidades de mayor valor para el negocio. Este principio, aparentemente simple, es uno de los diferenciadores m\'as importantes entre el desarrollo \'agil y los enfoques tradicionales en cascada.
+
+La documentaci\'on de los doce Sprints del proyecto evidencia que la metodolog\'ia Scrum no solo estructur\'o el proceso de desarrollo, sino que tambi\'en proporcion\'o un mecanismo formal de comunicaci\'on con el cliente. Cada \texttt{Sprint Review} gener\'o retroalimentaci\'on concreta que fue incorporada al \texttt{Product Backlog}, refinando progresivamente los requerimientos del sistema. Los Sprints 10, 11 y 12, planificados para la fase final del periodo de residencia, representan la evoluci\'on natural del prototipo hacia un sistema en producci\'on, siguiendo el mismo principio de desarrollo incremental que gui\'o los primeros nueve Sprints.
+
+La herramienta Trello demostr\'o ser una opci\'on v\'alida para equipos peque\~nos y proyectos acad\'emicos, gracias a su bajo costo de adopci\'on y su interfaz visual intuitiva. Sin embargo, sus limitaciones en cuanto a soporte nativo para m\'etricas Scrum (\texttt{velocity}, \texttt{burndown}) y la ausencia de gesti\'on de dependencias entre tareas representan obst\'aculos que en proyectos de mayor escala justificar\'ian la migraci\'on a herramientas especializadas como Jira, Linear o Azure DevOps.
+
+Desde el punto de vista acad\'emico y profesional, el aprendizaje sobre la metodolog\'ia Scrum representa un activo de alto valor para cualquier egresado de las carreras de tecnolog\'ias de la informaci\'on. La industria del software a nivel global ha adoptado masivamente los marcos de trabajo \'agiles: seg\'un el 17.\textordmasculine{} Informe Anual sobre el Estado del \'Agil (Digital.ai, 2023), m\'as del 71\% de las organizaciones utilizan Scrum como su metodolog\'ia principal de desarrollo. Dominar sus principios, roles, artefactos y ceremonias no es solo un requisito acad\'emico, sino una competencia esencial para integrarse de forma efectiva en cualquier equipo de desarrollo de software profesional.
+
+En conclusi\'on, la implementaci\'on de Scrum en este proyecto no solo permiti\'o entregar un producto funcional de calidad, sino que tambi\'en forj\'o h\'abitos de trabajo disciplinados: planificaci\'on expl\'icita, inspecci\'on peri\'odica del progreso, adaptaci\'on continua ante el cambio y comunicaci\'on transparente con los \texttt{stakeholders}. Estas competencias trascienden la metodolog\'ia en s\'i misma y representan la base de cualquier pr\'actica profesional exitosa en el campo del desarrollo de software.
+
+\clearpage
+\addcontentsline{toc}{chapter}{Referencias}
+\begin{thebibliography}{00}
+\bibitem{ref1} K. Schwaber y J. Sutherland, ``La Gu\'ia Scrum: La gu\'ia definitiva de Scrum: Las reglas del juego'', Scrumguides.org, noviembre 2020. [En l\'inea]. Disponible en: \url{https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-Latin-South-America.pdf}
+\bibitem{ref2} K. Beck et al., ``Manifesto for Agile Software Development'', Agilemanifesto.org, 2001. [En l\'inea]. Disponible en: \url{https://agilemanifesto.org}
+\bibitem{ref3} R. Pichler, \textit{Agile Product Management with Scrum: Creating Products that Customers Love}. Boston, MA: Addison-Wesley Professional, 2010.
+\bibitem{ref4} K. S. Rubin, \textit{Essential Scrum: A Practical Guide to the Most Popular Agile Process}. Boston, MA: Addison-Wesley Professional, 2012.
+\bibitem{ref5} Atlassian, ``Trello Help Documentation'', Atlassian.com, 2024. [En l\'inea]. Disponible en: \url{https://support.atlassian.com/trello/}
+\bibitem{ref6} Digital.ai, ``17th Annual State of Agile Report'', Digital.ai, 2023. [En l\'inea]. Disponible en: \url{https://digital.ai/resource-center/analyst-reports/state-of-agile-report/}
+\bibitem{ref7} Meta Open Source, ``\texttt{React} - The library for web and native user interfaces'', React.dev, 2025. [En l\'inea]. Disponible en: \url{https://react.dev}
+\bibitem{ref8} Microsoft Corporation, ``\texttt{TypeScript}: JavaScript With Syntax For Types'', Typescriptlang.org, 2025. [En l\'inea]. Disponible en: \url{https://www.typescriptlang.org}
+\bibitem{ref9} MDN Web Docs, ``\texttt{Web Storage} API'', Mozilla Developer Network, 2025. [En l\'inea]. Disponible en: \url{https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API}
+\bibitem{ref10} Instituto Nacional de Estad\'istica y Geograf\'ia (INEGI), ``Censos Econ\'omicos 2019: Principales resultados'', INEGI, 2020. [En l\'inea]. Disponible en: \url{https://www.inegi.org.mx/contenidos/programas/ce/2019/doc/presentacion_ce2019.pdf}
+\end{thebibliography}
+\end{document}

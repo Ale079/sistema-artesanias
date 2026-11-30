@@ -1,0 +1,624 @@
+\documentclass[11pt,oneside]{report}
+
+\usepackage[spanish,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{chngcntr}
+\usepackage{xurl}
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black,
+  pdftitle={Reporte Final de Residencia Profesional},
+  plainpages=false
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8\baselineskip}
+\setlist[itemize]{noitemsep,topsep=0.4\baselineskip}
+\setlist[enumerate]{noitemsep,topsep=0.4\baselineskip}
+\graphicspath{{./figuras/}{./render/}}
+
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
+\addto{\captionsspanish}{\renewcommand{\tablename}{Tabla}}
+\addto{\captionsspanish}{\renewcommand{\listtablename}{Índice de tablas}}
+
+\begin{document}
+
+\selectlanguage{spanish}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[overlay, remember picture]
+\node[anchor=north west, xshift=0cm, yshift=0cm]
+  at (current page.north west)
+  {\includegraphics[scale=1]{Portada.png}};
+
+\node[anchor=north west, inner sep=0.75pt, align=left] at (1.5,-3) {%
+\begin{minipage}[lt]{400pt}
+\setlength\topsep{0pt}
+\begin{center}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont ``SISTEMA INTEGRAL PARA ARTESANÍAS PENINSULARES''}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont REPORTE FINAL DE RESIDENCIA PROFESIONAL}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont PRESENTA:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont ENRIQUE ALEJANDRO ANGUAS POOL}\par
+\vspace{4em}
+{\fontfamily{phv}\selectfont\fontsize{15.6pt}{17pt}\selectfont CARRERA:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{15.6pt}{17pt}\selectfont INGENIERÍA EN SISTEMAS COMPUTACIONALES}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{12.8pt}{15pt}\selectfont ASESORES:}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont Interno: Pedro Alfonso Guadalupe Ortiz Sánchez}\par
+\vspace{1em}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{12.8pt}{15pt}\selectfont Externo: Georgina Azeneth López Cámara}\par
+\vspace{3em}
+{\fontfamily{phv}\selectfont\fontsize{10.2pt}{12pt}\selectfont PERIODO DE REALIZACIÓN:}
+{\fontfamily{phv}\selectfont\bfseries\fontsize{11.4pt}{12pt}\selectfont Enero 2026 -- Junio 2026}\par
+\vspace{5em}
+{\fontfamily{phv}\selectfont\fontsize{10.2pt}{12pt}\selectfont MÉRIDA, YUCATÁN, MÉXICO}
+\end{center}
+\end{minipage}};
+\end{tikzpicture}
+\end{titlepage}
+\clearpage
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+
+\chapter*{Agradecimientos}
+\addcontentsline{toc}{chapter}{Agradecimientos}
+
+Agradezco profundamente al Instituto Tecnológico de Mérida por brindarme las herramientas y el conocimiento necesarios para mi formación como Ingeniero en Sistemas Computacionales. De manera especial, agradezco a mis asesores por su guía y paciencia durante el desarrollo de este proyecto de residencia profesional.
+
+A la empresa Plenumsoft, por abrirme las puertas y permitirme aplicar mis conocimientos en un entorno real a través del modelo de Educación Dual. A mis jefes y colaboradores dentro de la organización, cuyo apoyo fue fundamental para el desarrollo y éxito del sistema \emph{Artesanías Peninsulares}.
+
+A mi familia y amigos, quienes me han acompañado y apoyado incondicionalmente desde el inicio de mi formación profesional. Gracias por ser mi motivación y sustento en cada etapa de este camino.
+
+Finalmente, a todas las personas que, de manera directa o indirecta, colaboraron y prestaron su apoyo para la realización de este reporte y el cumplimiento de mis metas académicas.
+
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+
+El presente reporte detalla el desarrollo e implementación de un sistema de planificación de recursos empresariales (ERP) diseñado específicamente para la Pyme \emph{Artesanías Peninsulares}, en el marco del programa de Educación Dual del Instituto Tecnológico de Mérida en colaboración con la empresa Plenumsoft. El proyecto surge de la necesidad de digitalizar procesos críticos como el control de inventarios, el registro de ventas y la gestión de egresos, los cuales se realizaban de manera manual, derivando en inconsistencias de datos y falta de visibilidad financiera.
+
+La solución tecnológica se construyó utilizando un stack moderno basado en React y TypeScript, empleando Tailwind CSS para la interfaz de usuario y Lucide React para la iconografía. El sistema integra una arquitectura de datos robusta mediante interfaces técnicas que aseguran la integridad de la información y utiliza \texttt{localStorage} para la persistencia de datos en su etapa de prototipo.
+
+Entre las funcionalidades principales se incluyen una interfaz de comercio electrónico pública con catálogo interactivo y carrito de compras en tiempo real, un flujo de autenticación diferida que gestiona el registro y conversión de Clientes al momento de finalizar la compra (checkout), y un panel de administración restringido mediante control de acceso basado en roles (RBAC) que automatiza el control de inventarios y los reportes financieros para el perfil de Administrador.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\selectlanguage{english}
+
+This report details the development and implementation of an Enterprise Resource Planning (ERP) system specifically designed for the SME \emph{Artesanías Peninsulares}, within the framework of the Dual Education program at the Instituto Tecnológico de Mérida in collaboration with Plenumsoft. The project addresses the need to digitalize critical processes such as inventory control, sales recording, and expense management, which were previously handled manually, leading to data inconsistencies and a lack of financial visibility.
+
+The technological solution was built using a modern stack based on React and TypeScript, utilizing Tailwind CSS for the user interface and Lucide React for iconography. The system integrates a robust data architecture through technical interfaces that ensure information integrity and employs \texttt{localStorage} for data persistence during its prototype stage.
+
+Key functionalities include a public e-commerce interface featuring an interactive catalog and real-time shopping cart, a deferred authentication workflow handling Cliente registration and conversion during checkout, and a secure administrative panel utilizing Role-Based Access Control (RBAC) to isolate inventory and financial reporting modules exclusively for the Administrador profile.
+
+\selectlanguage{spanish}
+
+\tableofcontents
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+
+\clearpage
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Generalidades del proyecto}
+
+% -----------------------------------------------------------------------
+% 1.1 INTRODUCCIÓN
+% Reemplaza el texto placeholder de la plantilla con la introducción real.
+% -----------------------------------------------------------------------
+\section{Introducción}
+
+La transformación digital de las pequeñas y medianas empresas representa uno de los desafíos más relevantes del panorama económico en México, particularmente en sectores con un alto componente cultural como el comercio artesanal~\cite{solano2024}. La adopción de herramientas tecnológicas especializadas en este nicho es todavía incipiente, lo que genera una brecha operativa significativa entre la capacidad real de gestión de estos negocios y las exigencias del mercado contemporáneo. El presente reporte de residencia profesional documenta el análisis, diseño e implementación de un Sistema Integral de Planificación de Recursos Empresariales (ERP) denominado \emph{Artesanías Peninsulares}, desarrollado en el marco del programa de Educación Dual del Instituto Tecnológico de Mérida en colaboración con la empresa Plenumsoft.
+
+El proyecto responde a una problemática concreta identificada durante el diagnóstico inicial de la residencia: la gestión de inventarios, ventas y egresos en la Pyme cliente se realizaba de manera manual o mediante hojas de cálculo desconectadas entre sí, lo que generaba inconsistencias de datos, pérdidas financieras no cuantificadas y la ausencia de un canal digital que vinculara el negocio con sus clientes de manera directa~\cite{diaz2014}. Ante esta situación, se planteó el desarrollo de una solución tecnológica a medida, construida con un stack moderno compuesto por React, TypeScript y Tailwind CSS, que integra en una sola plataforma los procesos de catálogo público, carrito de compras, control de inventario, registro de egresos, reportes financieros y gestión de personal, todo bajo un esquema de control de acceso basado en roles (RBAC).
+
+El presente documento se organiza en seis capítulos. El Capítulo~1 expone las generalidades del proyecto, incluyendo la descripción del entorno empresarial en el que se llevó a cabo la residencia, los problemas identificados en orden de prioridad, los objetivos planteados y la justificación técnica y social del trabajo. El Capítulo~2 presenta el marco teórico que fundamenta las decisiones de diseño y desarrollo, abarcando los principios de los sistemas ERP orientados a la Pyme, el ecosistema de tecnologías web empleadas, los fundamentos contables para la toma de decisiones empresariales y los aspectos legales y normativos aplicables en el contexto nacional.
+
+El Capítulo~3 detalla el procedimiento y las actividades de desarrollo realizadas a lo largo del periodo de residencia, organizadas conforme al cronograma de doce Sprints quincenales que estructuró el ciclo de vida del software. El Capítulo~4 presenta los resultados obtenidos, evidenciando el cumplimiento de los objetivos específicos mediante capturas de pantalla de los módulos desarrollados, el diagrama de arquitectura del sistema y métricas de funcionamiento del prototipo. El Capítulo~5 contiene las conclusiones derivadas del trabajo realizado, las recomendaciones para la evolución futura del sistema y la experiencia profesional adquirida durante la residencia. Finalmente, el Capítulo~6 enumera las competencias del perfil de egreso de la carrera de Ingeniería en Sistemas Computacionales que fueron desarrolladas y aplicadas a lo largo de este proyecto.
+
+Entre los resultados más relevantes destaca la entrega de un prototipo funcional que automatiza el flujo completo de una transacción comercial: desde la consulta del catálogo por parte del cliente hasta el descuento automático del stock y el cálculo de la utilidad neta en el módulo de reportes. El sistema implementa un esquema RBAC que segrega con precisión las funciones administrativas de la experiencia pública de compra, garantizando la integridad y confidencialidad de la información sensible del negocio. En conclusión, el sistema \emph{Artesanías Peninsulares} no solo atiende una necesidad operativa inmediata, sino que sienta las bases arquitectónicas para su futura evolución hacia una plataforma en la nube, contribuyendo así a la competitividad y sostenibilidad del sector artesanal de Yucatán mediante la aplicación de ingeniería de software de calidad profesional.
+
+% -----------------------------------------------------------------------
+% 1.2 DESCRIPCIÓN DE LA EMPRESA — datos reales de Plenumsoft
+% -----------------------------------------------------------------------
+\section{Descripción de la empresa u organización y del puesto o área de trabajo del estudiante}
+
+\textbf{Nombre y razón social}
+
+La empresa donde se llevó a cabo la presente residencia profesional es \textbf{Plenumsoft}, cuya razón social es Centro para la Innovación y el Conocimiento Tecnológico, S.A. de C.V. Es una empresa de base tecnológica especializada en el desarrollo de soluciones de software, ciencia de datos e inteligencia artificial para clientes del sector empresarial en México.
+
+\textbf{Domicilio y ubicación}
+
+Las instalaciones donde se desarrollaron las actividades de residencia se encuentran ubicadas en Calle~11, entre calles~20A y~22, número exterior~199, Colonia Montevideo, Mérida, Yucatán, C.P.~97133.
+
+\textbf{Filosofía empresarial}
+
+\textit{Misión:} Incrementar las capacidades de nuestros clientes mediante innovadoras soluciones de software que utilizan la ciencia y tecnología con profesionales bien organizados que siempre buscan generar beneficios y contribuir al desarrollo de la sociedad.
+
+\textit{Visión:} Ser una empresa reconocida por su liderazgo en el mercado de Tecnologías de la Información, por sus soluciones innovadoras, mejores prácticas, calidad de servicio y compromiso con nuestros clientes.
+
+\textit{Valores:} Compromiso, Calidad, Lealtad, Honestidad, Profesionalismo e Innovación.
+
+\textbf{Descripción general de la empresa}
+
+Plenumsoft fue fundada el 23 de junio de 1995 en Mérida, Yucatán, por un grupo de jóvenes expertos en tecnología de la información motivados por el objetivo de construir software que proporcionara mayores capacidades a las organizaciones que servían. Sus primeros contratos incluyeron proyectos con PEMEX-Petróleos Mexicanos para mantenimiento de compañías navieras y con el Sistema Coopera, el grupo de cajas de ahorro más importante del sureste de México. Posteriormente, la empresa experimentó una fase de crecimiento significativo al ganar licitaciones con PEMEX Exploración y Producción en las regiones Marina y Sur, periodo durante el cual el número total de colaboradores superó los 600.
+
+A lo largo de su trayectoria, Plenumsoft se ha consolidado como un referente en el sector de las Tecnologías de la Información en México, desarrollando relaciones estratégicas con instituciones de educación superior y centros de investigación, y diseñando programas académicos en carreras relacionadas con TI. Desde el año 2025, la empresa forma parte de Andersen Consulting, lo que amplía su alcance con respaldo global y capacidades internacionales en transformación digital. Su giro principal comprende Ingeniería de Software, Ciencia de Datos e Inteligencia Artificial, atendiendo sectores como educación, logística, automotriz, finanzas y energía en el mercado nacional e internacional. Entre sus líneas de servicio se incluyen Innovación, UX/UI, Inteligencia Artificial, Modelado del Negocio y Arquitectura Empresarial, Transformación Digital y Ciencia de Datos.
+
+La empresa mantiene una estrecha vinculación con el Instituto Tecnológico de Mérida a través del modelo de Educación Dual, el cual permite que estudiantes de ingeniería se integren a proyectos reales como parte de su formación académica, aportando valor técnico al equipo de desarrollo mientras consolidan las competencias propias de su perfil de egreso.
+
+\textbf{Estructura organizacional}
+
+La residencia profesional se llevó a cabo dentro del área de Proyectos de la Gerencia de Operaciones de Plenumsoft, bajo la supervisión directa de la asesora externa, la Ing. Georgina Azeneth López Cámara, con el cargo de Líder Administrativo.
+
+El presente reporte de residencia profesional se desarrolla bajo el marco de un proyecto de ingeniería titulado \emph{Artesanías Peninsulares}, el cual consiste en el diseño y creación de un sistema de planificación de recursos empresariales (ERP) orientado a Pequeñas y Medianas Empresas (Pyme) del sector comercial~\cite{diaz2014}. Este proyecto surge como una respuesta tecnológica a las necesidades de digitalización en la región de Yucatán, enfocándose específicamente en el nicho de la comercialización de productos culturales y artesanales. La estructura organizacional del proyecto se define por una colaboración estratégica con la empresa Plenumsoft, la cual funge como el entorno profesional y de consultoría técnica donde se ejecutan las fases de análisis y desarrollo.
+
+La filosofía que sustenta este proyecto se basa en la misión de proporcionar herramientas de nivel corporativo a negocios que, por su naturaleza tradicional, presentan un rezago en su infraestructura digital. El objetivo primordial es permitir que una Pyme pueda gestionar su catálogo de productos, ventas y finanzas con la misma precisión que una gran empresa, promoviendo así la competitividad del sector artesanal en mercados nacionales e internacionales. Bajo esta visión, el proyecto no solo busca la eficiencia operativa, sino también la preservación del valor cultural mediante una administración moderna y transparente de los recursos.
+
+Desde la perspectiva del desarrollo, el proyecto \emph{Artesanías Peninsulares} se gestiona técnica y administrativamente desde las instalaciones de Plenumsoft, aprovechando su ecosistema de innovación para garantizar que el producto final cumpla con los estándares de la industria del software. Al ser un proyecto de residencia profesional, la estructura jerárquica sitúa al estudiante de Ingeniería en Sistemas como el responsable directo del ciclo de vida del desarrollo, contando con la supervisión de la asesora externa, lo que asegura una formación dual de alta calidad.
+
+Mis funciones dentro de esta organización se centran en el área de Proyectos de la Gerencia de Operaciones. En este puesto, desempeño el rol de desarrollador Fullstack, con un enfoque principal en el Frontend utilizando tecnologías de vanguardia como React~\cite{react2025} y TypeScript~\cite{typescript2025}. Las actividades diarias incluyen el modelado de interfaces de datos para la gestión de inventarios complejos, la programación de la lógica de negocio para el cálculo de utilidades financieras y la implementación de sistemas de seguridad basados en roles (RBAC) para proteger la integridad de la información del sistema.
+
+Para comprender la magnitud de la problemática, es necesario analizar el impacto económico derivado de la falta de control automatizado. Un escenario crítico ocurre habitualmente durante las temporadas de alta demanda turística, donde la ausencia de una sincronización en tiempo real entre el punto de venta y el almacén genera ventas de productos inexistentes. En términos financieros, esto no solo representa una pérdida directa del ingreso por la transacción fallida, sino que incurre en costos de oportunidad y daños a la reputación comercial que son difíciles de cuantificar. Por otro lado, la fuga de capital por gastos no registrados constituye un riesgo silencioso pero constante; por ejemplo, si los costos de logística o la adquisición de insumos menores se gestionan de forma empírica, la utilidad neta calculada al final del periodo contable será ficticia~\cite{gitman2016}. Este desfase impide que la Pyme reinvierta de manera efectiva, ya que el flujo de caja disponible no corresponde a la realidad operativa, poniendo en peligro la solvencia del proyecto a mediano plazo.
+
+La decisión de desarrollar un sistema a medida surge de un análisis exhaustivo de la brecha tecnológica presente en las herramientas genéricas del mercado. Si bien soluciones como las hojas de cálculo (Excel) son accesibles, carecen de la robustez necesaria para manejar la integridad referencial y el tipado estático que un entorno empresarial demanda, lo cual es precisamente lo que se busca solventar mediante el uso de TypeScript. Las herramientas de oficina tradicionales son propensas a la corrupción de datos por ingresos manuales erróneos y no ofrecen una interfaz de usuario (UI) optimizada para el flujo de trabajo de un vendedor en tiempo real. Por otro lado, los puntos de venta básicos comerciales suelen ser sistemas cerrados que no permiten la personalización de módulos financieros específicos, como el cálculo dinámico de utilidades basado en la diferencia de
+\[
+\sum(\text{Ventas}) - \sum(\text{Gastos}).
+\]
+
+La creación de un sistema propio bajo el stack de React y Tailwind CSS se justifica, por tanto, en la necesidad de ofrecer una plataforma escalable, segura y adaptada a la identidad visual y operativa de \emph{Artesanías Peninsulares}. Al desarrollar una solución personalizada, se garantiza que el control de acceso basado en roles (RBAC) esté alineado perfectamente con la estructura organizacional del proyecto, eliminando las limitaciones de seguridad que presentan los sistemas genéricos~\cite{microsoft2025} y permitiendo una futura migración hacia infraestructuras en la nube como Supabase sin perder la propiedad intelectual de la lógica de negocio.
+
+\section{Problemas a resolver (priorizándolos)}
+
+El origen del presente proyecto se sustenta en la detección de diversas deficiencias operativas dentro del modelo de negocio de las Pymes dedicadas al comercio de artesanías, las cuales, al carecer de herramientas tecnológicas especializadas, dependen de procesos manuales propensos al error humano. Mediante un diagnóstico inicial realizado durante las primeras semanas de la residencia, se determinó que el problema central es la fragmentación de la información, lo que impide una toma de decisiones basada en datos reales~\cite{solano2024}. Esta situación no solo limita el crecimiento del negocio, sino que pone en riesgo su estabilidad financiera al no existir un control estricto sobre los activos y el flujo de efectivo.
+
+En orden de prioridad, el primer y más crítico problema identificado es el descontrol absoluto en la gestión de inventarios. Actualmente, el registro de existencias se lleva a cabo de forma física o en herramientas de oficina básicas que no están sincronizadas con las ventas en tiempo real. Esto genera una discrepancia constante entre el stock disponible y el stock registrado, lo que deriva en ventas perdidas por falta de mercancía o, en el peor de los casos, en compromisos de venta que no pueden ser cumplidos. La ausencia de un sistema que automatice la resta de productos tras cada transacción impide que la administración tenga una visión clara de su ``Producto Estrella'' o de aquellos artículos que requieren una recompra inmediata para evitar el desabasto.
+
+Como segundo punto de importancia, se identificó la inexactitud en el cálculo de la utilidad neta y la falta de un historial de egresos formalizado. La gestión financiera de una Pyme artesanal es compleja debido a la naturaleza variada de sus gastos, que van desde la adquisición de materia prima hasta costos operativos logísticos~\cite{gitman2016}. Al no contar con un módulo centralizado que reste automáticamente estos gastos del total de ventas, la determinación de la rentabilidad se vuelve una tarea subjetiva y tardía. El problema radica en que la utilidad se calcula de forma empírica, ignorando variables críticas que afectan el ticket promedio y la salud financiera global del proyecto, lo que dificulta la planeación de inversiones futuras.
+
+Finalmente, se detectó la ausencia de un canal digital interactivo orientado al consumidor final (B2C) que estuviera vinculado de manera nativa con la administración interna de la empresa. En el esquema previo, los clientes carecían de un medio autónomo para consultar el catálogo disponible o armar pedidos en línea, obligando a centralizar todas las operaciones de forma presencial. Asimismo, el software carecía de una infraestructura de Control de Acceso Basado en Roles (RBAC) capaz de segregar las consultas de navegación pública de las transacciones críticas del negocio. Esto representaba una vulnerabilidad operativa, subrayando la urgencia de estructurar un sistema híbrido que ofrezca una experiencia abierta de selección de artículos para el comprador y, simultáneamente, restrinja los módulos de inventario y métricas financieras únicamente al personal con credenciales de Administrador.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar e implementar un sistema integral de planificación de recursos empresariales (ERP) basado en tecnologías web modernas (React y TypeScript) para la Pyme de comercio artesanal \emph{Artesanías Peninsulares}, con el fin de automatizar la gestión de inventarios, centralizar el registro de operaciones financieras y garantizar la integridad de la información operativa mediante un control de acceso robusto, permitiendo así una toma de decisiones estratégica basada en datos precisos.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+    \item Analizar los procesos actuales de venta y suministro de la Pyme para identificar los flujos de información críticos y las reglas de negocio necesarias en el sistema ERP.
+    \item Diseñar una arquitectura de datos escalable mediante el uso de interfaces en TypeScript que garantice la integridad y consistencia de los registros de inventario, ventas y gastos.
+    \item Desarrollar e implementar un módulo de catálogo digital y carrito de compras de acceso público, garantizando la sincronización y el descuento automático de existencias en el inventario global una vez que el pedido sea consolidado por el usuario.
+    \item Desarrollar un tablero de reportes financieros que calcule de manera dinámica la utilidad neta, integrando los ingresos por ventas y el registro de egresos operativos.
+    \item Configurar un esquema de control de acceso basado en roles (RBAC) acoplado a un flujo de inicio de sesión diferido en el proceso de pago (checkout), aislando las funciones de reportes, personal y configuración de stock exclusivamente para el perfil de \texttt{Administrador}.
+    \item Validar el funcionamiento del sistema mediante pruebas de usuario en un entorno local, asegurando la persistencia de datos a través de la API de \texttt{localStorage} antes de su futura migración a la nube.
+\end{enumerate}
+
+\section{Justificación}
+
+La realización del presente proyecto de residencia profesional encuentra su razón de ser en la necesidad crítica de dotar a las pequeñas y medianas empresas del sector artesanal de herramientas tecnológicas que nivelen sus capacidades operativas con las demandas del mercado moderno. En un entorno donde la transformación digital ha dejado de ser una opción para convertirse en una necesidad de supervivencia, el desarrollo del sistema ERP \emph{Artesanías Peninsulares} se justifica como un puente entre la tradición cultural y la eficiencia de la ingeniería de software~\cite{diaz2014}. Este trabajo no solo busca la creación de una aplicación funcional, sino que persigue el interés académico y profesional de aplicar arquitecturas de desarrollo robustas en problemas del mundo real.
+
+El proyecto beneficia de manera directa a dos actores principales. En primer lugar, a la administración y al personal operativo encargado de la gestión de artesanías, quienes actualmente ven limitada su productividad por procesos manuales obsoletos y propensos a errores. Al proporcionar una interfaz intuitiva y automatizada, se dignifica y agiliza su labor diaria. En segundo lugar, el beneficio se extiende de forma indirecta a los clientes finales y a los maestros artesanos proveedores; los primeros reciben una atención más ágil y profesional mediante un punto de venta eficiente, mientras que los segundos se integran a una cadena de suministro más transparente donde el control de inventarios garantiza pagos y pedidos más exactos.
+
+Desde la perspectiva técnica, este proyecto ayuda a resolver el problema de la fragmentación y vulnerabilidad de la información operativa. Al implementar una ``fuente única de verdad'' (\emph{Single Source of Truth}) centralizada en una arquitectura de React y TypeScript, se elimina la inconsistencia de datos que surge al usar hojas de cálculo aisladas~\cite{react2025}. El sistema propone estrategias de mitigación de riesgos financieros mediante el cálculo automatizado de utilidades, lo que permite que el negocio deje de operar bajo suposiciones y comience a basarse en métricas reales de ingresos y egresos. La implementación de un control de acceso basado en roles (RBAC) resuelve además el problema de la seguridad, garantizando que la información sensible sea gestionada únicamente por personal autorizado~\cite{microsoft2025}.
+
+Finalmente, el beneficio de este trabajo es plenamente medible a través de indicadores clave de rendimiento (KPIs). Es posible cuantificar la mejora en la eficiencia operativa mediante la reducción del tiempo empleado en la realización de inventarios físicos y la disminución del margen de error en el registro de ventas. Asimismo, el impacto financiero se refleja en la capacidad del sistema para generar reportes automáticos que muestran el ticket promedio y el producto estrella, permitiendo medir con precisión el retorno de inversión y la rentabilidad neta del proyecto~\cite{gitman2016}. En resumen, la realización de esta residencia se justifica plenamente al entregar una solución escalable que transforma datos dispersos en activos estratégicos para el crecimiento empresarial.
+
+\chapter{Marco teórico}
+
+% -----------------------------------------------------------------------
+% 2.1 ERP EN LA PYME
+% Se añaden dos párrafos nuevos al final de la sección original.
+% -----------------------------------------------------------------------
+\section{Sistemas de Planificación de Recursos Empresariales (ERP) en la Pyme}
+
+El concepto de \emph{Enterprise Resource Planning} (ERP) se refiere a una categoría de software empresarial que permite a las organizaciones gestionar y automatizar una amplia variedad de funciones de negocio, desde la cadena de suministro hasta los recursos humanos y la contabilidad financiera~\cite{diaz2014}. En el contexto de las Pequeñas y Medianas Empresas (Pyme), la implementación de un ERP representa una transición crítica desde la gestión informal hacia la gobernanza de datos~\cite{solano2024}. La arquitectura de estos sistemas se basa en una base de datos centralizada que garantiza la integridad referencial, eliminando la redundancia de datos y facilitando la trazabilidad de cada transacción comercial.
+
+La implementación de un ERP en una Pyme difiere considerablemente de la de una corporación de gran escala, no solo en términos de costo y complejidad técnica, sino también en la naturaleza de los procesos que se busca automatizar. Mientras que las grandes empresas requieren módulos de cadena de suministro global, gestión de recursos humanos a escala corporativa y contabilidad multidivisa, la Pyme necesita fundamentalmente tres capacidades esenciales: visibilidad del inventario en tiempo real, trazabilidad financiera de cada transacción, y un canal de venta eficiente que conecte el negocio con el consumidor final. El sistema \emph{Artesanías Peninsulares} responde con precisión a esta escala de necesidades, priorizando la usabilidad y la funcionalidad operativa sobre la complejidad arquitectónica, de modo que pueda ser operado sin requerir capacitación técnica especializada por parte del personal de la empresa~\cite{solano2024}.
+
+Un aspecto crítico en el diseño de ERP orientados a la Pyme es la elección del modelo de persistencia de datos. Las soluciones empresariales convencionales dependen de bases de datos relacionales alojadas en servidores dedicados, lo que implica costos de infraestructura y mantenimiento que con frecuencia resultan inaccesibles para negocios de pequeña escala. El presente proyecto adopta una estrategia de prototipado progresivo: en su etapa inicial, el sistema utiliza la Web Storage API del navegador como mecanismo de persistencia local, lo que permite validar la lógica de negocio y las interfaces de usuario sin incurrir en costos de infraestructura adicionales. Esta arquitectura está diseñada para ser migrada en una fase posterior hacia una base de datos en la nube, siguiendo el principio de desarrollo incremental característico de las metodologías ágiles y garantizando la escalabilidad del sistema a mediano plazo~\cite{atlassian2025}.
+
+\section{El Ecosistema de Desarrollo: React y la Arquitectura Basada en Componentes}
+
+React es una biblioteca de JavaScript de código abierto, desarrollada por Meta, que ha revolucionado la creación de interfaces de usuario (UI) mediante la implementación de un DOM virtual~\cite{react2025}. Esta tecnología permite que la aplicación actualice solo los componentes necesarios cuando el estado cambia, en lugar de recargar la página completa, lo que resulta esencial para un Punto de Venta (POS) donde la velocidad de respuesta es crítica.
+
+La arquitectura basada en componentes permite dividir la interfaz de \emph{Artesanías Peninsulares} en piezas independientes y reutilizables, como el carrito de compras, el catálogo de productos y los formularios de registro. Esto facilita el mantenimiento del código y permite que el sistema crezca de manera modular sin comprometer la estabilidad de las funciones existentes.
+
+\section{Robustez y Tipado Estático con TypeScript}
+
+En el desarrollo de sistemas financieros, la precisión de los datos es imperativa. TypeScript, como un superset de JavaScript desarrollado por Microsoft, introduce un sistema de tipado estático que actúa como una capa de seguridad durante el proceso de desarrollo~\cite{typescript2025}. El uso de interfaces y tipos personalizados permite definir ``contratos'' estrictos para las entidades del sistema, tales como:
+
+\begin{itemize}
+    \item \textbf{Producto:} define propiedades obligatorias como \texttt{id}, \texttt{nombre}, \texttt{stock} y \texttt{precio}.
+    \item \textbf{Venta:} estructura la relación entre el total facturado, el método de pago y el desglose de productos vendidos.
+    \item \textbf{Gasto:} categoriza las salidas de flujo de efectivo para su posterior análisis en reportes.
+\end{itemize}
+
+El tipado estático reduce drásticamente los errores en tiempo de ejecución, ya que el compilador identifica inconsistencias antes de que el software sea desplegado, asegurando que los cálculos de utilidad neta se realicen siempre sobre valores numéricos válidos.
+
+\section{Diseño de Interfaces con Tailwind CSS y Diseño Atómico}
+
+Para la construcción visual del ERP, se utiliza Tailwind CSS, un framework de CSS ``utility-first'' que permite aplicar estilos directamente en el marcado HTML~\cite{tailwind2025}. A diferencia de los frameworks tradicionales, Tailwind ofrece un control granular sobre el diseño sin generar archivos CSS voluminosos, lo que mejora el rendimiento de carga de la aplicación. Esta herramienta, combinada con la iconografía de Lucide React, permite crear una experiencia de usuario profesional y responsiva, adaptable tanto a estaciones de trabajo de escritorio como a dispositivos móviles en el futuro.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{prism-uploads/Captura de pantalla 2026-05-16 215041.png}
+    \caption{Vista móvil de la interfaz de análisis financiero del sistema \emph{Artesanías Peninsulares}, diseñada con Tailwind CSS y adaptado a dispositivos de pantalla reducida.}
+    \label{fig:interfaz-movil-tailwind}
+\end{figure}
+
+\section{Gestión del Estado Global y Hooks de React}
+
+La lógica de negocio de \emph{Artesanías Peninsulares} reside en la gestión del estado global, centralizado en el componente principal \texttt{App.tsx} para mantener la sincronía entre los módulos de inventario y ventas~\cite{reacthooks2025}.
+
+\begin{itemize}
+    \item \textbf{useState:} este Hook se utiliza para manejar estados locales y globales que cambian dinámicamente, como la lista de productos disponibles o el usuario autenticado.
+    \item \textbf{useEffect:} se emplea para gestionar efectos secundarios, principalmente la sincronización de los datos del estado con el almacenamiento local del navegador.
+    \item \textbf{Lazy Initializer:} patrón utilizado para optimizar la carga inicial del sistema, permitiendo que el estado se recupere del \texttt{localStorage} solo una vez durante el montaje del componente.
+\end{itemize}
+
+\section{Persistencia de Datos mediante Web Storage API}
+
+La Web Storage API proporciona mecanismos mediante los cuales los navegadores pueden almacenar pares clave-valor de una manera mucho más intuitiva que las cookies~\cite{mdn2025}. El proyecto utiliza \texttt{localStorage} para garantizar que la información de inventarios y ventas persista incluso si el usuario cierra el navegador o reinicia el equipo. Aunque es una solución de persistencia local, sirve como la base lógica para la futura migración hacia sistemas de bases de datos en la nube como Supabase o Firebase, permitiendo validar la lógica de CRUD (Create, Read, Update, Delete) en una etapa de prototipado funcional.
+
+\section{Seguridad y Control de Acceso Basado en Roles (RBAC)}
+
+La seguridad en los sistemas ERP es fundamental para prevenir fraudes y errores operativos. El modelo RBAC (\emph{Role-Based Access Control}) asigna permisos a los usuarios basándose en sus roles dentro de la organización~\cite{microsoft2025}.
+
+\begin{itemize}
+    \item \textbf{Rol Administrador:} posee control y acceso total a la configuración del núcleo del sistema, gestión y alta de usuarios del personal, modificación directa de stocks, precios en el almacén y visualización del tablero analítico de utilidad neta.
+    \item \textbf{Rol Vendedor:} interactúa de forma libre, anónima y transparente con las interfaces del catálogo de artesanías y la persistencia temporal del carrito de compras. Sin embargo, sus privilegios de escritura están limitados: el sistema implementa una barrera de autenticación obligatoria únicamente al momento de procesar el pago o confirmar el pedido, careciendo por completo de facultades para acceder a las vistas administrativas de la organización.
+\end{itemize}
+
+Esta segregación de funciones se implementa mediante el renderizado condicional en React, donde la interfaz oculta o bloquea elementos según los privilegios del \texttt{currentUser}.
+
+% -----------------------------------------------------------------------
+% 2.8 FUNDAMENTOS CONTABLES
+% Sección expandida: reemplaza la versión anterior (solo bullets) con
+% prosa completa que desarrolla cada indicador financiero.
+% -----------------------------------------------------------------------
+\section{Fundamentos Contables para la Toma de Decisiones}
+
+El éxito de una Pyme artesanal depende en gran medida de su capacidad para interpretar con precisión sus datos financieros y tomar decisiones estratégicas basadas en información objetiva~\cite{gitman2016}. La contabilidad de gestión proporciona el conjunto de herramientas conceptuales necesarias para transformar los registros de ventas y gastos en indicadores accionables. En este contexto, el sistema \emph{Artesanías Peninsulares} incorpora los siguientes fundamentos contables en su módulo de reportes.
+
+La \textbf{utilidad bruta} se obtiene restando el costo directo de los bienes vendidos a los ingresos totales generados por las transacciones comerciales del periodo. Sin embargo, este indicador por sí solo no refleja la rentabilidad real del negocio, ya que omite los gastos operativos inherentes a la actividad comercial. Es por ello que el sistema calcula la \textbf{utilidad neta}, que representa el beneficio real obtenido una vez descontados todos los egresos registrados, incluyendo costos de logística, adquisición de insumos, gastos de operación y cualquier otro egreso categorizado por el administrador. Esta diferencia se expresa matemáticamente como:
+\[
+\text{Utilidad Neta} = \sum(\text{Ventas}) - \sum(\text{Gastos})
+\]
+
+El \textbf{ticket promedio} es un indicador clave de rendimiento (KPI) que mide el valor monetario medio de cada transacción comercial. Su cálculo se obtiene dividiendo el ingreso total entre el número de ventas realizadas en un periodo determinado. Este indicador permite identificar tendencias en el comportamiento de compra del cliente, evaluar el impacto de estrategias de precio y detectar variaciones estacionales en el volumen de ventas. Un incremento sostenido del ticket promedio señala que los clientes están adquiriendo productos de mayor valor o en mayor cantidad por visita, lo cual es un indicador positivo de la salud comercial del negocio.
+
+El \textbf{producto estrella} es el artículo del catálogo que registra el mayor volumen de ventas o la mayor contribución a los ingresos totales en un periodo dado. Su identificación automática dentro del sistema resulta estratégica para las decisiones de reabastecimiento, ya que permite al administrador priorizar la disponibilidad de los artículos con mayor demanda y evitar situaciones de desabasto que deriven en ventas perdidas.
+
+Finalmente, el \textbf{flujo de efectivo} (\emph{cash flow}) representa el movimiento neto de entradas y salidas de dinero en un periodo determinado. Es uno de los indicadores más críticos para la sostenibilidad de una Pyme, ya que un negocio puede mostrar utilidad contable positiva y aun así enfrentar problemas de liquidez si los tiempos de cobro y pago no están sincronizados. El módulo de Compras del sistema permite registrar todos los egresos operativos en tiempo real, proporcionando la información necesaria para monitorear el flujo de efectivo y anticipar necesidades de capital antes de que se conviertan en una crisis financiera~\cite{gitman2016}.
+
+% -----------------------------------------------------------------------
+% 2.9 SDLC
+% Se añaden dos párrafos sobre Scrum después de la tabla del cronograma.
+% -----------------------------------------------------------------------
+\section{Metodología de Desarrollo: Ciclo de Vida de Software (SDLC)}
+
+El desarrollo de este proyecto sigue un ciclo de vida incremental y evolutivo~\cite{atlassian2025}. Dada la naturaleza de la Educación Dual en Plenumsoft, se aplican principios de metodologías ágiles que permiten entregas funcionales rápidas y constantes. Este enfoque asegura que el sistema sea probado y validado por los interesados en etapas tempranas, reduciendo el riesgo de desviaciones entre los requerimientos iniciales y el producto final entregado al término de la residencia profesional.
+
+Como complemento a esta metodología, el cronograma de Sprints del Ciclo de Vida del Software permite visualizar la planeación temporal del desarrollo. Este recurso presenta el desglose estructurado de 12 Sprints quincenales organizados de enero a junio, detallando el título técnico de cada incremento funcional y sus objetivos principales de desarrollo.
+
+\begin{table}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{prism-uploads/Gráfico Tabla Cronograma Timeline de Proyecto Profesional Simple Violeta Naranja (1).png}
+    \caption{Cronograma de Sprints del Ciclo de Vida del Software, organizado en 12 iteraciones quincenales de enero a junio con sus incrementos funcionales y objetivos de desarrollo.}
+    \label{tab:cronograma-sprints-sdlc}
+\end{table}
+
+El marco de trabajo Scrum, como implementación práctica de los principios ágiles, organiza el trabajo en unidades de tiempo fijas denominadas Sprints, durante los cuales el equipo de desarrollo se compromete a entregar un incremento funcional y verificable del producto. En el contexto del presente proyecto, cada Sprint tuvo una duración de dos semanas, lo que estableció un ciclo de retroalimentación constante con la asesora externa de Plenumsoft. Los eventos de Scrum adaptados al entorno de la residencia profesional incluyeron la planificación del Sprint al inicio de cada quincena, donde se definían los objetivos funcionales del incremento a desarrollar y los criterios de aceptación correspondientes, así como la revisión del Sprint al cierre, donde se validaba el funcionamiento del módulo entregado frente a los requerimientos establecidos. Este proceso de validación continua permitió detectar y corregir desviaciones en etapas tempranas del desarrollo, reduciendo significativamente el riesgo de entregar un producto final desalineado con las necesidades operativas reales de la Pyme~\cite{atlassian2025}.
+
+La elección de una metodología incremental resultó especialmente adecuada para el contexto de este proyecto de residencia profesional, dado que los requerimientos del sistema fueron evolucionando y refinándose conforme el estudiante adquiría un mayor entendimiento del negocio del cliente. A diferencia de los modelos de desarrollo en cascada, donde los requerimientos se congelan al inicio del proyecto, el enfoque ágil permitió incorporar ajustes a las reglas de negocio en cualquier Sprint sin comprometer la estabilidad de los módulos ya desarrollados, garantizando así que el producto final reflejara con fidelidad los procesos reales de \emph{Artesanías Peninsulares}.
+
+% -----------------------------------------------------------------------
+% 2.10 ASPECTOS LEGALES
+% Se añade un párrafo sobre Código de Comercio, LISR y CFDI/SAT.
+% -----------------------------------------------------------------------
+\section{Aspectos Legales y Normativos (México)}
+
+En el contexto nacional, el manejo de datos de usuarios y transacciones financieras debe alinearse con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares~\cite{lfpdppp2010}. Aunque el sistema opera actualmente de manera local, su arquitectura está diseñada para integrar en el futuro avisos de privacidad y protocolos de cifrado de datos, asegurando que la Pyme cumpla con las normativas legales vigentes en México respecto a la privacidad de sus colaboradores y clientes.
+
+Adicionalmente, es relevante considerar las obligaciones derivadas del Código de Comercio y de la Ley del Impuesto sobre la Renta (LISR) en lo que respecta al registro y conservación de comprobantes de transacciones comerciales. El sistema \emph{Artesanías Peninsulares} genera y almacena un historial detallado de cada venta realizada, incluyendo el monto total, el método de pago y el desglose de productos vendidos, lo cual sienta las bases para la futura integración con sistemas de facturación electrónica (CFDI) conforme a los lineamientos del Servicio de Administración Tributaria (SAT). Esta capacidad de trazabilidad financiera no solo cumple con las buenas prácticas de gobernanza de datos, sino que posiciona al sistema como una herramienta compatible con los requerimientos legales de operación formal de una Pyme en México, facilitando su eventual regularización fiscal y su incorporación a esquemas de venta en línea regulados.
+
+% =========================================================
+% CAPÍTULO 3 — DESARROLLO
+% =========================================================
+\chapter{Desarrollo}
+
+\section{Procedimiento y descripción de las actividades realizadas}
+
+El desarrollo del sistema \emph{Artesanías Peninsulares} se estructuró conforme a la metodología Scrum, adoptando un ciclo de vida incremental organizado en doce Sprints distribuidos de enero a junio de 2026. Esta elección respondió a la naturaleza evolutiva del proyecto: al tratarse de un sistema personalizado cuyas necesidades se precisarían y refinarían a lo largo del desarrollo, el marco Scrum con sus ciclos cortos de retroalimentación permitió incorporar cambios de manera ordenada sin comprometer la estabilidad de los módulos ya completados. Cada Sprint tuvo una duración base de dos semanas, extendida a tres en los módulos de mayor complejidad, y siguió el ciclo estándar de planificación al inicio, desarrollo durante la quincena y revisión con el Product Owner al cierre.
+
+El proyecto inició con una sesión de kick-off donde se delimitó el alcance del sistema, se identificaron los módulos requeridos y se estableció el cronograma de trabajo. Se acordó utilizar Trello como herramienta de gestión del Product Backlog y se definieron los roles del equipo: el representante de Plenumsoft como Product Owner, el asesor del ITM como Scrum Master, y el estudiante residente como Developer único. La tabla~\ref{tab:cronograma-cap3} presenta el cronograma general de actividades del proyecto.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|p{0.52\textwidth}|c|p{0.15\textwidth}|}
+\hline
+\textbf{Sprint} & \textbf{Actividad / Módulo} & \textbf{Duración} & \textbf{Período} \\ \hline
+1  & Arquitectura Base y Definición                   & 2 semanas & Enero       \\ \hline
+2  & CRUD de Inventario y Persistencia Local           & 2 semanas & Ene -- Feb  \\ \hline
+3  & Lógica de Punto de Venta y Gestión de Stock       & 3 semanas & Febrero     \\ \hline
+4  & Generación de Comprobantes e Impresión            & 1 semana  & Feb -- Mar  \\ \hline
+5  & Módulo de Egresos y Utilidad Neta                 & 3 semanas & Marzo       \\ \hline
+6  & Dashboards y Métricas de Rendimiento              & 2 semanas & Mar -- Abr  \\ \hline
+7  & Autenticación de Usuarios                        & 2 semanas & Abril       \\ \hline
+8  & Gestión de Roles y Permisos (RBAC)               & 2 semanas & Abr -- May  \\ \hline
+9  & Implementación de Interfaz para Clientes          & 2 semanas & Mayo        \\ \hline
+10 & Integración de Base de Datos en la Nube           & 2 semanas & May -- Jun  \\ \hline
+11 & Integración de APIs Externas y Despliegue         & 2 semanas & Junio       \\ \hline
+12 & Aseguramiento de Calidad y Cierre Administrativo  & 2 semanas & Junio       \\ \hline
+\end{tabular}
+\caption{Cronograma de actividades por Sprint del proyecto \emph{Artesanías Peninsulares}.}
+\label{tab:cronograma-cap3}
+\end{table}
+
+\textbf{Fase 1 --- Arquitectura y módulos de gestión interna (Sprints 1--6)}
+
+El Sprint~1 estableció los cimientos técnicos del sistema. Se inicializó el proyecto con Vite + React + TypeScript + Tailwind CSS y se definieron todas las interfaces de datos en TypeScript: \texttt{Producto}, \texttt{Venta}, \texttt{Gasto}, \texttt{Usuario} e \texttt{ItemCarrito}. Se implementó el sistema de enrutamiento interno mediante renderizado condicional sobre una variable de estado \texttt{page}, se configuró la barra de navegación con soporte responsivo y se desarrolló el catálogo público inicial con filtrado por categoría. La decisión arquitectónica más relevante fue centralizar el estado global en \texttt{App.tsx} con persistencia mediante \texttt{localStorage}, lo que permitió validar la lógica de negocio sin infraestructura de servidor durante la fase de prototipado.
+
+El Sprint~2 desarrolló el módulo de Inventario con operaciones CRUD completas: creación, lectura, actualización y eliminación de productos, con soporte para imágenes múltiples en formato base64 mediante la \texttt{FileReader API}. Se implementó validación de tamaño máximo por imagen (2 MB), designación automática de imagen principal y un indicador visual de stock bajo que alerta al administrador cuando las existencias caen por debajo de diez unidades.
+
+El Sprint~3 implementó el núcleo funcional del Punto de Venta (POS). Se desarrolló el componente \texttt{Ventas.tsx} con la gestión completa del carrito de compras y la función \texttt{procesarVenta()}, que ejecuta en una sola operación atómica: la creación del registro de venta con folio autogenerado (\texttt{FAC-\{timestamp\}}), el descuento automático del stock en inventario y la presentación del modal de confirmación con el resumen de la transacción. Este Sprint se extendió a tres semanas por la complejidad de los flujos de validación de stock en tiempo real.
+
+Los Sprints~4, 5 y~6 completaron el ciclo financiero del sistema. El Sprint~4 añadió el ticket imprimible de 80\,mm con estilos CSS dedicados para impresión (\texttt{print:block} / \texttt{print:hidden}) y el flujo de autenticación obligatoria antes del procesamiento del pago, con retorno automático al carrito tras el inicio de sesión. El Sprint~5 desarrolló el módulo de Compras para el registro de egresos operativos con cálculo automático del monto (\texttt{cantidad $\times$ precio unitario}), integrándolos al motor de reportes. El Sprint~6 construyó el tablero de Reportes Financieros con cálculo en tiempo real de los indicadores KPI: ingresos totales, egresos totales, utilidad neta, ticket promedio y producto estrella, presentados mediante tarjetas con retroalimentación visual cromática (fondo verde si la utilidad es positiva, rojo si el negocio opera con pérdidas).
+
+\textbf{Fase 2 --- Autenticación, roles y experiencia de cliente (Sprints 7--9)}
+
+El Sprint~7 implementó el sistema de autenticación con dos modos en una sola pantalla: inicio de sesión (por nombre de usuario o correo electrónico) y registro de nuevas cuentas con validaciones en cascada (formato de correo mediante expresión regular, longitud mínima de contraseña, unicidad de nombre de usuario y unicidad de correo). Las cuentas creadas mediante autoregistro público reciben automáticamente el rol \texttt{Cliente}, mientras que las creadas desde el panel administrativo reciben el rol \texttt{Admin}.
+
+El Sprint~8 implementó el Control de Acceso Basado en Roles (RBAC) en toda la aplicación mediante renderizado condicional. Los módulos de Inventario, Compras, Reportes y Usuarios quedan visibles y accesibles únicamente para el rol \texttt{Admin}, mientras que el rol \texttt{Cliente} tiene acceso exclusivo al catálogo público, carrito de compras y favoritos. Se desarrolló también el módulo de Usuarios para la gestión del personal, con una salvaguarda que impide la eliminación de la cuenta de administrador principal.
+
+El Sprint~9 completó la experiencia digital del cliente con el módulo de Favoritos, que utiliza una estructura \texttt{Record<string, number[]>} para mantener listas independientes por usuario con persistencia en \texttt{localStorage}, y el componente \texttt{ProductoDetalle.tsx}, que presenta una galería de imágenes navegable adaptada al dispositivo: bottom-sheet en móvil y modal centrado en escritorio.
+
+\textbf{Fase 3 --- Evolución hacia la nube y cierre (Sprints 10--12)}
+
+El Sprint~10 inició la migración desde \texttt{localStorage} hacia Supabase como proveedor de base de datos en la nube (PostgreSQL). Se diseñó el esquema relacional para las tablas \texttt{productos}, \texttt{ventas}, \texttt{gastos} y \texttt{usuarios}, y se implementaron repositorios desacoplados bajo \texttt{src/infrastructure/repositories/} para abstraer el acceso a datos. Esta arquitectura garantizó que los módulos de presentación no requirieran modificaciones al cambiar el mecanismo de persistencia. El Sprint~11 contempló la integración de servicios externos (pasarela de pagos, notificaciones) y el despliegue en un entorno de producción accesible vía web. El Sprint~12 se dedicó al aseguramiento de la calidad mediante pruebas funcionales e integrales sobre los flujos críticos del sistema: procesamiento de ventas, descuento de stock, cálculo de utilidad neta y validación del RBAC para ambos roles.
+
+A lo largo de todo el periodo, cada Sprint siguió el ciclo Scrum estándar: planificación al inicio de la quincena (selección de historias del Product Backlog, definición de tareas técnicas y criterios de aceptación) y revisión al cierre (validación del incremento funcional frente a los criterios definidos). Esta estructura proporcionó un mecanismo formal de trazabilidad entre los requerimientos del cliente y las funcionalidades implementadas, garantizando que el producto final fuera el resultado de un proceso sistemático y verificable.
+
+% =========================================================
+% CAPÍTULO 4 — RESULTADOS
+% =========================================================
+\chapter{Resultados}
+
+\section{Resultados obtenidos}
+
+Al término del periodo de residencia profesional, el sistema \emph{Artesanías Peninsulares} se entregó como un prototipo funcional completo que cubre íntegramente los tres problemas identificados en el diagnóstico inicial y cumple con los seis objetivos específicos planteados al inicio del proyecto. La tabla~\ref{tab:resultados-objetivos} presenta la correspondencia directa entre cada objetivo específico y el módulo o funcionalidad que lo concreta.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{0.46\textwidth}|p{0.46\textwidth}|}
+\hline
+\textbf{Objetivo específico} & \textbf{Resultado alcanzado} \\ \hline
+Analizar procesos actuales e identificar flujos de información críticos & Product Backlog definido con historias de usuario priorizadas; cronograma de 12 Sprints establecido en la sesión de kick-off \\ \hline
+Diseñar arquitectura de datos escalable con TypeScript & 5 interfaces centrales definidas; arquitectura en capas domain / infrastructure / application implementada con repositorios desacoplados \\ \hline
+Desarrollar módulo de catálogo y carrito de compras con descuento automático de stock & Módulos \texttt{Home.tsx}, \texttt{Ventas.tsx} y \texttt{ProductoDetalle.tsx} operativos; stock se descuenta automáticamente al procesar cada venta \\ \hline
+Desarrollar tablero de reportes financieros con cálculo de utilidad neta & Módulo \texttt{Reportes.tsx} con cálculo en tiempo real de utilidad neta, ticket promedio y producto estrella \\ \hline
+Configurar esquema RBAC con autenticación diferida en checkout & Sistema de roles \texttt{Admin} / \texttt{Cliente} implementado en toda la aplicación; flujo de checkout con autenticación diferida operativo \\ \hline
+Validar funcionamiento con persistencia local y preparar migración a nube & Pruebas funcionales completadas en entorno local; migración a Supabase iniciada en Sprint~10 con repositorios de infraestructura implementados \\ \hline
+\end{tabular}
+\caption{Correspondencia entre objetivos específicos y resultados alcanzados.}
+\label{tab:resultados-objetivos}
+\end{table}
+
+\textbf{Módulos entregados}
+
+El sistema cuenta con ocho vistas principales organizadas en dos perfiles de usuario. Para el perfil \textbf{Administrador}: el módulo de Inventario ofrece gestión completa de productos con soporte para imágenes múltiples y alertas visuales de stock bajo; el módulo de Compras registra los egresos operativos con cálculo automático de totales; el módulo de Reportes presenta los KPIs financieros del negocio en tiempo real; el módulo de Usuarios permite la administración del personal con segregación de roles. Para el perfil \textbf{Cliente}: la vista de inicio presenta el catálogo público con filtros por categoría; la vista de favoritos guarda los productos de interés del usuario con persistencia individual; el carrito de compras gestiona la selección y el flujo completo de pago; la vista de detalle de producto muestra la galería de imágenes y la información completa del artículo.
+
+\textbf{Arquitectura del sistema}
+
+El sistema implementa una arquitectura de tres capas. La capa de dominio (\texttt{src/domain/}) contiene las interfaces TypeScript y las reglas de negocio puras. La capa de infraestructura (\texttt{src/infrastructure/}) encapsula el acceso a datos mediante repositorios desacoplados que abstraen el mecanismo de persistencia (inicialmente \texttt{localStorage}, migrado progresivamente a Supabase). La capa de aplicación (\texttt{src/application/}) gestiona el estado global mediante el patrón Context + Provider de React. Esta separación garantiza que los módulos de presentación sean independientes del mecanismo de persistencia, respetando el principio de responsabilidad única y facilitando la escalabilidad futura del sistema. El diagrama de arquitectura de componentes se presenta en la figura~\ref{fig:anexo-arquitectura-componentes} en los Anexos.
+
+La interfaz pública del sistema --- catálogo, favoritos y carrito de compras --- se muestra en las figuras~\ref{fig:anexo-catalogo-web}, \ref{fig:anexo-favoritos-web} y~\ref{fig:anexo-carrito-web}, las cuales evidencian el nivel de terminación de la experiencia de usuario en el perfil \texttt{Cliente}.
+
+\textbf{Métricas del sistema}
+
+La tabla~\ref{tab:metricas-sistema} presenta las métricas de desarrollo del sistema al cierre del periodo de residencia, como evidencia cuantitativa del alcance del trabajo realizado.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Indicador} & \textbf{Valor} \\ \hline
+Vistas / páginas principales                               & 8              \\ \hline
+Componentes reutilizables                                  & 6              \\ \hline
+Líneas de código fuente (TypeScript + TSX, aprox.)         & 2{,}600        \\ \hline
+Sprints completados                                        & 9 de 12        \\ \hline
+Entidades persistidas                                      & 7              \\ \hline
+Repositorios de infraestructura (Supabase)                 & 6              \\ \hline
+Historias de usuario implementadas (módulo POS)            & 7              \\ \hline
+\end{tabular}
+\caption{Métricas de desarrollo del sistema \emph{Artesanías Peninsulares} al cierre del periodo de residencia.}
+\label{tab:metricas-sistema}
+\end{table}
+
+% =========================================================
+% CAPÍTULO 5 — CONCLUSIONES
+% =========================================================
+\chapter{Conclusiones}
+
+El desarrollo del sistema \emph{Artesanías Peninsulares} durante el periodo de residencia profesional permitió aplicar de manera integral los conocimientos adquiridos a lo largo de la carrera de Ingeniería en Sistemas Computacionales en la resolución de un problema empresarial real. El proyecto demostró que es posible diseñar e implementar un ERP funcional para Pyme utilizando exclusivamente tecnologías web modernas de código abierto, sin incurrir en los costos de licenciamiento propios de las soluciones comerciales. Los tres problemas priorizados en el diagnóstico inicial --- descontrol de inventario, inexactitud financiera y ausencia de canal digital segmentado por roles --- quedaron resueltos mediante módulos funcionales que el negocio puede operar sin capacitación técnica especializada.
+
+La elección de React y TypeScript como stack principal resultó acertada para el contexto del proyecto. TypeScript aportó seguridad de tipos que previno errores en tiempo de compilación, especialmente críticos en el módulo de reportes financieros donde un error de tipo podría derivar en cálculos de utilidad incorrectos. La gestión del estado mediante el patrón Context + Provider demostró que, para una aplicación de esta escala, es posible prescindir de bibliotecas de gestión de estado adicionales sin sacrificar la claridad del flujo de datos entre módulos.
+
+Uno de los aprendizajes técnicos más importantes del proyecto fue la importancia de la separación de responsabilidades en el diseño arquitectónico. La decisión de implementar repositorios de infraestructura desacoplados desde el Sprint~10 demostró su valor al facilitar la migración desde \texttt{localStorage} hacia Supabase: los módulos de presentación no requirieron modificaciones significativas, ya que únicamente la capa de acceso a datos debía actualizarse. Este principio de diseño orientado a la extensibilidad debe considerarse desde el inicio de cualquier proyecto de software, independientemente de su escala.
+
+\section{Recomendaciones}
+
+Para la evolución futura del sistema se formulan las siguientes recomendaciones. En primer lugar, completar la migración a Supabase y habilitar el acceso multiusuario en tiempo real, lo que permitirá operar el sistema desde múltiples dispositivos simultáneamente y garantizará la integridad de los datos ante fallas del dispositivo local. La arquitectura de repositorios desacoplados implementada en el Sprint~10 está diseñada específicamente para facilitar esta transición.
+
+En segundo lugar, integrar una pasarela de pagos en línea (MercadoPago o Stripe) para habilitar transacciones financieras reales en el canal digital de comercio electrónico. Esta funcionalidad ampliaría el alcance del negocio más allá de las ventas presenciales y convertiría la plataforma en un sistema de comercio electrónico completo orientado al mercado de artesanías yucatecas. En tercer lugar, implementar un módulo de reportes exportables en formato PDF que permita al administrador generar estados financieros para el cierre contable mensual, facilitando el cumplimiento de obligaciones fiscales ante el SAT y la futura integración con sistemas de facturación electrónica (CFDI). Finalmente, realizar pruebas de usabilidad con usuarios reales del negocio para identificar áreas de mejora en los flujos del Administrador, ya que la retroalimentación directa del usuario final siempre revela oportunidades de optimización no evidentes durante el desarrollo.
+
+\section{Experiencia profesional adquirida}
+
+La realización de esta residencia profesional en Plenumsoft representó una experiencia de alto valor formativo que complementó y consolidó la preparación académica de manera integral. La inmersión en un entorno de desarrollo profesional real permitió comprender que la ingeniería de software exitosa va más allá de la capacidad técnica individual: requiere habilidades de comunicación, gestión del tiempo, negociación de requerimientos y tolerancia a la incertidumbre que difícilmente se desarrollan en el aula.
+
+La aplicación de Scrum en un proyecto real evidenció las diferencias fundamentales entre la teoría ágil y su práctica cotidiana. Gestionar el Product Backlog en Trello, priorizar historias de usuario bajo restricciones de tiempo, presentar incrementos funcionales al Product Owner y procesar su retroalimentación para ajustar el rumbo del proyecto son habilidades que solo se desarrollan mediante la experiencia directa. Esta residencia proporcionó ese espacio de aprendizaje situado que es el sello distintivo del modelo de Educación Dual: el estudiante no simula el trabajo profesional, sino que lo realiza con responsabilidad real sobre el producto entregado.
+
+Desde la perspectiva técnica, el proyecto permitió profundizar en áreas que la formación académica no siempre cubre con suficiente profundidad: el diseño de arquitecturas en capas desacopladas, la implementación de sistemas de autenticación y autorización (RBAC), la integración con servicios en la nube mediante Supabase y las técnicas de optimización de rendimiento en aplicaciones React. Cada Sprint presentó desafíos técnicos únicos que requirieron investigación autónoma, análisis crítico de alternativas y toma de decisiones de diseño con consecuencias a largo plazo sobre la mantenibilidad del sistema. Esta capacidad de aprendizaje autónomo frente a problemas desconocidos es, en última instancia, la competencia más valiosa que un Ingeniero en Sistemas desarrolla durante su formación profesional.
+
+% =========================================================
+% CAPÍTULO 6 — COMPETENCIAS DESARROLLADAS
+% =========================================================
+\chapter{Competencias desarrolladas}
+
+Las actividades realizadas durante la residencia profesional permitieron desarrollar y fortalecer las competencias del perfil de egreso de la carrera de Ingeniería en Sistemas Computacionales del Instituto Tecnológico de Mérida, conforme al plan de estudios ISIC-2010-224. A continuación se describen las principales competencias aplicadas a lo largo del proyecto.
+
+\textbf{Desarrollo e implementación de sistemas de software.} A lo largo de los doce Sprints se ejerció la competencia central del perfil de egreso: transformar requerimientos empresariales en software funcional, mantenible y escalable. El ciclo completo de desarrollo fue ejecutado de manera autónoma: análisis de requerimientos, diseño arquitectónico, codificación, pruebas y entrega. El uso de TypeScript reforzó las buenas prácticas de ingeniería mediante tipado estático y contratos de interfaz explícitos, garantizando la consistencia de los datos en todos los módulos del sistema.
+
+\textbf{Modelado y gestión de proyectos de tecnologías de la información.} La aplicación del marco Scrum con todas sus ceremonias (planificación, revisión y retrospectiva de Sprint) y artefactos (Product Backlog, Sprint Backlog, incremento) desarrolló la competencia de gestionar proyectos de TI mediante metodologías ágiles. La elaboración del presente reporte y del Reporte de Gestión Ágil fortaleció adicionalmente las habilidades de documentación técnica y redacción de evidencias de ingeniería.
+
+\textbf{Diseño e implementación de bases de datos.} El diseño del esquema relacional para Supabase y la implementación de la capa de repositorios desacoplados (productos, ventas, compras, usuarios, favoritos y tarjetas) desarrollaron la competencia de modelar, implementar y gestionar bases de datos relacionales en la nube, incluyendo operaciones CRUD, consultas con filtros y manejo de errores en entornos asíncronos con la API de \texttt{@supabase/supabase-js}.
+
+\textbf{Seguridad de la información y control de acceso.} La implementación del esquema RBAC con segregación de roles \texttt{Admin} / \texttt{Cliente}, el flujo de autenticación con validaciones de seguridad en cascada y la protección de módulos sensibles mediante renderizado condicional desarrollaron la competencia de diseñar e implementar controles de seguridad en sistemas de información, alineados con el principio de mínimo privilegio y la separación de funciones.
+
+\textbf{Diseño de interfaces de usuario.} La construcción de ocho vistas funcionales con Tailwind CSS y Lucide React, la implementación de componentes responsivos adaptables a diferentes tamaños de pantalla y el diseño de flujos de usuario intuitivos (checkout, galería de imágenes, modal de compra exitosa) desarrollaron la competencia de diseñar interfaces de usuario centradas en la experiencia y la usabilidad.
+
+\textbf{Integración de tecnologías y servicios en la nube.} La migración del mecanismo de persistencia hacia Supabase y la configuración del cliente de base de datos con variables de entorno (\texttt{VITE\_SUPABASE\_URL}, \texttt{VITE\_SUPABASE\_ANON\_KEY}) desarrollaron la competencia de integrar servicios en la nube en aplicaciones web modernas, comprendiendo los principios de autenticación por API key, operaciones asíncronas mediante \texttt{async/await} y manejo de respuestas de servicios externos.
+
+\renewcommand{\bibname}{Referencias}
+\addcontentsline{toc}{chapter}{Referencias}
+\begin{thebibliography}{99}
+
+\bibitem{lloyd2016}
+M. Lloyd,
+``El sector de la investigación en México: entre privilegios, tensiones y jerarquías,''
+\textit{Revista de la Educación Superior}, vol.~47, 2016.
+
+\bibitem{diaz2014}
+L. F. Díaz Domínguez y M. A. Navarro Huerga,
+\textit{Sistemas de Gestión Integrada para las Empresas (ERP)}.
+Madrid, España: Marcial Pons, 2014.
+
+\bibitem{solano2024}
+J. M. Solano Martínez,
+\textit{ERP para PYMES: Guía de Éxito. Estrategias y Mejores Prácticas para Selección, Implementación y Optimización}.
+Amazon KDP, 2024.
+
+\bibitem{react2025}
+Meta Platforms, Inc.,
+``React: La biblioteca para interfaces de usuario web y nativas,''
+\textit{react.dev}. [En línea].
+Disponible en: \url{https://react.dev} [Accedido: 2026].
+
+\bibitem{typescript2025}
+Microsoft Corporation,
+``Documentación de TypeScript,''
+\textit{typescriptlang.org}. [En línea].
+Disponible en: \url{https://www.typescriptlang.org/docs} [Accedido: 2026].
+
+\bibitem{tailwind2025}
+Tailwind Labs,
+``Tailwind CSS -- A Utility-First CSS Framework for Rapid UI Development,''
+\textit{tailwindcss.com}. [En línea].
+Disponible en: \url{https://tailwindcss.com} [Accedido: 2026].
+
+\bibitem{reacthooks2025}
+Meta Platforms, Inc.,
+``Referencia de la API de los Hooks integrados de React,''
+\textit{react.dev}. [En línea].
+Disponible en: \url{https://react.dev/reference/react} [Accedido: 2026].
+
+\bibitem{mdn2025}
+Mozilla Developer Network,
+``API de almacenamiento web,''
+\textit{MDN Web Docs}. [En línea].
+Disponible en: \url{https://developer.mozilla.org/es/docs/Web/API/Web_Storage_API}
+[Accedido: 2026].
+
+\bibitem{microsoft2025}
+Microsoft,
+``¿Qué es el control de acceso basado en rol (RBAC)?''
+\textit{Microsoft Learn}. [En línea].
+Disponible en: \url{https://learn.microsoft.com/es-es/azure/role-based-access-control/overview}
+[Accedido: 2026].
+
+\bibitem{gitman2016}
+L. J. Gitman y C. J. Zutter,
+\textit{Principios de Administración Financiera}.
+14.ª~ed. México: Pearson Educación, 2016.
+
+\bibitem{atlassian2025}
+Atlassian,
+``¿Qué es el ciclo de vida de desarrollo de software (SDLC)?''
+\textit{atlassian.com}. [En línea].
+Disponible en: \url{https://www.atlassian.com/es/agile/software-development/sdlc}
+[Accedido: 2025].
+
+\bibitem{lfpdppp2010}
+Cámara de Diputados del H. Congreso de la Unión,
+``Ley Federal de Protección de Datos Personales en Posesión de los Particulares,''
+\textit{Diario Oficial de la Federación}, México, 5~jul.~2010. [En línea].
+Disponible en: \url{http://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf}
+
+\end{thebibliography}
+
+\chapter*{Anexos}
+\addcontentsline{toc}{chapter}{Anexos}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{render/arquitectura_componentes_v2.png}
+    \caption{Diagrama de arquitectura de componentes del sistema \emph{Artesanías Peninsulares}, donde se muestra la organización modular de la aplicación y la relación entre sus principales capas funcionales.}
+    \label{fig:anexo-arquitectura-componentes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165014.png}
+    \caption{Vista de la sección de catálogo de la página web, donde se presentan los productos disponibles de \emph{Artesanías Peninsulares} mediante tarjetas visuales con información básica para facilitar la exploración del usuario.}
+    \label{fig:anexo-catalogo-web}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165211.png}
+    \caption{Vista de la sección de favoritos de la página web, diseñada para permitir que el usuario guarde productos de interés y pueda consultarlos posteriormente durante su proceso de compra.}
+    \label{fig:anexo-favoritos-web}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{prism-uploads/Captura de pantalla 2026-05-17 165224.png}
+    \caption{Vista del carrito de compra de la página web, donde se concentran los productos seleccionados, sus cantidades y el resumen necesario para continuar con el flujo de adquisición.}
+    \label{fig:anexo-carrito-web}
+\end{figure}
+
+\end{document}
