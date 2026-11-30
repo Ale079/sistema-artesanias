@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../config.dart';
 import '../models/tarjeta.dart';
 import '../models/usuario.dart';
 import '../services/api_service.dart';
@@ -17,7 +19,7 @@ class CarritoScreen extends StatefulWidget {
   State<CarritoScreen> createState() => _CarritoScreenState();
 }
 
-class _CarritoScreenState extends State<CarritoScreen> {
+class _CarritoScreenState extends State<CarritoScreen> with WidgetsBindingObserver {
   final carrito = CarritoService.instance;
   Usuario? _usuario;
   Tarjeta? _tarjeta;
@@ -25,17 +27,100 @@ class _CarritoScreenState extends State<CarritoScreen> {
   bool _procesando = false;
   StreamSubscription<AuthState>? _authSub;
 
+  // Sesión de Stripe abierta en el navegador que todavía no se ha confirmado.
+  String? _sesionPendiente;
+  bool _verificando = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _cargar();
     _authSub = AuthService.cambios.listen((_) => _cargar());
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _authSub?.cancel();
     super.dispose();
+  }
+
+  // Al volver del navegador (donde se paga en Stripe) se verifica el pago solo.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && _sesionPendiente != null) {
+      _verificarPago(manual: false);
+    }
+  }
+
+  // Abre Stripe Checkout en el navegador del teléfono.
+  Future<void> _pagarConStripe() async {
+    if (_usuario == null || carrito.items.isEmpty) return;
+    setState(() => _procesando = true);
+    try {
+      final sesion = await ApiService.crearCheckout(carrito.items);
+      _sesionPendiente = sesion.id;
+      final abierto = await launchUrl(Uri.parse(sesion.url), mode: LaunchMode.externalApplication);
+      if (!abierto) throw Exception('No se pudo abrir el navegador para completar el pago.');
+    } catch (e) {
+      _sesionPendiente = null;
+      _avisar(e.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      if (mounted) setState(() => _procesando = false);
+    }
+  }
+
+  // Confirma con el servidor (que le pregunta a Stripe) que el pago se completó.
+  Future<void> _verificarPago({required bool manual}) async {
+    final sesion = _sesionPendiente;
+    if (sesion == null || _verificando) return;
+    setState(() => _verificando = true);
+    try {
+      final confirmado = await ApiService.confirmarPago(sesion);
+      if (confirmado) {
+        _sesionPendiente = null;
+        carrito.vaciar();
+        await _mostrarPedidoConfirmado();
+        if (mounted) Navigator.pop(context); // volver al catálogo
+      } else if (manual) {
+        _avisar('Aún no vemos tu pago. Termina el pago en Stripe y vuelve a intentarlo.');
+      }
+    } catch (e) {
+      _sesionPendiente = null; // error definitivo (p. ej. reembolsado por falta de stock)
+      _avisar(e.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      if (mounted) setState(() => _verificando = false);
+    }
+  }
+
+  void _avisar(String mensaje) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mensaje)));
+  }
+
+  Future<void> _mostrarPedidoConfirmado() async {
+    if (!mounted) return;
+    await showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: kStone800,
+        title: const Row(children: [
+          Icon(Icons.check_circle, color: Colors.greenAccent),
+          SizedBox(width: 10),
+          Text('¡Pedido confirmado!', style: TextStyle(color: Colors.white, fontSize: 18)),
+        ]),
+        content: const Text('Gracias por tu compra. Tu pago se recibió y tu pedido quedó registrado.',
+            style: TextStyle(color: kStone400)),
+        actions: [
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: kNaranja),
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Aceptar'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _cargar() async {
@@ -328,6 +413,48 @@ class _CarritoScreenState extends State<CarritoScreen> {
         icon: const Icon(Icons.login),
         label: const Text('Inicia sesión para pagar', style: TextStyle(fontWeight: FontWeight.bold)),
       );
+    }
+
+    // Con sesión y pagos con Stripe: se paga en la página segura de Stripe
+    if (SupabaseConfig.pagosStripe) {
+      return Column(children: [
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: kNaranja, padding: const EdgeInsets.symmetric(vertical: 16)),
+            onPressed: (_procesando || _verificando) ? null : _pagarConStripe,
+            icon: (_procesando || _verificando)
+                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                : const Icon(Icons.credit_card),
+            label: Text(
+              _verificando ? 'Verificando pago…' : (_procesando ? 'Abriendo Stripe…' : 'Pagar con tarjeta'),
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ),
+        if (_sesionPendiente != null) ...[
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: kNaranja,
+                side: const BorderSide(color: kNaranja),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              onPressed: _verificando ? null : () => _verificarPago(manual: true),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Ya pagué, verificar mi pago', style: TextStyle(fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+        const SizedBox(height: 10),
+        const Text(
+          '🔒 Pago seguro con Stripe (modo prueba). Tarjeta de prueba: 4242 4242 4242 4242.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: kStone400, fontSize: 11),
+        ),
+      ]);
     }
 
     // Con sesión, sin tarjeta

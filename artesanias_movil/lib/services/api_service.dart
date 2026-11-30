@@ -41,6 +41,44 @@ class ApiService {
     await supabase.from('tarjetas').delete().eq('user_id', userId);
   }
 
+  // ── Pago con Stripe (API externa, modo prueba) ──
+  // Pide a la Edge Function crear-checkout una sesión de pago. El servidor toma los
+  // precios de la base de datos; la app solo manda id y cantidad.
+  static Future<({String url, String id})> crearCheckout(List<ItemCarrito> items) async {
+    final renglones = items
+        .map((i) => {'producto_id': i.producto.id, 'cantidad': i.cantidad})
+        .toList();
+    try {
+      final res = await supabase.functions.invoke(
+        'crear-checkout',
+        body: {'items': renglones, 'origen': 'movil'},
+      );
+      final data = res.data as Map<String, dynamic>;
+      return (url: data['url'] as String, id: data['id'] as String);
+    } on FunctionException catch (e) {
+      throw Exception(mensajeDeFuncion(e));
+    }
+  }
+
+  // Verifica en el servidor (contra Stripe) que la sesión esté pagada y registra la venta.
+  // Devuelve true si quedó confirmada, false si el pago todavía no se completa.
+  static Future<bool> confirmarPago(String sessionId) async {
+    try {
+      await supabase.functions.invoke('confirmar-pago', body: {'session_id': sessionId});
+      return true;
+    } on FunctionException catch (e) {
+      if (e.status == 402) return false; // aún no está pagada
+      throw Exception(mensajeDeFuncion(e));
+    }
+  }
+
+  // Las Edge Functions responden { "error": "..." }; extraemos ese texto.
+  static String mensajeDeFuncion(FunctionException e) {
+    final d = e.details;
+    if (d is Map && d['error'] != null) return d['error'].toString();
+    return 'No se pudo completar el pago. Intenta de nuevo.';
+  }
+
   // ── Registrar la venta ──
   // Una sola llamada transaccional (función SQL crear_venta): el servidor toma el
   // precio de la base de datos, valida el stock y lo descuenta. Si no hay existencias

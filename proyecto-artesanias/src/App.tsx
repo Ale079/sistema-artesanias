@@ -62,6 +62,27 @@ function AppShell() {
 
   if (!authReady) return <PantallaCarga />;
 
+  // El pago de la app móvil se hace en el navegador del teléfono; aquí solo se avisa que regrese a la app.
+  const parametros = new URLSearchParams(window.location.search);
+  if (parametros.get('pago') === 'movil') {
+    const cancelado = parametros.get('estado') === 'cancelado';
+    return (
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center p-6">
+        <div className="text-center p-8 bg-white rounded-3xl border border-stone-100 shadow-sm max-w-md">
+          <img src={calendarioMayaLogo} alt="" className="w-16 h-16 mx-auto mb-4 object-contain" />
+          <h1 className="text-xl font-bold text-stone-800">
+            {cancelado ? 'Pago cancelado' : '¡Pago recibido!'}
+          </h1>
+          <p className="text-stone-500 mt-2 text-sm">
+            {cancelado
+              ? 'No se realizó ningún cargo. Regresa a la app Artesanías Peninsulares para intentarlo de nuevo.'
+              : 'Regresa a la app Artesanías Peninsulares: ahí se confirmará tu pedido.'}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const esAdmin = currentUser?.rol === 'Admin';
 
   const needLogin = (volverA: Page) => { setReturnToPage(volverA); setPage('login'); };

@@ -12,8 +12,9 @@ Deno.serve(async (req) => {
     const { data: { user } } = await clienteDeUsuario(req).auth.getUser();
     if (!user) return json({ error: 'Debes iniciar sesión para pagar' }, 401);
 
-    const { items: crudo } = await req.json();
+    const { items: crudo, origen } = await req.json();
     const items = normalizarItems(crudo);
+    const desdeMovil = origen === 'movil';
 
     // Precios y existencias reales, desde la base de datos
     const admin = clienteAdmin();
@@ -40,8 +41,15 @@ Deno.serve(async (req) => {
     if (!base) throw new Error('No se pudo determinar la URL del sitio (define SITE_URL)');
 
     cuerpo.set('mode', 'payment');
-    cuerpo.set('success_url', `${base}/?pago=exito&session_id={CHECKOUT_SESSION_ID}`);
-    cuerpo.set('cancel_url', `${base}/?pago=cancelado`);
+    // Web: al volver se confirma el pago allí mismo. Móvil: el pago se paga en el navegador del
+    // teléfono y la app lo confirma al reanudarse; la web solo muestra "regresa a la app".
+    cuerpo.set(
+      'success_url',
+      desdeMovil
+        ? `${base}/?pago=movil&estado=exito`
+        : `${base}/?pago=exito&session_id={CHECKOUT_SESSION_ID}`,
+    );
+    cuerpo.set('cancel_url', desdeMovil ? `${base}/?pago=movil&estado=cancelado` : `${base}/?pago=cancelado`);
     if (user.email) cuerpo.set('customer_email', user.email);
     cuerpo.set('client_reference_id', user.id);
     cuerpo.set('metadata[user_id]', user.id);

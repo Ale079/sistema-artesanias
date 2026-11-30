@@ -1,6 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sin este permiso la versión release no puede conectarse a Supabase -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Necesario para abrir la página de pago de Stripe en el navegador (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+    </queries>
     <application
-        android:label="artesanias_movil"
+        android:label="Artesanías Peninsulares"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
